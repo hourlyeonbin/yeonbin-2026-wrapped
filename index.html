@@ -1,0 +1,836 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YEONBIN 2026 WRAPPED</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f2ed;
+    color: #222;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.page {
+    min-height: 100vh;
+    padding: 35px 18px 60px;
+}
+
+.container {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+/* STAGE 1 */
+
+.welcome {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.welcome h1 {
+    font-size: clamp(30px, 7vw, 54px);
+    letter-spacing: -2px;
+    margin: 0 0 10px;
+}
+
+.subtitle {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 38px;
+}
+
+.choice-section {
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.choice-section h2 {
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.choice-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.choice-btn {
+    flex: 1;
+    max-width: 210px;
+    min-height: 65px;
+    border: 2px solid #dedad4;
+    border-radius: 12px;
+    background: white;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.choice-btn.selected {
+    border-color: #222;
+    background: #222;
+    color: white;
+    transform: scale(1.03);
+}
+
+.ship-btn {
+    font-size: 28px;
+}
+
+.start-btn {
+    width: 100%;
+    max-width: 430px;
+    padding: 17px;
+    border: none;
+    border-radius: 12px;
+    background: #222;
+    color: white;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-top: 10px;
+}
+
+.start-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* STAGE 2 */
+
+.header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.header h1 {
+    font-size: clamp(24px, 5vw, 39px);
+    letter-spacing: -1.5px;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.header p {
+    font-size: 13px;
+    color: #777;
+}
+
+.back-btn {
+    border: none;
+    background: transparent;
+    color: #555;
+    font-size: 14px;
+    padding: 8px;
+    margin-bottom: 15px;
+}
+
+.progress-area {
+    margin: 20px 0 28px;
+}
+
+.progress-text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 8px;
+}
+
+.progress-track {
+    height: 7px;
+    background: #e2ded8;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #222;
+    transition: width 0.3s;
+}
+
+.month-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.month-item {
+    min-width: 0;
+}
+
+.month-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border: 2px dashed #bcb7af;
+    border-radius: 9px;
+    background: #ebe7e0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.month-card.filled {
+    border: 2px solid #222;
+}
+
+.month-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.plus {
+    font-size: 38px;
+    font-weight: 300;
+    color: #777;
+}
+
+.month-label {
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-top: 9px;
+}
+
+.change-label {
+    text-align: center;
+    color: #888;
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+/* GALLERY MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(0,0,0,0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content {
+    background: #fff;
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 16px;
+    padding: 22px;
+}
+
+.modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.modal-top h2 {
+    font-size: 20px;
+    margin: 0;
+}
+
+.close-btn {
+    border: none;
+    background: #eee;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+}
+
+.modal-description {
+    font-size: 13px;
+    color: #777;
+    margin: 12px 0 20px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.gallery-option {
+    border: 3px solid transparent;
+    padding: 0;
+    border-radius: 9px;
+    overflow: hidden;
+    background: #eee;
+    aspect-ratio: 1 / 1;
+}
+
+.gallery-option img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-option:hover,
+.gallery-option:focus {
+    border-color: #222;
+}
+
+.empty-gallery {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 25px 10px;
+    background: #f5f2ed;
+    border-radius: 10px;
+    color: #777;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.upload-btn {
+    display: block;
+    text-align: center;
+    background: #222;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: bold;
+    margin-top: 18px;
+}
+
+.upload-btn input {
+    display: none;
+}
+
+.upload-note {
+    font-size: 11px;
+    color: #888;
+    text-align: center;
+    margin-top: 9px;
+}
+
+@media (max-width: 420px) {
+    .month-grid {
+        gap: 10px;
+    }
+
+    .month-label {
+        font-size: 10px;
+    }
+
+    .gallery-grid {
+        gap: 7px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- STAGE 1: PERSONALIZATION -->
+
+<section id="stage1" class="page">
+    <div class="container welcome">
+
+        <h1>WELCOME!</h1>
+        <p class="subtitle" id="welcomeSubtitle">
+            Customize your Yeonbin experience.
+        </p>
+
+        <div class="choice-section">
+            <h2 id="languageHeading">LANGUAGE / 언어</h2>
+
+            <div class="choice-buttons">
+                <button class="choice-btn selected"
+                    id="englishBtn"
+                    onclick="chooseLanguage('en')">
+                    English
+                </button>
+
+                <button class="choice-btn"
+                    id="koreanBtn"
+                    onclick="chooseLanguage('ko')">
+                    한국어
+                </button>
+            </div>
+        </div>
+
+        <div class="choice-section">
+            <h2 id="preferenceHeading">PREFERENCE / 취향</h2>
+
+            <div class="choice-buttons">
+                <button class="choice-btn ship-btn"
+                    id="rabbitBtn"
+                    onclick="chooseShip('rabbit')">
+                    🐰🦊
+                </button>
+
+                <button class="choice-btn ship-btn"
+                    id="foxBtn"
+                    onclick="chooseShip('fox')">
+                    🦊🐰
+                </button>
+            </div>
+        </div>
+
+        <button class="start-btn"
+            id="startBtn"
+            onclick="startWrapped()">
+            LET'S GO!
+        </button>
+
+    </div>
+</section>
+
+
+<!-- STAGE 2: MONTHLY SELECTION -->
+
+<section id="stage2" class="page hidden">
+    <div class="container">
+
+        <button class="back-btn" onclick="goBack()">
+            ← <span id="backText">Back</span>
+        </button>
+
+        <div class="header">
+            <h1 id="wrappedTitle">YEONBIN 2026 WRAPPED 🐰🦊</h1>
+            <p id="stageSubtitle">
+                Choose your favorite moment for each month.
+            </p>
+        </div>
+
+        <div class="progress-area">
+            <div class="progress-text">
+                <span id="progressLabel">YOUR PROGRESS</span>
+                <span id="progressCount">0 / 12</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="month-grid" id="monthGrid"></div>
+
+    </div>
+</section>
+
+
+<!-- MONTHLY GALLERY -->
+
+<div class="modal hidden" id="galleryModal">
+    <div class="modal-content">
+
+        <div class="modal-top">
+            <h2 id="galleryTitle">JANUARY</h2>
+            <button class="close-btn" onclick="closeGallery()">×</button>
+        </div>
+
+        <p class="modal-description" id="galleryDescription">
+            Choose your favorite picture.
+        </p>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+
+        <label class="upload-btn">
+            <span id="uploadText">+ Upload your own picture</span>
+            <input type="file"
+                id="imageUpload"
+                accept="image/*"
+                multiple
+                onchange="handleUpload(event)">
+        </label>
+
+        <p class="upload-note" id="uploadNote">
+            You can also select pictures from your device.
+        </p>
+
+    </div>
+</div>
+
+
+<script>
+
+/* MONTHS */
+
+const months = [
+    { en: "JANUARY", ko: "1월", folder: "january" },
+    { en: "FEBRUARY", ko: "2월", folder: "february" },
+    { en: "MARCH", ko: "3월", folder: "march" },
+    { en: "APRIL", ko: "4월", folder: "april" },
+    { en: "MAY", ko: "5월", folder: "may" },
+    { en: "JUNE", ko: "6월", folder: "june" },
+    { en: "JULY", ko: "7월", folder: "july" },
+    { en: "AUGUST", ko: "8월", folder: "august" },
+    { en: "SEPTEMBER", ko: "9월", folder: "september" },
+    { en: "OCTOBER", ko: "10월", folder: "october" },
+    { en: "NOVEMBER", ko: "11월", folder: "november" },
+    { en: "DECEMBER", ko: "12월", folder: "december" }
+];
+
+
+/* PRELOADED PICTURE GALLERY
+
+Add your pictures here later.
+
+Example:
+
+january: [
+    "images/january/moment-01.jpg",
+    "images/january/moment-02.jpg"
+],
+
+*/
+
+const galleryImages = {
+    january: [],
+    february: [],
+    march: [],
+    april: [],
+    may: [],
+    june: [],
+    july: [],
+    august: [],
+    september: [],
+    october: [],
+    november: [],
+    december: []
+};
+
+
+/* USER SELECTIONS */
+
+let selectedLanguage = "en";
+let selectedShip = "rabbit";
+let activeMonth = null;
+
+const selectedImages = Array(12).fill(null);
+
+const uploadedImages = {};
+
+const translations = {
+    en: {
+        welcome: "Customize your Yeonbin experience.",
+        language: "LANGUAGE / 언어",
+        preference: "PREFERENCE / 취향",
+        start: "LET'S GO!",
+        back: "Back",
+        subtitle: "Choose your favorite moment for each month.",
+        progress: "YOUR PROGRESS",
+        gallery: "Choose your favorite picture.",
+        upload: "+ Upload your own picture",
+        note: "You can also select pictures from your device.",
+        empty: "No preloaded pictures yet.<br>Upload your own picture below!",
+        change: "CHANGE PICTURE",
+        add: "ADD PICTURE"
+    },
+
+    ko: {
+        welcome: "나만의 연빈 경험을 만들어 보세요.",
+        language: "언어 / LANGUAGE",
+        preference: "취향 / PREFERENCE",
+        start: "시작하기!",
+        back: "뒤로",
+        subtitle: "매달 가장 좋아하는 순간을 선택하세요.",
+        progress: "선택 진행 상황",
+        gallery: "가장 좋아하는 사진을 선택하세요.",
+        upload: "+ 내 사진 업로드하기",
+        note: "기기에서 사진을 선택할 수도 있어요.",
+        empty: "아직 등록된 사진이 없어요.<br>아래에서 직접 사진을 업로드하세요!",
+        change: "사진 변경하기",
+        add: "사진 추가하기"
+    }
+};
+
+
+/* STAGE 1 CHOICES */
+
+function chooseLanguage(language) {
+    selectedLanguage = language;
+
+    document.getElementById("englishBtn")
+        .classList.toggle("selected", language === "en");
+
+    document.getElementById("koreanBtn")
+        .classList.toggle("selected", language === "ko");
+
+    updateWelcome();
+}
+
+function chooseShip(ship) {
+    selectedShip = ship;
+
+    document.getElementById("rabbitBtn")
+        .classList.toggle("selected", ship === "rabbit");
+
+    document.getElementById("foxBtn")
+        .classList.toggle("selected", ship === "fox");
+}
+
+function updateWelcome() {
+    const t = translations[selectedLanguage];
+
+    document.getElementById("welcomeSubtitle").textContent = t.welcome;
+    document.getElementById("languageHeading").textContent = t.language;
+    document.getElementById("preferenceHeading").textContent = t.preference;
+    document.getElementById("startBtn").textContent = t.start;
+}
+
+
+/* START WRAPPED */
+
+function startWrapped() {
+    document.getElementById("stage1").classList.add("hidden");
+    document.getElementById("stage2").classList.remove("hidden");
+
+    document.documentElement.lang = selectedLanguage;
+
+    const shipEmoji = selectedShip === "rabbit" ? "🐰🦊" : "🦊🐰";
+
+    document.getElementById("wrappedTitle").textContent =
+        "YEONBIN 2026 WRAPPED " + shipEmoji;
+
+    updateStage2();
+    renderMonths();
+}
+
+function goBack() {
+    document.getElementById("stage2").classList.add("hidden");
+    document.getElementById("stage1").classList.remove("hidden");
+}
+
+
+/* STAGE 2 TRANSLATIONS */
+
+function updateStage2() {
+    const t = translations[selectedLanguage];
+
+    document.getElementById("backText").textContent = t.back;
+    document.getElementById("stageSubtitle").textContent = t.subtitle;
+    document.getElementById("progressLabel").textContent = t.progress;
+    document.getElementById("galleryDescription").textContent = t.gallery;
+    document.getElementById("uploadText").textContent = t.upload;
+    document.getElementById("uploadNote").textContent = t.note;
+
+    updateProgress();
+}
+
+
+/* MONTHLY SQUARES */
+
+function renderMonths() {
+    const grid = document.getElementById("monthGrid");
+    const t = translations[selectedLanguage];
+
+    grid.innerHTML = "";
+
+    months.forEach((month, index) => {
+
+        const item = document.createElement("div");
+        item.className = "month-item";
+
+        const card = document.createElement("button");
+        card.className = "month-card";
+
+        if (selectedImages[index]) {
+            card.classList.add("filled");
+
+            const image = document.createElement("img");
+            image.src = selectedImages[index].src;
+            image.alt = month.en + " Yeonbin moment";
+
+            card.appendChild(image);
+
+        } else {
+            const plus = document.createElement("span");
+            plus.className = "plus";
+            plus.textContent = "+";
+            card.appendChild(plus);
+        }
+
+        card.onclick = () => openGallery(index);
+
+        const label = document.createElement("div");
+        label.className = "month-label";
+        label.textContent = month[selectedLanguage];
+
+        const change = document.createElement("div");
+        change.className = "change-label";
+        change.textContent = selectedImages[index] ? t.change : t.add;
+
+        item.appendChild(card);
+        item.appendChild(label);
+        item.appendChild(change);
+
+        grid.appendChild(item);
+    });
+
+    updateProgress();
+}
+
+
+/* OPEN GALLERY */
+
+function openGallery(index) {
+    activeMonth = index;
+
+    const month = months[index];
+    const t = translations[selectedLanguage];
+
+    document.getElementById("galleryTitle").textContent =
+        month[selectedLanguage];
+
+    document.getElementById("galleryDescription").textContent = t.gallery;
+
+    document.getElementById("imageUpload").value = "";
+
+    renderGallery();
+
+    document.getElementById("galleryModal").classList.remove("hidden");
+}
+
+function closeGallery() {
+    document.getElementById("galleryModal").classList.add("hidden");
+    activeMonth = null;
+}
+
+
+/* DISPLAY PICTURES */
+
+function renderGallery() {
+    const grid = document.getElementById("galleryGrid");
+    const month = months[activeMonth];
+    const t = translations[selectedLanguage];
+
+    grid.innerHTML = "";
+
+    const images = [
+        ...galleryImages[month.folder],
+        ...(uploadedImages[month.folder] || [])
+    ];
+
+    if (images.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-gallery";
+        empty.innerHTML = t.empty;
+        grid.appendChild(empty);
+    }
+
+    images.forEach((image) => {
+
+        const option = document.createElement("button");
+        option.className = "gallery-option";
+
+        const img = document.createElement("img");
+        img.src = image.src;
+        img.alt = "Yeonbin moment";
+
+        option.appendChild(img);
+
+        option.onclick = () => selectImage(image);
+
+        grid.appendChild(option);
+    });
+}
+
+
+/* SELECT A PICTURE */
+
+function selectImage(image) {
+    selectedImages[activeMonth] = image;
+
+    closeGallery();
+    renderMonths();
+}
+
+
+/* UPLOAD PERSONAL PICTURES */
+
+function handleUpload(event) {
+    const files = Array.from(event.target.files || []);
+
+    if (activeMonth === null || files.length === 0) {
+        return;
+    }
+
+    const monthFolder = months[activeMonth].folder;
+
+    if (!uploadedImages[monthFolder]) {
+        uploadedImages[monthFolder] = [];
+    }
+
+    files.forEach(file => {
+        if (!file.type.startsWith("image/")) {
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+            const image = {
+                src: e.target.result,
+                name: file.name,
+                uploaded: true
+            };
+
+            uploadedImages[monthFolder].push(image);
+
+            renderGallery();
+        };
+
+        reader.readAsDataURL(file);
+    });
+
+    event.target.value = "";
+}
+
+
+/* PROGRESS BAR */
+
+function updateProgress() {
+    const count = selectedImages.filter(image => image !== null).length;
+
+    document.getElementById("progressCount").textContent =
+        count + " / 12";
+
+    document.getElementById("progressFill").style.width =
+        (count / 12 * 100) + "%";
+}
+
+
+/* INITIALIZE */
+
+updateWelcome();
+
+</script>
+
+</body>
+</html>
