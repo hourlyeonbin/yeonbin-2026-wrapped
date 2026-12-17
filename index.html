@@ -5,11 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>YEONBIN 2026 WRAPPED</title>
+<title>2026 WRAPPED</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -18,9 +18,9 @@
 
 body {
     margin: 0;
-    font-family: "DM Sans", "Noto Sans KR", sans-serif;
     background: #f5f2ed;
     color: #222;
+    font-family: "DM Sans", "Noto Sans KR", sans-serif;
 }
 
 button, input {
@@ -37,13 +37,17 @@ button {
 
 .page {
     min-height: 100vh;
-    padding: 35px 18px;
+    padding: 30px 18px;
 }
 
 .container {
     width: 100%;
     max-width: 760px;
-    margin: 0 auto;
+    margin: auto;
+}
+
+h1, h2, h3, p {
+    overflow-wrap: anywhere;
 }
 
 /* STAGE 1 */
@@ -59,10 +63,9 @@ button {
 
 .welcome h1 {
     font-family: "Anton", sans-serif;
-    font-size: clamp(38px, 8vw, 65px);
-    letter-spacing: 1px;
-    margin: 0 0 10px;
     font-weight: normal;
+    font-size: clamp(38px, 8vw, 65px);
+    margin: 0 0 10px;
 }
 
 .subtitle {
@@ -73,14 +76,14 @@ button {
 
 .choice-section {
     width: 100%;
-    margin-bottom: 30px;
+    margin-bottom: 28px;
 }
 
 .choice-section h2 {
     font-family: "Anton", sans-serif;
     font-size: 19px;
-    letter-spacing: 1px;
     font-weight: normal;
+    letter-spacing: 1px;
     margin-bottom: 15px;
 }
 
@@ -93,47 +96,34 @@ button {
 .choice-btn {
     flex: 1;
     max-width: 210px;
-    min-height: 65px;
+    min-height: 62px;
     border: 2px solid #dedad4;
     border-radius: 12px;
     background: white;
     font-weight: bold;
-    transition: 0.2s;
 }
 
 .choice-btn.selected {
     border-color: #222;
     background: #222;
     color: white;
-    transform: scale(1.03);
 }
 
 .ship-btn {
     font-size: 28px;
 }
 
-/* CUSTOM UNIT NAME */
-
 .optional-label {
     font-size: 13px;
-    margin: 22px 0 13px;
     text-align: left;
     line-height: 1.6;
-}
-
-.optional-label strong {
-    font-weight: 800;
-}
-
-.optional-label span {
-    font-weight: 400;
+    margin: 22px 0 13px;
 }
 
 .unit-title-line {
     display: flex;
     justify-content: center;
     align-items: baseline;
-    flex-wrap: nowrap;
     gap: 7px;
     width: 100%;
 }
@@ -147,7 +137,7 @@ button {
     border-radius: 0;
     background: transparent;
     outline: none;
-    text-align: right;
+    text-align: center;
     font-family: "Anton", sans-serif;
     font-size: clamp(20px, 5vw, 30px);
     color: #222;
@@ -164,42 +154,39 @@ button {
     font-family: "Anton", sans-serif;
     font-size: clamp(20px, 5vw, 30px);
     white-space: nowrap;
-    letter-spacing: 0.5px;
 }
 
 .unit-example {
     font-size: 11px;
     color: #888;
-    margin: 9px 0 0;
+    margin-top: 9px;
 }
 
-.start-btn {
+.start-btn, .primary-btn {
     width: 100%;
     max-width: 430px;
-    padding: 17px;
+    padding: 16px;
     border: none;
     border-radius: 12px;
     background: #222;
     color: white;
     font-weight: bold;
     letter-spacing: 1px;
-    margin-top: 30px;
+    margin-top: 25px;
 }
 
-/* STAGE 2 */
+/* GENERAL HEADERS */
 
 .header {
     text-align: center;
-    margin-bottom: 28px;
+    margin-bottom: 25px;
 }
 
 .header h1 {
     font-family: "Anton", sans-serif;
-    font-size: clamp(29px, 6vw, 48px);
-    letter-spacing: 0.5px;
+    font-size: clamp(28px, 6vw, 47px);
     font-weight: normal;
     margin: 8px 0;
-    overflow-wrap: anywhere;
 }
 
 .header p {
@@ -211,10 +198,11 @@ button {
     border: none;
     background: transparent;
     color: #555;
-    font-size: 14px;
     padding: 8px;
     margin-bottom: 15px;
 }
+
+/* STAGE 2 */
 
 .progress-area {
     margin: 20px 0 28px;
@@ -239,7 +227,7 @@ button {
     height: 100%;
     width: 0%;
     background: #222;
-    transition: width 0.3s;
+    transition: width .3s;
 }
 
 .month-grid {
@@ -255,7 +243,7 @@ button {
 .month-card {
     position: relative;
     width: 100%;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 1;
     overflow: hidden;
     border: 2px dashed #bcb7af;
     border-radius: 9px;
@@ -278,7 +266,6 @@ button {
 
 .plus {
     font-size: 38px;
-    font-weight: 300;
     color: #777;
 }
 
@@ -297,29 +284,16 @@ button {
     margin-top: 4px;
 }
 
-.generate-btn {
-    display: block;
-    width: 100%;
-    padding: 17px;
-    border: none;
-    border-radius: 12px;
-    background: #222;
-    color: white;
-    font-weight: bold;
-    letter-spacing: 1px;
-    margin-top: 30px;
-}
-
-.generate-btn:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-}
-
-.generate-note {
+.generate-note, .small-note {
     text-align: center;
     font-size: 11px;
     color: #888;
-    margin-top: 9px;
+    margin-top: 10px;
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
 }
 
 .creator-credit {
@@ -329,13 +303,13 @@ button {
     margin: 35px 0 18px;
 }
 
-/* GALLERY MODAL */
+/* MODALS */
 
 .modal {
     position: fixed;
     inset: 0;
-    z-index: 10;
-    background: rgba(0,0,0,0.65);
+    z-index: 20;
+    background: rgba(0,0,0,.68);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -343,7 +317,7 @@ button {
 }
 
 .modal-content {
-    background: #fff;
+    background: white;
     width: 100%;
     max-width: 650px;
     max-height: 90vh;
@@ -361,8 +335,8 @@ button {
 
 .modal-top h2 {
     font-family: "Anton", sans-serif;
-    font-size: 24px;
     font-weight: normal;
+    font-size: 24px;
     margin: 0;
 }
 
@@ -373,6 +347,7 @@ button {
     width: 36px;
     height: 36px;
     font-size: 20px;
+    flex-shrink: 0;
 }
 
 .modal-description {
@@ -380,6 +355,8 @@ button {
     color: #777;
     margin: 12px 0 20px;
 }
+
+/* GALLERY */
 
 .gallery-grid {
     display: grid;
@@ -392,18 +369,15 @@ button {
     padding: 0;
     border-radius: 9px;
     overflow: hidden;
-    background: #eee;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 1;
 }
 
 .gallery-option img {
-    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.gallery-option:hover,
 .gallery-option:focus {
     border-color: #222;
 }
@@ -434,20 +408,9 @@ button {
     display: none;
 }
 
-.upload-note {
-    font-size: 11px;
-    color: #888;
-    text-align: center;
-    margin-top: 9px;
-}
-
 /* STAGE 3 */
 
-.final-content {
-    max-width: 650px;
-}
-
-.final-preview {
+.poster-preview {
     display: block;
     width: 100%;
     height: auto;
@@ -468,15 +431,230 @@ button {
     margin-top: 16px;
 }
 
-.final-note {
+/* STAGE 3 QUESTION */
+
+.question-content {
+    max-width: 430px;
     text-align: center;
-    color: #888;
-    font-size: 12px;
+    padding: 30px 24px;
+}
+
+.question-content h2 {
+    font-family: "Anton", sans-serif;
+    font-weight: normal;
+    font-size: 28px;
+    margin: 5px 0 15px;
+}
+
+.question-content p {
+    font-size: 13px;
     line-height: 1.6;
+    color: #777;
+}
+
+.question-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.question-buttons button {
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    background: #222;
+    color: white;
+}
+
+/* STAGE 4 */
+
+.battle-info {
+    text-align: center;
+    margin: 15px 0 25px;
+}
+
+.battle-info h2 {
+    font-family: "Anton", sans-serif;
+    font-weight: normal;
+    font-size: 25px;
+    margin: 0;
+}
+
+.battle-info p {
+    font-size: 12px;
+    color: #777;
+}
+
+.battle-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+    align-items: start;
+}
+
+.battle-choice {
+    min-width: 0;
+    border: 3px solid transparent;
+    border-radius: 12px;
+    background: white;
+    padding: 9px;
+    color: #222;
+}
+
+.battle-choice:active {
+    border-color: #222;
+}
+
+.battle-choice img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+.battle-choice .moment-name {
+    font-weight: 800;
+    font-size: 13px;
+    margin-top: 10px;
+    word-break: break-word;
+}
+
+.battle-choice .moment-date {
+    font-size: 10px;
+    color: #888;
+    margin-top: 4px;
+}
+
+.battle-choice .choice-word {
+    display: block;
+    font-family: "Anton", sans-serif;
+    font-size: 24px;
+    letter-spacing: 1px;
     margin-top: 12px;
 }
 
-@media (max-width: 420px) {
+.battle-progress {
+    height: 7px;
+    background: #e2ded8;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.battle-progress-fill {
+    height: 100%;
+    background: #222;
+    width: 0%;
+}
+
+.battle-status {
+    text-align: center;
+    font-size: 12px;
+    color: #777;
+    margin: 12px 0;
+}
+
+.sorting-message {
+    text-align: center;
+    font-size: 12px;
+    color: #777;
+    margin-top: 20px;
+}
+
+/* STAGE 5 */
+
+.stage5-container {
+    max-width: 650px;
+}
+
+.stage5-heading {
+    text-align: center;
+    margin: 15px 0 25px;
+}
+
+.stage5-heading h1 {
+    font-family: "Anton", sans-serif;
+    font-weight: normal;
+    font-size: clamp(35px, 8vw, 55px);
+    margin: 0;
+}
+
+.stage5-heading h2 {
+    font-family: "Anton", sans-serif;
+    font-weight: normal;
+    font-size: clamp(25px, 6vw, 38px);
+    margin: 5px 0;
+}
+
+.top5-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.top5-edit-row {
+    display: grid;
+    grid-template-columns: 30px 85px minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+    background: white;
+    padding: 9px;
+    border-radius: 10px;
+}
+
+.top5-rank {
+    font-family: "Anton", sans-serif;
+    font-size: 25px;
+    text-align: center;
+}
+
+.top5-edit-row img {
+    width: 85px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.top5-fields {
+    min-width: 0;
+}
+
+.top5-fields label {
+    display: block;
+    font-size: 10px;
+    color: #777;
+    margin: 4px 0;
+}
+
+.top5-fields input {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #bbb;
+    border-radius: 0;
+    padding: 5px 2px;
+    outline: none;
+    background: transparent;
+    font-size: 13px;
+}
+
+.top5-fields input:focus {
+    border-bottom: 2px solid #222;
+}
+
+.stage5-credit {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    margin: 25px 0;
+}
+
+/* RESULTS */
+
+@media(max-width:420px) {
     .month-grid {
         gap: 10px;
     }
@@ -488,13 +666,23 @@ button {
     .gallery-grid {
         gap: 7px;
     }
+
+    .top5-edit-row {
+        grid-template-columns: 25px 72px minmax(0,1fr);
+        gap: 7px;
+    }
+
+    .top5-edit-row img {
+        width: 72px;
+        height: 72px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- STAGE 1 -->
+<!-- STAGE 1: CUSTOMIZATION -->
 
 <section id="stage1" class="page">
 <div class="container welcome">
@@ -524,6 +712,7 @@ button {
             </button>
 
         </div>
+
     </div>
 
     <div class="choice-section">
@@ -532,7 +721,7 @@ button {
 
         <div class="choice-buttons">
 
-            <button class="choice-btn ship-btn"
+            <button class="choice-btn ship-btn selected"
                 id="rabbitBtn"
                 onclick="chooseShip('rabbit')">
                 🐰🦊
@@ -581,20 +770,18 @@ button {
 </section>
 
 
-<!-- STAGE 2 -->
+<!-- STAGE 2: MONTHLY SELECTION -->
 
 <section id="stage2" class="page hidden">
 <div class="container">
 
-    <button class="back-btn" onclick="goBack()">
+    <button class="back-btn" onclick="goBack(1)">
         ← <span id="backText">Back</span>
     </button>
 
     <div class="header">
 
-        <h1 id="wrappedTitle">
-            YEONBIN 2026 WRAPPED 🐰🦊
-        </h1>
+        <h1 id="wrappedTitle">YEONBIN 2026 WRAPPED 🐰🦊</h1>
 
         <p id="stageSubtitle">
             Choose your favorite moment for each month.
@@ -617,10 +804,9 @@ button {
 
     <div class="month-grid" id="monthGrid"></div>
 
-    <button
-        class="generate-btn"
+    <button class="generate-btn primary-btn"
         id="generateBtn"
-        onclick="generateWrapped()"
+        onclick="generateStage3()"
         disabled>
         GENERATE MY WRAPPED
     </button>
@@ -629,15 +815,13 @@ button {
         Complete all 12 months to generate your Wrapped!
     </p>
 
-    <p class="creator-credit">
-        made by @hourlyeonbin
-    </p>
+    <p class="creator-credit">made by @hourlyeonbin</p>
 
 </div>
 </section>
 
 
-<!-- MONTHLY GALLERY -->
+<!-- GALLERY MODAL -->
 
 <div class="modal hidden" id="galleryModal">
 <div class="modal-content">
@@ -665,53 +849,255 @@ button {
             type="file"
             id="imageUpload"
             accept="image/*"
-            multiple
             onchange="handleUpload(event)">
 
     </label>
 
-    <p class="upload-note" id="uploadNote">
-        You can also select pictures from your device.
+    <p class="small-note" id="uploadNote">
+        Choose a picture from your device.
     </p>
 
 </div>
 </div>
 
 
-<!-- FINAL WRAPPED -->
+<!-- STAGE 3: MONTHLY WRAPPED PREVIEW -->
 
-<div class="modal hidden" id="finalModal">
-<div class="modal-content final-content">
+<section id="stage3" class="page hidden">
+<div class="container">
 
-    <div class="modal-top">
+    <button class="back-btn" onclick="goBack(2)">
+        ← <span id="stage3Back">Back</span>
+    </button>
 
-        <h2 id="finalHeading">
-            YOUR WRAPPED IS READY!
-        </h2>
+    <div class="header">
 
-        <button class="close-btn"
-            onclick="closeFinal()">×</button>
+        <h1 id="stage3Title">YOUR 2026 WRAPPED</h1>
+
+        <p id="stage3Description">
+            Your year in pictures.
+        </p>
 
     </div>
 
-    <p class="modal-description" id="finalDescription">
-        Your 2026 memories in one picture.
-    </p>
+    <img id="stage3Preview"
+        class="poster-preview"
+        alt="Your 2026 Wrapped">
 
-    <img
-        id="finalPreview"
-        class="final-preview"
-        alt="Your completed 2026 Wrapped">
-
-    <button
-        class="download-btn"
-        id="downloadBtn"
-        onclick="downloadWrapped()">
+    <button class="download-btn"
+        id="stage3Download"
+        onclick="downloadStage3()">
         DOWNLOAD MY WRAPPED
     </button>
 
-    <p class="final-note" id="finalNote">
-        Save your Wrapped image to your device!
+    <p class="small-note" id="stage3Note">
+        Your 12 favorite moments in one picture.
+    </p>
+
+    <p class="creator-credit">made by @hourlyeonbin</p>
+
+</div>
+</section>
+
+
+<!-- STAGE 3 YES / NO POP-UP -->
+
+<div class="modal hidden" id="top5Question">
+
+<div class="modal-content question-content">
+
+    <h2 id="questionHeading">
+        ONE MORE THING...
+    </h2>
+
+    <p id="questionText">
+        Do you want to know your Top 5 Moments?
+    </p>
+
+    <p id="questionNote">
+        NOTE: It will use your chosen 12 moments.
+    </p>
+
+    <div class="question-buttons">
+
+        <button onclick="answerTop5(true)" id="yesButton">
+            YES!
+        </button>
+
+        <button onclick="answerTop5(false)" id="noButton">
+            NO
+        </button>
+
+    </div>
+
+</div>
+
+</div>
+
+
+<!-- STAGE 4: THIS OR THAT -->
+
+<section id="stage4" class="page hidden">
+<div class="container">
+
+    <button class="back-btn" onclick="goBack(3)">
+        ← <span id="stage4Back">Back</span>
+    </button>
+
+    <div class="header">
+
+        <h1 id="stage4Title">THIS OR THAT?</h1>
+
+        <p id="stage4Subtitle">
+            Let's find your Top 5 moments of 2026!
+        </p>
+
+    </div>
+
+    <div class="battle-info">
+
+        <h2 id="battleNumber">BATTLE #1</h2>
+
+        <p id="battleProgressText">0% SORTED</p>
+
+        <div class="battle-progress">
+            <div class="battle-progress-fill"
+                id="battleProgressFill"></div>
+        </div>
+
+    </div>
+
+    <div id="battleArea">
+
+        <div class="battle-grid">
+
+            <button class="battle-choice"
+                id="leftBattle"
+                onclick="chooseBattle('left')">
+
+                <img id="leftImage" alt="First moment">
+
+                <div class="moment-name" id="leftName"></div>
+
+                <div class="moment-date" id="leftDate"></div>
+
+                <span class="choice-word">THIS</span>
+
+            </button>
+
+            <button class="battle-choice"
+                id="rightBattle"
+                onclick="chooseBattle('right')">
+
+                <img id="rightImage" alt="Second moment">
+
+                <div class="moment-name" id="rightName"></div>
+
+                <div class="moment-date" id="rightDate"></div>
+
+                <span class="choice-word">THAT</span>
+
+            </button>
+
+        </div>
+
+        <p class="sorting-message" id="sortingMessage">
+            Tap the moment you like more!
+        </p>
+
+    </div>
+
+    <div id="sortingComplete" class="hidden">
+
+        <h2 id="sortingCompleteTitle"
+            style="text-align:center;font-family:Anton;font-weight:normal;">
+            SORTING COMPLETE!
+        </h2>
+
+        <p id="sortingCompleteText"
+            style="text-align:center;color:#777;font-size:13px;">
+            Your Top 5 moments are ready!
+        </p>
+
+        <button class="primary-btn"
+            onclick="openStage5()">
+            VIEW MY TOP 5
+        </button>
+
+    </div>
+
+    <p class="creator-credit">made by @hourlyeonbin</p>
+
+</div>
+</section>
+
+
+<!-- STAGE 5: TOP 5 EDITOR -->
+
+<section id="stage5" class="page hidden">
+<div class="container stage5-container">
+
+    <button class="back-btn" onclick="goBack(4)">
+        ← <span id="stage5Back">Back</span>
+    </button>
+
+    <div class="stage5-heading">
+
+        <h1>WHAT A YEAR!</h1>
+
+        <h2 id="top5Heading">MY TOP 5 MOMENTS</h2>
+
+    </div>
+
+    <p id="stage5Description"
+        style="text-align:center;font-size:13px;color:#777;">
+        Customize your Top 5 moment titles and dates.
+    </p>
+
+    <div class="top5-list" id="top5Editor"></div>
+
+    <button class="primary-btn"
+        id="generateTop5Button"
+        onclick="generateStage5()">
+        GENERATE MY TOP 5 POSTER
+    </button>
+
+    <p class="small-note" id="stage5Note">
+        Your Top 5 moments will appear in your final poster.
+    </p>
+
+    <p class="creator-credit">made by @hourlyeonbin</p>
+
+</div>
+</section>
+
+
+<!-- STAGE 5: FINAL POSTER -->
+
+<div class="modal hidden" id="stage5ResultModal">
+<div class="modal-content">
+
+    <div class="modal-top">
+
+        <h2 id="resultModalTitle">YOUR TOP 5!</h2>
+
+        <button class="close-btn"
+            onclick="closeStage5Result()">×</button>
+
+    </div>
+
+    <img id="stage5Preview"
+        class="poster-preview"
+        alt="Your Top 5 Moments">
+
+    <button class="download-btn"
+        onclick="downloadStage5()"
+        id="stage5DownloadButton">
+        DOWNLOAD MY TOP 5
+    </button>
+
+    <p class="small-note">
+        made by @hourlyeonbin
     </p>
 
 </div>
@@ -720,127 +1106,179 @@ button {
 
 <script>
 
-/* MONTHS */
+/* =====================================
+   MONTHS AND GALLERY
+===================================== */
 
 const months = [
-    { en: "JANUARY", ko: "1월", folder: "january" },
-    { en: "FEBRUARY", ko: "2월", folder: "february" },
-    { en: "MARCH", ko: "3월", folder: "march" },
-    { en: "APRIL", ko: "4월", folder: "april" },
-    { en: "MAY", ko: "5월", folder: "may" },
-    { en: "JUNE", ko: "6월", folder: "june" },
-    { en: "JULY", ko: "7월", folder: "july" },
-    { en: "AUGUST", ko: "8월", folder: "august" },
-    { en: "SEPTEMBER", ko: "9월", folder: "september" },
-    { en: "OCTOBER", ko: "10월", folder: "october" },
-    { en: "NOVEMBER", ko: "11월", folder: "november" },
-    { en: "DECEMBER", ko: "12월", folder: "december" }
+    {en:"JANUARY",ko:"1월",folder:"january"},
+    {en:"FEBRUARY",ko:"2월",folder:"february"},
+    {en:"MARCH",ko:"3월",folder:"march"},
+    {en:"APRIL",ko:"4월",folder:"april"},
+    {en:"MAY",ko:"5월",folder:"may"},
+    {en:"JUNE",ko:"6월",folder:"june"},
+    {en:"JULY",ko:"7월",folder:"july"},
+    {en:"AUGUST",ko:"8월",folder:"august"},
+    {en:"SEPTEMBER",ko:"9월",folder:"september"},
+    {en:"OCTOBER",ko:"10월",folder:"october"},
+    {en:"NOVEMBER",ko:"11월",folder:"november"},
+    {en:"DECEMBER",ko:"12월",folder:"december"}
 ];
 
-
-/* PRELOADED PICTURE GALLERY */
-
 const galleryImages = {
-    january: [],
-    february: [],
-    march: [],
-    april: [],
-    may: [],
-    june: [],
-    july: [],
-    august: [],
-    september: [],
-    october: [],
-    november: [],
-    december: []
+    january:[],
+    february:[],
+    march:[],
+    april:[],
+    may:[],
+    june:[],
+    july:[],
+    august:[],
+    september:[],
+    october:[],
+    november:[],
+    december:[]
 };
 
 
-/* USER SELECTIONS */
-
-let selectedLanguage = "en";
-let selectedShip = "rabbit";
-let activeMonth = null;
-let finalImageURL = null;
-
-const selectedImages = Array(12).fill(null);
-const uploadedImages = {};
-
-
-/* TRANSLATIONS */
+/* =====================================
+   TRANSLATIONS
+===================================== */
 
 const translations = {
 
     en: {
-        welcome: "Customize your experience.",
-        language: "LANGUAGE / 언어",
-        preference: "PREFERENCE / 취향",
-        optional: "The title will automatically use YEONBIN. If you want to change it to your preferred unit name, enter it here.",
-        example: "Ex: HYUNGAZ, NICKJUDYZ, SOOBJUN, ETC.",
-        placeholder: "YEONBIN",
-        start: "LET'S GO!",
-        back: "Back",
-        subtitle: "Choose your favorite moment for each month.",
-        progress: "YOUR PROGRESS",
-        gallery: "Choose your favorite picture.",
-        upload: "+ Upload your own picture",
-        note: "You can also select pictures from your device.",
-        empty: "No preloaded pictures yet.<br>Upload your own picture below!",
-        change: "CHANGE PICTURE",
-        add: "ADD PICTURE",
-        generate: "GENERATE MY WRAPPED",
-        incomplete: "Complete all 12 months to generate your Wrapped!",
-        complete: "All 12 months completed! Your Wrapped is ready.",
-        finalTitle: "YOUR WRAPPED IS READY!",
-        finalDescription: "Your 2026 memories in one picture.",
-        download: "DOWNLOAD MY WRAPPED",
-        finalNote: "Save your Wrapped image to your device!",
-        generating: "GENERATING...",
-        error: "There was a problem creating your image. Please try again."
+        welcome:"Customize your experience.",
+        language:"LANGUAGE / 언어",
+        preference:"PREFERENCE / 취향",
+        optional:"The title will automatically use YEONBIN. If you want to change it to your preferred unit name, enter it here.",
+        example:"Ex: HYUNGAZ, NICKJUDYZ, SOOBJUN, ETC.",
+        placeholder:"YEONBIN",
+        start:"LET'S GO!",
+        back:"Back",
+        subtitle:"Choose your favorite moment for each month.",
+        progress:"YOUR PROGRESS",
+        gallery:"Choose your favorite picture.",
+        upload:"+ Upload your own picture",
+        uploadNote:"Choose a picture from your device.",
+        empty:"No preloaded pictures yet.<br>Upload your own picture below!",
+        change:"CHANGE PICTURE",
+        add:"ADD PICTURE",
+        generate:"GENERATE MY WRAPPED",
+        incomplete:"Complete all 12 months to generate your Wrapped!",
+        complete:"All 12 months completed!",
+        stage3Title:"YOUR 2026 WRAPPED",
+        stage3Description:"Your year in pictures.",
+        stage3Download:"DOWNLOAD MY WRAPPED",
+        stage3Note:"Your 12 favorite moments in one picture.",
+        questionHeading:"ONE MORE THING...",
+        questionText:"Do you want to know your Top 5 Moments?",
+        questionNote:"NOTE: It will use your chosen 12 moments.",
+        yes:"YES!",
+        no:"NO",
+        stage4Title:"THIS OR THAT?",
+        stage4Subtitle:"Let's find your Top 5 moments of 2026!",
+        sorted:"SORTED",
+        battle:"BATTLE",
+        tap:"Tap the moment you like more!",
+        sortingComplete:"SORTING COMPLETE!",
+        ready:"Your Top 5 moments are ready!",
+        viewTop5:"VIEW MY TOP 5",
+        top5Heading:"MY TOP 5 MOMENTS",
+        stage5Description:"Customize your Top 5 moment titles and dates.",
+        momentName:"Moment name",
+        momentDate:"Date",
+        namePlaceholder:"Enter moment name",
+        datePlaceholder:"Enter date",
+        generateTop5:"GENERATE MY TOP 5 POSTER",
+        stage5Note:"Your Top 5 moments will appear in your final poster.",
+        resultTitle:"YOUR TOP 5!",
+        downloadTop5:"DOWNLOAD MY TOP 5"
     },
 
     ko: {
-        welcome: "나만의 경험을 만들어 보세요.",
-        language: "언어 / LANGUAGE",
-        preference: "취향 / PREFERENCE",
-        optional: "기본 제목은 YEONBIN으로 표시돼요. 원하는 유닛 이름으로 변경하고 싶다면 여기에 입력하세요.",
-        example: "예: HYUNGAZ, NICKJUDYZ, SOOBJUN 등",
-        placeholder: "YEONBIN",
-        start: "시작하기!",
-        back: "뒤로",
-        subtitle: "매달 가장 좋아하는 순간을 선택하세요.",
-        progress: "선택 진행 상황",
-        gallery: "가장 좋아하는 사진을 선택하세요.",
-        upload: "+ 내 사진 업로드하기",
-        note: "기기에서 사진을 선택할 수도 있어요.",
-        empty: "아직 등록된 사진이 없어요.<br>아래에서 직접 사진을 업로드하세요!",
-        change: "사진 변경하기",
-        add: "사진 추가하기",
-        generate: "나의 랩 만들기",
-        incomplete: "12개월을 모두 선택하면 나만의 랩을 만들 수 있어요!",
-        complete: "12개월 선택 완료! 나만의 랩이 준비됐어요.",
-        finalTitle: "나만의 랩이 완성됐어요!",
-        finalDescription: "2026년의 소중한 순간들을 한 장의 사진으로.",
-        download: "랩 다운로드하기",
-        finalNote: "완성된 이미지를 기기에 저장하세요!",
-        generating: "생성 중...",
-        error: "이미지를 만드는 중 문제가 발생했어요. 다시 시도해 주세요."
+        welcome:"나만의 경험을 만들어 보세요.",
+        language:"언어 / LANGUAGE",
+        preference:"취향 / PREFERENCE",
+        optional:"기본 제목은 YEONBIN으로 표시돼요. 원하는 유닛 이름으로 변경하고 싶다면 여기에 입력하세요.",
+        example:"예: 닉주디즈, 형아즈, 숩준, 연숩",
+        placeholder:"YEONBIN",
+        start:"시작하기!",
+        back:"뒤로",
+        subtitle:"매달 가장 좋아하는 순간을 선택하세요.",
+        progress:"선택 진행 상황",
+        gallery:"가장 좋아하는 사진을 선택하세요.",
+        upload:"+ 내 사진 업로드하기",
+        uploadNote:"기기에서 사진을 선택하세요.",
+        empty:"아직 등록된 사진이 없어요.<br>아래에서 직접 사진을 업로드하세요!",
+        change:"사진 변경하기",
+        add:"사진 추가하기",
+        generate:"나의 랩 만들기",
+        incomplete:"12개월을 모두 선택하면 나만의 랩을 만들 수 있어요!",
+        complete:"12개월 선택 완료!",
+        stage3Title:"나의 2026 랩",
+        stage3Description:"사진으로 돌아보는 나의 한 해.",
+        stage3Download:"랩 다운로드하기",
+        stage3Note:"내가 선택한 12개의 순간.",
+        questionHeading:"한 가지 더!",
+        questionText:"나의 TOP 5 순간을 확인해 볼까요?",
+        questionNote:"참고: 선택한 12개의 순간을 사용합니다.",
+        yes:"네!",
+        no:"아니요",
+        stage4Title:"THIS OR THAT?",
+        stage4Subtitle:"2026년 최고의 순간을 찾아보세요!",
+        sorted:"정렬 완료",
+        battle:"대결",
+        tap:"더 좋아하는 순간을 선택하세요!",
+        sortingComplete:"정렬 완료!",
+        ready:"나의 TOP 5 순간이 준비됐어요!",
+        viewTop5:"TOP 5 보기",
+        top5Heading:"MY TOP 5 MOMENTS",
+        stage5Description:"TOP 5 순간의 이름과 날짜를 수정하세요.",
+        momentName:"순간 이름",
+        momentDate:"날짜",
+        namePlaceholder:"순간 이름 입력",
+        datePlaceholder:"날짜 입력",
+        generateTop5:"TOP 5 포스터 만들기",
+        stage5Note:"선택한 TOP 5 순간이 포스터에 표시됩니다.",
+        resultTitle:"나의 TOP 5!",
+        downloadTop5:"TOP 5 다운로드하기"
     }
 
 };
 
 
-/* STAGE 1 CHOICES */
+/* =====================================
+   USER DATA
+===================================== */
+
+let selectedLanguage = "en";
+let selectedShip = "rabbit";
+let activeMonth = null;
+
+const selectedImages = Array(12).fill(null);
+
+const uploadedImages = {};
+
+let stage3ImageURL = null;
+let stage5ImageURL = null;
+
+let top5Indices = [];
+
+
+/* =====================================
+   STAGE 1
+===================================== */
 
 function chooseLanguage(language) {
 
     selectedLanguage = language;
 
     document.getElementById("englishBtn")
-        .classList.toggle("selected", language === "en");
+        .classList.toggle("selected",language==="en");
 
     document.getElementById("koreanBtn")
-        .classList.toggle("selected", language === "ko");
+        .classList.toggle("selected",language==="ko");
 
     updateWelcome();
 
@@ -852,15 +1290,13 @@ function chooseShip(ship) {
     selectedShip = ship;
 
     document.getElementById("rabbitBtn")
-        .classList.toggle("selected", ship === "rabbit");
+        .classList.toggle("selected",ship==="rabbit");
 
     document.getElementById("foxBtn")
-        .classList.toggle("selected", ship === "fox");
+        .classList.toggle("selected",ship==="fox");
 
 }
 
-
-/* UPDATE WELCOME PAGE */
 
 function updateWelcome() {
 
@@ -877,7 +1313,7 @@ function updateWelcome() {
 
     document.getElementById("optionalLabel").innerHTML =
         "<strong>" +
-        (selectedLanguage === "en" ? "Optional:" : "선택 사항:") +
+        (selectedLanguage==="en"?"Optional:":"선택 사항:") +
         "</strong> <span>" + t.optional + "</span>";
 
     document.getElementById("unitExample").textContent =
@@ -892,32 +1328,27 @@ function updateWelcome() {
 }
 
 
-/* GET WRAPPED TITLE */
+function getUnitName() {
 
-function getWrappedTitle() {
-
-    const customName = document
-        .getElementById("unitName")
-        .value.trim();
-
-    const unitName = customName || "YEONBIN";
-
-    const shipEmoji =
-        selectedShip === "rabbit" ? "🐰🦊" : "🦊🐰";
-
-    return unitName.toUpperCase() +
-        " 2026 WRAPPED " + shipEmoji;
+    return document.getElementById("unitName")
+        .value.trim().toUpperCase() || "YEONBIN";
 
 }
 
 
-/* START WRAPPED */
+function getWrappedTitle() {
+
+    const emoji =
+        selectedShip==="rabbit" ? "🐰🦊" : "🦊🐰";
+
+    return getUnitName() + " 2026 WRAPPED " + emoji;
+
+}
+
 
 function startWrapped() {
 
-    document.getElementById("stage1").classList.add("hidden");
-
-    document.getElementById("stage2").classList.remove("hidden");
+    showStage("stage2");
 
     document.documentElement.lang = selectedLanguage;
 
@@ -928,16 +1359,39 @@ function startWrapped() {
 }
 
 
-function goBack() {
+/* =====================================
+   NAVIGATION
+===================================== */
 
-    document.getElementById("stage2").classList.add("hidden");
+function showStage(id) {
 
-    document.getElementById("stage1").classList.remove("hidden");
+    [
+        "stage1",
+        "stage2",
+        "stage3",
+        "stage4",
+        "stage5"
+    ].forEach(stage => {
+
+        document.getElementById(stage)
+            .classList.toggle("hidden",stage!==id);
+
+    });
+
+    window.scrollTo(0,0);
 
 }
 
 
-/* UPDATE STAGE 2 */
+function goBack(stageNumber) {
+
+    if(stageNumber===1) showStage("stage1");
+    if(stageNumber===2) showStage("stage2");
+    if(stageNumber===3) showStage("stage3");
+    if(stageNumber===4) showStage("stage4");
+
+}
+
 
 function updateStage2() {
 
@@ -962,7 +1416,7 @@ function updateStage2() {
         t.upload;
 
     document.getElementById("uploadNote").textContent =
-        t.note;
+        t.uploadNote;
 
     document.getElementById("generateBtn").textContent =
         t.generate;
@@ -970,24 +1424,12 @@ function updateStage2() {
     document.getElementById("generateNote").textContent =
         t.incomplete;
 
-    document.getElementById("finalHeading").textContent =
-        t.finalTitle;
-
-    document.getElementById("finalDescription").textContent =
-        t.finalDescription;
-
-    document.getElementById("downloadBtn").textContent =
-        t.download;
-
-    document.getElementById("finalNote").textContent =
-        t.finalNote;
-
-    updateProgress();
-
 }
 
 
-/* MONTHLY SQUARES */
+/* =====================================
+   STAGE 2: MONTHLY SQUARES
+===================================== */
 
 function renderMonths() {
 
@@ -997,7 +1439,7 @@ function renderMonths() {
 
     grid.innerHTML = "";
 
-    months.forEach((month, index) => {
+    months.forEach((month,index)=>{
 
         const item = document.createElement("div");
 
@@ -1007,7 +1449,7 @@ function renderMonths() {
 
         card.className = "month-card";
 
-        if (selectedImages[index]) {
+        if(selectedImages[index]) {
 
             card.classList.add("filled");
 
@@ -1015,7 +1457,7 @@ function renderMonths() {
 
             image.src = selectedImages[index].src;
 
-            image.alt = month.en + " moment";
+            image.alt = month.en;
 
             card.appendChild(image);
 
@@ -1031,7 +1473,7 @@ function renderMonths() {
 
         }
 
-        card.onclick = () => openGallery(index);
+        card.onclick = ()=>openGallery(index);
 
         const label = document.createElement("div");
 
@@ -1047,9 +1489,7 @@ function renderMonths() {
             selectedImages[index] ? t.change : t.add;
 
         item.appendChild(card);
-
         item.appendChild(label);
-
         item.appendChild(change);
 
         grid.appendChild(item);
@@ -1061,18 +1501,39 @@ function renderMonths() {
 }
 
 
-/* OPEN GALLERY */
+function updateProgress() {
+
+    const count = selectedImages.filter(Boolean).length;
+
+    document.getElementById("progressCount").textContent =
+        count + " / 12";
+
+    document.getElementById("progressFill").style.width =
+        (count/12*100)+"%";
+
+    const t = translations[selectedLanguage];
+
+    document.getElementById("generateBtn").disabled =
+        count!==12;
+
+    document.getElementById("generateNote").textContent =
+        count===12 ? t.complete : t.incomplete;
+
+}
+
+
+/* =====================================
+   GALLERY
+===================================== */
 
 function openGallery(index) {
 
     activeMonth = index;
 
-    const month = months[index];
-
     const t = translations[selectedLanguage];
 
     document.getElementById("galleryTitle").textContent =
-        month[selectedLanguage];
+        months[index][selectedLanguage];
 
     document.getElementById("galleryDescription").textContent =
         t.gallery;
@@ -1097,29 +1558,22 @@ function closeGallery() {
 }
 
 
-/* DISPLAY GALLERY */
-
 function renderGallery() {
 
     const grid = document.getElementById("galleryGrid");
 
-    const month = months[activeMonth];
+    const folder = months[activeMonth].folder;
 
     const t = translations[selectedLanguage];
 
     grid.innerHTML = "";
 
     const images = [
-
-        ...galleryImages[month.folder].map(src => ({
-            src: src
-        })),
-
-        ...(uploadedImages[month.folder] || [])
-
+        ...galleryImages[folder],
+        ...(uploadedImages[folder] || [])
     ];
 
-    if (images.length === 0) {
+    if(images.length===0) {
 
         const empty = document.createElement("div");
 
@@ -1131,7 +1585,7 @@ function renderGallery() {
 
     }
 
-    images.forEach(image => {
+    images.forEach(image=>{
 
         const option = document.createElement("button");
 
@@ -1141,11 +1595,11 @@ function renderGallery() {
 
         img.src = image.src;
 
-        img.alt = "Selected moment";
+        img.alt = image.name || "Moment";
 
         option.appendChild(img);
 
-        option.onclick = () => selectImage(image);
+        option.onclick = ()=>selectImage(image);
 
         grid.appendChild(option);
 
@@ -1153,8 +1607,6 @@ function renderGallery() {
 
 }
 
-
-/* SELECT PICTURE */
 
 function selectImage(image) {
 
@@ -1167,92 +1619,66 @@ function selectImage(image) {
 }
 
 
-/* UPLOAD PERSONAL PICTURES */
-
 function handleUpload(event) {
 
-    const files = Array.from(event.target.files || []);
+    const file = event.target.files[0];
 
-    if (activeMonth === null || files.length === 0) {
+    if(activeMonth===null || !file) return;
+
+    if(!file.type.startsWith("image/")) {
+
+        alert("Please select an image.");
+
         return;
+
     }
 
-    const monthFolder = months[activeMonth].folder;
+    const folder = months[activeMonth].folder;
 
-    if (!uploadedImages[monthFolder]) {
-        uploadedImages[monthFolder] = [];
-    }
+    const reader = new FileReader();
 
-    files.forEach(file => {
+    reader.onload = function(e) {
 
-        if (!file.type.startsWith("image/")) {
-            return;
-        }
-
-        const reader = new FileReader();
-
-        reader.onload = function(e) {
-
-            const image = {
-                src: e.target.result,
-                name: file.name,
-                uploaded: true
-            };
-
-            uploadedImages[monthFolder].push(image);
-
-            renderGallery();
-
+        const image = {
+            src:e.target.result,
+            name:"",
+            date:"",
+            url:"",
+            uploaded:true,
+            fileName:file.name
         };
 
-        reader.readAsDataURL(file);
+        if(!uploadedImages[folder]) {
+            uploadedImages[folder] = [];
+        }
 
-    });
+        uploadedImages[folder].push(image);
+
+        selectImage(image);
+
+    };
+
+    reader.readAsDataURL(file);
 
     event.target.value = "";
 
 }
 
 
-/* PROGRESS BAR */
-
-function updateProgress() {
-
-    const count = selectedImages.filter(
-        image => image !== null
-    ).length;
-
-    document.getElementById("progressCount").textContent =
-        count + " / 12";
-
-    document.getElementById("progressFill").style.width =
-        (count / 12 * 100) + "%";
-
-    const generateBtn =
-        document.getElementById("generateBtn");
-
-    generateBtn.disabled = count !== 12;
-
-    const t = translations[selectedLanguage];
-
-    document.getElementById("generateNote").textContent =
-        count === 12 ? t.complete : t.incomplete;
-
-}
-
-
-/* LOAD IMAGE */
+/* =====================================
+   IMAGE UTILITIES
+===================================== */
 
 function loadImage(src) {
 
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve,reject)=>{
 
         const image = new Image();
 
-        image.onload = () => resolve(image);
+        image.onload = ()=>resolve(image);
 
-        image.onerror = () => reject(
-            new Error("Unable to load an image.")
+        image.onerror = ()=>reject(
+            new Error("Image could not be loaded.")
         );
 
         image.src = src;
@@ -1262,294 +1688,1024 @@ function loadImage(src) {
 }
 
 
-/* CROP IMAGE TO FIT SQUARE */
+function drawCrop(ctx,image,x,y,width,height) {
 
-function drawCroppedImage(ctx, image, x, y, width, height) {
+    const imageRatio = image.width/image.height;
 
-    const imageRatio = image.width / image.height;
+    const boxRatio = width/height;
 
-    const boxRatio = width / height;
+    let sx=0,sy=0,sw=image.width,sh=image.height;
 
-    let sourceX = 0;
-    let sourceY = 0;
-    let sourceWidth = image.width;
-    let sourceHeight = image.height;
+    if(imageRatio>boxRatio) {
 
-    if (imageRatio > boxRatio) {
+        sw=image.height*boxRatio;
 
-        sourceWidth = image.height * boxRatio;
-
-        sourceX = (image.width - sourceWidth) / 2;
+        sx=(image.width-sw)/2;
 
     } else {
 
-        sourceHeight = image.width / boxRatio;
+        sh=image.width/boxRatio;
 
-        sourceY = (image.height - sourceHeight) / 2;
+        sy=(image.height-sh)/2;
 
     }
 
     ctx.drawImage(
         image,
-        sourceX,
-        sourceY,
-        sourceWidth,
-        sourceHeight,
-        x,
-        y,
-        width,
-        height
+        sx,sy,sw,sh,
+        x,y,width,height
     );
 
 }
 
 
-/* GENERATE FINAL WRAPPED */
+function roundedRect(ctx,x,y,w,h,r) {
 
-async function generateWrapped() {
+    ctx.beginPath();
 
-    if (selectedImages.some(image => image === null)) {
-        return;
-    }
+    ctx.roundRect(x,y,w,h,r);
+
+}
+
+
+/* =====================================
+   STAGE 3: MONTHLY POSTER
+===================================== */
+
+async function generateStage3() {
+
+    if(selectedImages.some(image=>!image)) return;
 
     const button = document.getElementById("generateBtn");
 
-    const t = translations[selectedLanguage];
-
     button.disabled = true;
-
-    button.textContent = t.generating;
 
     try {
 
-        /* WAIT FOR FONTS */
-
         await document.fonts.ready;
-
-        /* CREATE POSTER */
 
         const canvas = document.createElement("canvas");
 
         const ctx = canvas.getContext("2d");
 
         canvas.width = 1800;
-
         canvas.height = 3000;
-
-        /* BACKGROUND */
 
         ctx.fillStyle = "#f5f2ed";
 
-        ctx.fillRect(
-            0,
-            0,
-            canvas.width,
-            canvas.height
-        );
+        ctx.fillRect(0,0,1800,3000);
 
-        /* MAIN TITLE */
-
-        const title = getWrappedTitle();
-
-        ctx.fillStyle = "#222222";
+        ctx.fillStyle = "#222";
 
         ctx.textAlign = "center";
-
         ctx.textBaseline = "middle";
 
-        let titleSize = 94;
+        let titleSize = 90;
 
-        if (title.length > 25) {
-            titleSize = 76;
-        }
+        if(getWrappedTitle().length>25) titleSize=72;
 
-        if (title.length > 34) {
-            titleSize = 62;
-        }
+        if(getWrappedTitle().length>35) titleSize=58;
 
-        ctx.font = titleSize + "px Anton";
+        ctx.font = titleSize+"px Anton";
 
         ctx.fillText(
-            title,
-            canvas.width / 2,
-            150,
+            getWrappedTitle(),
+            900,
+            145,
             1650
         );
 
-        /* SUBTITLE */
-
-        ctx.fillStyle = "#777777";
-
-        ctx.font = "bold 34px Anton";
+        ctx.font = "90px Anton";
 
         ctx.fillText(
-            selectedLanguage === "en"
-                ? "WHAT A YEAR!"
-                : "정말 멋진 한 해!",
-            canvas.width / 2,
-            260
+            selectedLanguage==="en" ?
+                "WHAT A YEAR!" : "정말 멋진 한 해!",
+            900,
+            270
         );
 
-        /* GRID SETTINGS */
+        const cellWidth=500;
+        const cellHeight=500;
+        const gapX=38;
+        const marginX=105;
+        const startY=380;
+        const rowSpacing=610;
 
-        const columns = 3;
+        for(let i=0;i<12;i++) {
 
-        const marginX = 105;
+            const row=Math.floor(i/3);
 
-        const gapX = 38;
+            const column=i%3;
 
-        const cellWidth = 500;
+            const x=marginX+column*(cellWidth+gapX);
 
-        const cellHeight = 500;
+            const y=startY+row*rowSpacing;
 
-        const startY = 380;
+            const image=await loadImage(selectedImages[i].src);
 
-        const rowSpacing = 610;
-
-        /* DRAW ALL 12 MONTHS */
-
-        for (let i = 0; i < 12; i++) {
-
-            const row = Math.floor(i / columns);
-
-            const column = i % columns;
-
-            const x =
-                marginX + column * (cellWidth + gapX);
-
-            const y =
-                startY + row * rowSpacing;
-
-            const image =
-                await loadImage(selectedImages[i].src);
-
-            /* DRAW PHOTO */
-
-            ctx.save();
-
-            ctx.beginPath();
-
-            ctx.rect(
-                x,
-                y,
-                cellWidth,
-                cellHeight
+            drawCrop(
+                ctx,image,
+                x,y,
+                cellWidth,cellHeight
             );
 
-            ctx.clip();
+            ctx.fillStyle="#222";
 
-            drawCroppedImage(
-                ctx,
-                image,
-                x,
-                y,
-                cellWidth,
-                cellHeight
-            );
+            ctx.textAlign="center";
 
-            ctx.restore();
-
-            /* MONTH LABEL */
-
-            ctx.fillStyle = "#222222";
-
-            ctx.textAlign = "center";
-
-            ctx.textBaseline = "middle";
-
-            ctx.font = "30px Anton";
+            ctx.font="30px Anton";
 
             ctx.fillText(
                 months[i][selectedLanguage],
-                x + cellWidth / 2,
-                y + cellHeight + 32
+                x+cellWidth/2,
+                y+cellHeight+35
+            );
+
+        }
+
+        ctx.fillStyle="#888";
+
+        ctx.font="25px DM Sans";
+
+        ctx.fillText(
+            "made by @hourlyeonbin",
+            900,
+            2890
+        );
+
+        stage3ImageURL=canvas.toDataURL("image/png");
+
+        document.getElementById("stage3Preview").src =
+            stage3ImageURL;
+
+        const t=translations[selectedLanguage];
+
+        document.getElementById("stage3Title").textContent =
+            t.stage3Title;
+
+        document.getElementById("stage3Description").textContent =
+            t.stage3Description;
+
+        document.getElementById("stage3Download").textContent =
+            t.stage3Download;
+
+        document.getElementById("stage3Note").textContent =
+            t.stage3Note;
+
+        document.getElementById("stage3Back").textContent =
+            t.back;
+
+        showStage("stage3");
+
+    } catch(error) {
+
+        console.error(error);
+
+        alert("Unable to generate your Wrapped. Please try again.");
+
+    } finally {
+
+        button.disabled=false;
+
+    }
+
+}
+
+
+/* =====================================
+   DOWNLOAD STAGE 3
+===================================== */
+
+function downloadStage3() {
+
+    if(!stage3ImageURL) return;
+
+    const link=document.createElement("a");
+
+    link.href=stage3ImageURL;
+
+    link.download=getUnitName()+"_2026_WRAPPED.png";
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    /* SHOW YES / NO POP-UP */
+
+    const t=translations[selectedLanguage];
+
+    document.getElementById("questionHeading").textContent =
+        t.questionHeading;
+
+    document.getElementById("questionText").textContent =
+        t.questionText;
+
+    document.getElementById("questionNote").textContent =
+        t.questionNote;
+
+    document.getElementById("yesButton").textContent =
+        t.yes;
+
+    document.getElementById("noButton").textContent =
+        t.no;
+
+    document.getElementById("top5Question")
+        .classList.remove("hidden");
+
+}
+
+
+function answerTop5(answer) {
+
+    document.getElementById("top5Question")
+        .classList.add("hidden");
+
+    if(answer) {
+
+        startSorting();
+
+        showStage("stage4");
+
+    } else {
+
+        showStage("stage3");
+
+    }
+
+}
+
+
+/* =====================================
+   STAGE 4: MERGE SORT
+===================================== */
+
+/*
+   Every month selection becomes one item.
+
+   The items are divided into smaller groups.
+   The user chooses THIS or THAT.
+   The winning item advances in the merge.
+   The process continues until all 12 are ranked.
+
+   No BOTH option is used.
+*/
+
+let sortRuns=[];
+let nextRuns=[];
+let currentLeft=[];
+let currentRight=[];
+let mergedRun=[];
+
+let leftPosition=0;
+let rightPosition=0;
+
+let pairPosition=0;
+
+let totalComparisons=0;
+let currentComparison=0;
+
+let sortFinished=false;
+
+
+function startSorting() {
+
+    sortRuns=selectedImages.map((image,index)=>[index]);
+
+    nextRuns=[];
+
+    currentLeft=[];
+    currentRight=[];
+    mergedRun=[];
+
+    leftPosition=0;
+    rightPosition=0;
+    pairPosition=0;
+
+    totalComparisons=0;
+    currentComparison=0;
+
+    sortFinished=false;
+
+    for(let size=12;size>1;size=Math.ceil(size/2)) {
+
+        totalComparisons+=size-1;
+
+    }
+
+    /*
+       The exact comparison count can vary.
+       Progress is therefore also updated from
+       completed comparisons.
+    */
+
+    document.getElementById("stage4Title").textContent =
+        translations[selectedLanguage].stage4Title;
+
+    document.getElementById("stage4Subtitle").textContent =
+        translations[selectedLanguage].stage4Subtitle;
+
+    document.getElementById("stage4Back").textContent =
+        translations[selectedLanguage].back;
+
+    document.getElementById("battleArea")
+        .classList.remove("hidden");
+
+    document.getElementById("sortingComplete")
+        .classList.add("hidden");
+
+    beginNextMerge();
+
+}
+
+
+function beginNextMerge() {
+
+    /*
+       Prepare another round if all pairs
+       in the current round are finished.
+    */
+
+    if(pairPosition>=sortRuns.length) {
+
+        if(nextRuns.length===0) {
+
+            if(sortRuns.length===1) {
+
+                finishSorting();
+
+                return;
+
+            }
+
+        }
+
+        sortRuns=nextRuns;
+
+        nextRuns=[];
+
+        pairPosition=0;
+
+    }
+
+    if(sortRuns.length===1) {
+
+        finishSorting();
+
+        return;
+
+    }
+
+    /*
+       Carry forward an unpaired group.
+    */
+
+    if(pairPosition+1>=sortRuns.length) {
+
+        nextRuns.push(sortRuns[pairPosition]);
+
+        pairPosition++;
+
+        beginNextMerge();
+
+        return;
+
+    }
+
+    currentLeft=sortRuns[pairPosition];
+
+    currentRight=sortRuns[pairPosition+1];
+
+    mergedRun=[];
+
+    leftPosition=0;
+
+    rightPosition=0;
+
+    showBattle();
+
+}
+
+
+function showBattle() {
+
+    /*
+       If one side is exhausted,
+       automatically append the remaining
+       items without asking extra questions.
+    */
+
+    while(
+        leftPosition>=currentLeft.length ||
+        rightPosition>=currentRight.length
+    ) {
+
+        if(leftPosition<currentLeft.length) {
+
+            mergedRun.push(
+                ...currentLeft.slice(leftPosition)
+            );
+
+            leftPosition=currentLeft.length;
+
+        }
+
+        if(rightPosition<currentRight.length) {
+
+            mergedRun.push(
+                ...currentRight.slice(rightPosition)
+            );
+
+            rightPosition=currentRight.length;
+
+        }
+
+        finishCurrentMerge();
+
+        if(sortFinished) return;
+
+        if(pairPosition<sortRuns.length) return;
+
+    }
+
+    const leftIndex=currentLeft[leftPosition];
+
+    const rightIndex=currentRight[rightPosition];
+
+    const leftItem=selectedImages[leftIndex];
+
+    const rightItem=selectedImages[rightIndex];
+
+    document.getElementById("leftImage").src =
+        leftItem.src;
+
+    document.getElementById("rightImage").src =
+        rightItem.src;
+
+    document.getElementById("leftName").textContent =
+        getMomentName(leftItem,leftIndex);
+
+    document.getElementById("rightName").textContent =
+        getMomentName(rightItem,rightIndex);
+
+    document.getElementById("leftDate").textContent =
+        getMomentDate(leftItem,leftIndex);
+
+    document.getElementById("rightDate").textContent =
+        getMomentDate(rightItem,rightIndex);
+
+    const battleNumber=currentComparison+1;
+
+    document.getElementById("battleNumber").textContent =
+        "BATTLE #"+battleNumber;
+
+    const percent=Math.min(
+        99,
+        Math.round(currentComparison/totalComparisons*100)
+    );
+
+    document.getElementById("battleProgressText").textContent =
+        percent+"% "+translations[selectedLanguage].sorted;
+
+    document.getElementById("battleProgressFill").style.width =
+        percent+"%";
+
+    document.getElementById("sortingMessage").textContent =
+        translations[selectedLanguage].tap;
+
+}
+
+
+function getMomentName(image,index) {
+
+    return image.name ||
+        (selectedLanguage==="en" ?
+            "Your "+months[index].en.toLowerCase()+" moment" :
+            months[index].ko+"의 순간");
+
+}
+
+
+function getMomentDate(image,index) {
+
+    return image.date ||
+        months[index][selectedLanguage];
+
+}
+
+
+/* THIS OR THAT CHOICE */
+
+function chooseBattle(choice) {
+
+    if(sortFinished) return;
+
+    if(choice==="left") {
+
+        mergedRun.push(
+            currentLeft[leftPosition]
+        );
+
+        leftPosition++;
+
+    } else {
+
+        mergedRun.push(
+            currentRight[rightPosition]
+        );
+
+        rightPosition++;
+
+    }
+
+    currentComparison++;
+
+    showBattle();
+
+}
+
+
+/* FINISH ONE MERGE */
+
+function finishCurrentMerge() {
+
+    nextRuns.push(mergedRun);
+
+    pairPosition+=2;
+
+    if(pairPosition>=sortRuns.length) {
+
+        sortRuns=nextRuns;
+
+        nextRuns=[];
+
+        pairPosition=0;
+
+        if(sortRuns.length===1) {
+
+            finishSorting();
+
+            return;
+
+        }
+
+    }
+
+    beginNextMerge();
+
+}
+
+
+/* FINISH ALL SORTING */
+
+function finishSorting() {
+
+    sortFinished=true;
+
+    const ranking=sortRuns[0];
+
+    top5Indices=ranking.slice(0,5);
+
+    document.getElementById("battleArea")
+        .classList.add("hidden");
+
+    document.getElementById("sortingComplete")
+        .classList.remove("hidden");
+
+    const t=translations[selectedLanguage];
+
+    document.getElementById("sortingCompleteTitle").textContent =
+        t.sortingComplete;
+
+    document.getElementById("sortingCompleteText").textContent =
+        t.ready;
+
+    document.querySelector("#sortingComplete .primary-btn")
+        .textContent=t.viewTop5;
+
+    document.getElementById("battleProgressText").textContent =
+        "100% "+t.sorted;
+
+    document.getElementById("battleProgressFill").style.width =
+        "100%";
+
+}
+
+
+/* =====================================
+   STAGE 5: TOP 5 EDITOR
+===================================== */
+
+function openStage5() {
+
+    showStage("stage5");
+
+    const t=translations[selectedLanguage];
+
+    document.getElementById("top5Heading").textContent =
+        t.top5Heading;
+
+    document.getElementById("stage5Description").textContent =
+        t.stage5Description;
+
+    document.getElementById("stage5Back").textContent =
+        t.back;
+
+    document.getElementById("generateTop5Button").textContent =
+        t.generateTop5;
+
+    document.getElementById("stage5Note").textContent =
+        t.stage5Note;
+
+    renderTop5Editor();
+
+}
+
+
+function renderTop5Editor() {
+
+    const editor=document.getElementById("top5Editor");
+
+    const t=translations[selectedLanguage];
+
+    editor.innerHTML="";
+
+    top5Indices.forEach((originalIndex,rank)=>{
+
+        const image=selectedImages[originalIndex];
+
+        const row=document.createElement("div");
+
+        row.className="top5-edit-row";
+
+        const number=document.createElement("div");
+
+        number.className="top5-rank";
+
+        number.textContent=rank+1;
+
+        const img=document.createElement("img");
+
+        img.src=image.src;
+
+        img.alt="Top "+(rank+1);
+
+        const fields=document.createElement("div");
+
+        fields.className="top5-fields";
+
+        const nameLabel=document.createElement("label");
+
+        nameLabel.textContent=t.momentName;
+
+        const nameInput=document.createElement("input");
+
+        nameInput.type="text";
+
+        nameInput.placeholder=t.namePlaceholder;
+
+        nameInput.value=image.name || "";
+
+        nameInput.maxLength=90;
+
+        nameInput.id="top5Name"+rank;
+
+        const dateLabel=document.createElement("label");
+
+        dateLabel.textContent=t.momentDate;
+
+        const dateInput=document.createElement("input");
+
+        dateInput.type="text";
+
+        dateInput.placeholder=t.datePlaceholder;
+
+        dateInput.value=image.date || "";
+
+        dateInput.maxLength=50;
+
+        dateInput.id="top5Date"+rank;
+
+        fields.appendChild(nameLabel);
+        fields.appendChild(nameInput);
+        fields.appendChild(dateLabel);
+        fields.appendChild(dateInput);
+
+        row.appendChild(number);
+        row.appendChild(img);
+        row.appendChild(fields);
+
+        editor.appendChild(row);
+
+    });
+
+}
+
+
+/* =====================================
+   STAGE 5: GENERATE POSTER
+===================================== */
+
+async function generateStage5() {
+
+    const button=document.getElementById("generateTop5Button");
+
+    button.disabled=true;
+
+    try {
+
+        await document.fonts.ready;
+
+        const canvas=document.createElement("canvas");
+
+        const ctx=canvas.getContext("2d");
+
+        /*
+           Temporary design.
+           Your uploaded background will be added later.
+        */
+
+        canvas.width=1200;
+        canvas.height=1800;
+
+        ctx.fillStyle="#171717";
+
+        ctx.fillRect(0,0,1200,1800);
+
+        const pink="#FA8D9B";
+
+        /* TITLE */
+
+        ctx.fillStyle=pink;
+
+        ctx.textAlign="center";
+
+        ctx.textBaseline="middle";
+
+        ctx.font="bold 95px DM Sans";
+
+        ctx.fillText("WHAT A YEAR!",600,155);
+
+        ctx.font="bold 65px DM Sans";
+
+        ctx.fillText("MY TOP 5 MOMENTS",600,255);
+
+        /*
+           FIVE RANKED PHOTOS
+        */
+
+        const imageX=155;
+        const imageSize=190;
+        const rankX=95;
+        const textX=390;
+        const startY=370;
+        const rowGap=275;
+
+        for(let i=0;i<5;i++) {
+
+            const originalIndex=top5Indices[i];
+
+            const image=selectedImages[originalIndex];
+
+            const y=startY+i*rowGap;
+
+            const nameInput=document.getElementById(
+                "top5Name"+i
+            );
+
+            const dateInput=document.getElementById(
+                "top5Date"+i
+            );
+
+            const name=nameInput.value.trim() ||
+                getMomentName(image,originalIndex);
+
+            const date=dateInput.value.trim() ||
+                getMomentDate(image,originalIndex);
+
+            /*
+               Save customized names and dates
+               into the selected image data.
+            */
+
+            image.name=name;
+
+            image.date=date;
+
+            const loaded=await loadImage(image.src);
+
+            drawCrop(
+                ctx,
+                loaded,
+                imageX,
+                y,
+                imageSize,
+                imageSize
+            );
+
+            /* RANK */
+
+            ctx.fillStyle=pink;
+
+            ctx.textAlign="center";
+
+            ctx.font="bold 65px DM Sans";
+
+            ctx.fillText(
+                String(i+1),
+                rankX,
+                y+imageSize/2
+            );
+
+            /* MOMENT NAME */
+
+            ctx.textAlign="left";
+
+            let fontSize=43;
+
+            if(name.length>18) fontSize=34;
+
+            if(name.length>28) fontSize=28;
+
+            ctx.font="bold "+fontSize+"px DM Sans";
+
+            const maxTextWidth=670;
+
+            drawWrappedText(
+                ctx,
+                name,
+                textX,
+                y+65,
+                maxTextWidth,
+                fontSize+10,
+                2
+            );
+
+            /* DATE */
+
+            ctx.font="32px DM Sans";
+
+            ctx.fillText(
+                date,
+                textX,
+                y+145,
+                maxTextWidth
             );
 
         }
 
         /* FOOTER */
 
-        ctx.fillStyle = "#888888";
+        ctx.fillStyle=pink;
 
-        ctx.textAlign = "center";
+        ctx.textAlign="center";
 
-        ctx.font = "25px DM Sans";
+        ctx.font="bold 35px DM Sans";
+
+        ctx.fillText(
+            getUnitName()+" 2026 WRAPPED",
+            600,
+            1740,
+            1050
+        );
+
+        ctx.font="25px DM Sans";
 
         ctx.fillText(
             "made by @hourlyeonbin",
-            canvas.width / 2,
-            2890
+            600,
+            1780
         );
 
-        /* EXPORT IMAGE */
+        stage5ImageURL=canvas.toDataURL("image/png");
 
-        finalImageURL = canvas.toDataURL("image/png");
+        document.getElementById("stage5Preview").src =
+            stage5ImageURL;
 
-        document.getElementById("finalPreview").src =
-            finalImageURL;
+        document.getElementById("resultModalTitle").textContent =
+            translations[selectedLanguage].resultTitle;
 
-        document.getElementById("finalModal")
+        document.getElementById("stage5DownloadButton").textContent =
+            translations[selectedLanguage].downloadTop5;
+
+        document.getElementById("stage5ResultModal")
             .classList.remove("hidden");
 
-    } catch (error) {
-
-        alert(t.error);
+    } catch(error) {
 
         console.error(error);
 
+        alert(
+            translations[selectedLanguage].error ||
+            "Unable to generate your poster. Please try again."
+        );
+
     } finally {
 
-        button.disabled = false;
-
-        button.textContent = t.generate;
+        button.disabled=false;
 
     }
 
 }
 
 
-/* DOWNLOAD FINAL IMAGE */
+/* WRAP LONG MOMENT NAMES */
 
-function downloadWrapped() {
+function drawWrappedText(ctx,text,x,y,maxWidth,lineHeight,maxLines) {
 
-    if (!finalImageURL) {
-        return;
+    const words=text.split(/\s+/);
+
+    let line="";
+    let lines=[];
+
+    for(let i=0;i<words.length;i++) {
+
+        const test=line ? line+" "+words[i] : words[i];
+
+        if(ctx.measureText(test).width>maxWidth && line) {
+
+            lines.push(line);
+
+            line=words[i];
+
+        } else {
+
+            line=test;
+
+        }
+
     }
 
-    const customName = document
-        .getElementById("unitName")
-        .value.trim();
+    if(line) lines.push(line);
 
-    const fileName = (
-        customName || "YEONBIN"
-    ).replace(/[^a-z0-9_-]/gi, "_");
+    if(lines.length>maxLines) {
 
-    const link = document.createElement("a");
+        lines=lines.slice(0,maxLines);
 
-    link.href = finalImageURL;
+        let last=lines[maxLines-1];
 
-    link.download = fileName + "_2026_WRAPPED.png";
+        while(
+            ctx.measureText(last+"...").width>maxWidth &&
+            last.length>1
+        ) {
+
+            last=last.slice(0,-1);
+
+        }
+
+        lines[maxLines-1]=last+"...";
+
+    }
+
+    lines.forEach((line,index)=>{
+
+        ctx.fillText(
+            line,
+            x,
+            y+index*lineHeight,
+            maxWidth
+        );
+
+    });
+
+}
+
+
+/* =====================================
+   DOWNLOAD STAGE 5
+===================================== */
+
+function downloadStage5() {
+
+    if(!stage5ImageURL) return;
+
+    const link=document.createElement("a");
+
+    link.href=stage5ImageURL;
+
+    link.download=getUnitName()+"_2026_TOP_5_MOMENTS.png";
 
     document.body.appendChild(link);
 
     link.click();
 
-    document.body.removeChild(link);
+    link.remove();
 
 }
 
 
-/* CLOSE FINAL PREVIEW */
+function closeStage5Result() {
 
-function closeFinal() {
-
-    document.getElementById("finalModal")
+    document.getElementById("stage5ResultModal")
         .classList.add("hidden");
 
 }
 
 
-/* INITIALIZE */
+/* =====================================
+   INITIALIZE
+===================================== */
 
 updateWelcome();
 
