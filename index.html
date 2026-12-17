@@ -4,7 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>YEONBIN 2026 WRAPPED</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -13,7 +18,7 @@
 
 body {
     margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: "DM Sans", "Noto Sans KR", sans-serif;
     background: #f5f2ed;
     color: #222;
 }
@@ -32,7 +37,7 @@ button {
 
 .page {
     min-height: 100vh;
-    padding: 35px 18px 35px;
+    padding: 35px 18px;
 }
 
 .container {
@@ -53,9 +58,11 @@ button {
 }
 
 .welcome h1 {
-    font-size: clamp(30px, 7vw, 54px);
-    letter-spacing: -2px;
+    font-family: "Anton", sans-serif;
+    font-size: clamp(38px, 8vw, 65px);
+    letter-spacing: 1px;
     margin: 0 0 10px;
+    font-weight: normal;
 }
 
 .subtitle {
@@ -70,8 +77,10 @@ button {
 }
 
 .choice-section h2 {
-    font-size: 14px;
-    letter-spacing: 2px;
+    font-family: "Anton", sans-serif;
+    font-size: 19px;
+    letter-spacing: 1px;
+    font-weight: normal;
     margin-bottom: 15px;
 }
 
@@ -103,41 +112,65 @@ button {
     font-size: 28px;
 }
 
+/* CUSTOM UNIT NAME */
+
 .optional-label {
-    font-size: 14px;
-    margin: 22px 0 7px;
+    font-size: 13px;
+    margin: 22px 0 13px;
     text-align: left;
     line-height: 1.6;
 }
 
 .optional-label strong {
-    font-weight: bold;
+    font-weight: 800;
 }
 
 .optional-label span {
-    font-weight: normal;
+    font-weight: 400;
+}
+
+.unit-title-line {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    flex-wrap: nowrap;
+    gap: 7px;
+    width: 100%;
 }
 
 .unit-input {
-    width: 100%;
-    max-width: 430px;
-    padding: 15px;
-    border: 2px solid #dedad4;
-    border-radius: 10px;
-    background: white;
+    width: 42%;
+    min-width: 0;
+    max-width: 180px;
+    border: none;
+    border-bottom: 2px solid #222;
+    border-radius: 0;
+    background: transparent;
     outline: none;
-    text-align: center;
-    font-size: 16px;
+    text-align: right;
+    font-family: "Anton", sans-serif;
+    font-size: clamp(20px, 5vw, 30px);
+    color: #222;
+    text-transform: uppercase;
+    padding: 4px 2px;
 }
 
-.unit-input:focus {
-    border-color: #222;
+.unit-input::placeholder {
+    color: #888;
+    opacity: 1;
+}
+
+.unit-suffix {
+    font-family: "Anton", sans-serif;
+    font-size: clamp(20px, 5vw, 30px);
+    white-space: nowrap;
+    letter-spacing: 0.5px;
 }
 
 .unit-example {
     font-size: 11px;
     color: #888;
-    margin: 8px 0 0;
+    margin: 9px 0 0;
 }
 
 .start-btn {
@@ -161,8 +194,10 @@ button {
 }
 
 .header h1 {
-    font-size: clamp(24px, 5vw, 39px);
-    letter-spacing: -1.5px;
+    font-family: "Anton", sans-serif;
+    font-size: clamp(29px, 6vw, 48px);
+    letter-spacing: 0.5px;
+    font-weight: normal;
     margin: 8px 0;
     overflow-wrap: anywhere;
 }
@@ -249,8 +284,8 @@ button {
 
 .month-label {
     text-align: center;
-    font-size: 12px;
-    font-weight: bold;
+    font-family: "Anton", sans-serif;
+    font-size: 15px;
     letter-spacing: 1px;
     margin-top: 9px;
 }
@@ -260,13 +295,6 @@ button {
     color: #888;
     font-size: 10px;
     margin-top: 4px;
-}
-
-.creator-credit {
-    text-align: center;
-    font-size: 12px;
-    color: #888;
-    margin: 35px 0 18px;
 }
 
 .generate-btn {
@@ -279,7 +307,7 @@ button {
     color: white;
     font-weight: bold;
     letter-spacing: 1px;
-    margin-top: 25px;
+    margin-top: 30px;
 }
 
 .generate-btn:disabled {
@@ -292,6 +320,13 @@ button {
     font-size: 11px;
     color: #888;
     margin-top: 9px;
+}
+
+.creator-credit {
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+    margin: 35px 0 18px;
 }
 
 /* GALLERY MODAL */
@@ -325,7 +360,9 @@ button {
 }
 
 .modal-top h2 {
-    font-size: 20px;
+    font-family: "Anton", sans-serif;
+    font-size: 24px;
+    font-weight: normal;
     margin: 0;
 }
 
@@ -404,15 +441,16 @@ button {
     margin-top: 9px;
 }
 
-/* FINAL WRAPPED */
+/* STAGE 3 */
 
 .final-content {
-    max-width: 700px;
+    max-width: 650px;
 }
 
 .final-preview {
-    width: 100%;
     display: block;
+    width: 100%;
+    height: auto;
     border-radius: 8px;
     margin-top: 20px;
     border: 1px solid #ddd;
@@ -444,7 +482,7 @@ button {
     }
 
     .month-label {
-        font-size: 10px;
+        font-size: 12px;
     }
 
     .gallery-grid {
@@ -464,13 +502,15 @@ button {
     <h1>WELCOME!</h1>
 
     <p class="subtitle" id="welcomeSubtitle">
-        Customize your hyungaz experience.
+        Customize your experience.
     </p>
 
     <div class="choice-section">
+
         <h2 id="languageHeading">LANGUAGE / 언어</h2>
 
         <div class="choice-buttons">
+
             <button class="choice-btn selected"
                 id="englishBtn"
                 onclick="chooseLanguage('en')">
@@ -482,6 +522,7 @@ button {
                 onclick="chooseLanguage('ko')">
                 한국어
             </button>
+
         </div>
     </div>
 
@@ -490,6 +531,7 @@ button {
         <h2 id="preferenceHeading">PREFERENCE / 취향</h2>
 
         <div class="choice-buttons">
+
             <button class="choice-btn ship-btn"
                 id="rabbitBtn"
                 onclick="chooseShip('rabbit')">
@@ -501,24 +543,30 @@ button {
                 onclick="chooseShip('fox')">
                 🦊🐰
             </button>
+
         </div>
 
         <p class="optional-label" id="optionalLabel">
             <strong>Optional:</strong>
-            <span>The title will automatically put YEONBIN 2026 but if you want to change it to your preferred unit name then put it here.</span>
+            <span>The title will automatically use YEONBIN. If you want to change it to your preferred unit name, enter it here.</span>
         </p>
 
-        <input
-            type="text"
-            id="unitName"
-            class="unit-input"
-            placeholder="YEONBIN"
-            maxlength="25"
-            autocomplete="off">
+        <div class="unit-title-line">
+
+            <input
+                type="text"
+                id="unitName"
+                class="unit-input"
+                placeholder="YEONBIN"
+                maxlength="25"
+                autocomplete="off">
+
+            <span class="unit-suffix">2026 WRAPPED</span>
+
+        </div>
 
         <p class="unit-example" id="unitExample">
-            _ 2026 WRAPPED<br>
-            ex: yeonbin, soobjun, hyungaz, nickjudyz
+            Ex: HYUNGAZ, NICKJUDYZ, SOOBJUN, ETC.
         </p>
 
     </div>
@@ -543,14 +591,19 @@ button {
     </button>
 
     <div class="header">
-        <h1 id="wrappedTitle">YEONBIN 2026 WRAPPED 🐰🦊</h1>
+
+        <h1 id="wrappedTitle">
+            YEONBIN 2026 WRAPPED 🐰🦊
+        </h1>
 
         <p id="stageSubtitle">
             Choose your favorite moment for each month.
         </p>
+
     </div>
 
     <div class="progress-area">
+
         <div class="progress-text">
             <span id="progressLabel">YOUR PROGRESS</span>
             <span id="progressCount">0 / 12</span>
@@ -559,6 +612,7 @@ button {
         <div class="progress-track">
             <div class="progress-fill" id="progressFill"></div>
         </div>
+
     </div>
 
     <div class="month-grid" id="monthGrid"></div>
@@ -575,7 +629,9 @@ button {
         Complete all 12 months to generate your Wrapped!
     </p>
 
-    <p class="creator-credit">made by @hourlyeonbin</p>
+    <p class="creator-credit">
+        made by @hourlyeonbin
+    </p>
 
 </div>
 </section>
@@ -587,10 +643,12 @@ button {
 <div class="modal-content">
 
     <div class="modal-top">
+
         <h2 id="galleryTitle">JANUARY</h2>
 
         <button class="close-btn"
             onclick="closeGallery()">×</button>
+
     </div>
 
     <p class="modal-description" id="galleryDescription">
@@ -600,6 +658,7 @@ button {
     <div class="gallery-grid" id="galleryGrid"></div>
 
     <label class="upload-btn">
+
         <span id="uploadText">+ Upload your own picture</span>
 
         <input
@@ -608,6 +667,7 @@ button {
             accept="image/*"
             multiple
             onchange="handleUpload(event)">
+
     </label>
 
     <p class="upload-note" id="uploadNote">
@@ -618,16 +678,20 @@ button {
 </div>
 
 
-<!-- FINAL WRAPPED PREVIEW -->
+<!-- FINAL WRAPPED -->
 
 <div class="modal hidden" id="finalModal">
 <div class="modal-content final-content">
 
     <div class="modal-top">
-        <h2 id="finalHeading">YOUR WRAPPED IS READY!</h2>
+
+        <h2 id="finalHeading">
+            YOUR WRAPPED IS READY!
+        </h2>
 
         <button class="close-btn"
             onclick="closeFinal()">×</button>
+
     </div>
 
     <p class="modal-description" id="finalDescription">
@@ -674,18 +738,7 @@ const months = [
 ];
 
 
-/* PRELOADED PICTURE GALLERY
-
-Add your actual pictures here later.
-
-Example:
-
-january: [
-    "images/january/moment-01.jpg",
-    "images/january/moment-02.jpg"
-],
-
-*/
+/* PRELOADED PICTURE GALLERY */
 
 const galleryImages = {
     january: [],
@@ -719,11 +772,11 @@ const uploadedImages = {};
 const translations = {
 
     en: {
-        welcome: "Customize your hyungaz experience.",
+        welcome: "Customize your experience.",
         language: "LANGUAGE / 언어",
         preference: "PREFERENCE / 취향",
-        optional: "The title will automatically put YEONBIN 2026 but if you want to change it to your preferred unit name then put it here.",
-        example: "_ 2026 WRAPPED<br>ex: yeonbin, soobjun, hyungaz, nickjudyz",
+        optional: "The title will automatically use YEONBIN. If you want to change it to your preferred unit name, enter it here.",
+        example: "Ex: HYUNGAZ, NICKJUDYZ, SOOBJUN, ETC.",
         placeholder: "YEONBIN",
         start: "LET'S GO!",
         back: "Back",
@@ -747,11 +800,11 @@ const translations = {
     },
 
     ko: {
-        welcome: "나만의 형아즈 경험을 만들어 보세요.",
+        welcome: "나만의 경험을 만들어 보세요.",
         language: "언어 / LANGUAGE",
         preference: "취향 / PREFERENCE",
-        optional: "기본 제목은 YEONBIN 2026으로 표시돼요. 원하는 유닛 이름으로 변경하고 싶다면 여기에 입력하세요.",
-        example: "_ 2026 WRAPPED<br>예: yeonbin, soobjun, hyungaz, nickjudyz",
+        optional: "기본 제목은 YEONBIN으로 표시돼요. 원하는 유닛 이름으로 변경하고 싶다면 여기에 입력하세요.",
+        example: "예: HYUNGAZ, NICKJUDYZ, SOOBJUN 등",
         placeholder: "YEONBIN",
         start: "시작하기!",
         back: "뒤로",
@@ -767,7 +820,7 @@ const translations = {
         incomplete: "12개월을 모두 선택하면 나만의 랩을 만들 수 있어요!",
         complete: "12개월 선택 완료! 나만의 랩이 준비됐어요.",
         finalTitle: "나만의 랩이 완성됐어요!",
-        finalDescription: "2026년의 추억을 한 장의 사진으로.",
+        finalDescription: "2026년의 소중한 순간들을 한 장의 사진으로.",
         download: "랩 다운로드하기",
         finalNote: "완성된 이미지를 기기에 저장하세요!",
         generating: "생성 중...",
@@ -807,6 +860,8 @@ function chooseShip(ship) {
 }
 
 
+/* UPDATE WELCOME PAGE */
+
 function updateWelcome() {
 
     const t = translations[selectedLanguage];
@@ -825,7 +880,7 @@ function updateWelcome() {
         (selectedLanguage === "en" ? "Optional:" : "선택 사항:") +
         "</strong> <span>" + t.optional + "</span>";
 
-    document.getElementById("unitExample").innerHTML =
+    document.getElementById("unitExample").textContent =
         t.example;
 
     document.getElementById("unitName").placeholder =
@@ -837,7 +892,7 @@ function updateWelcome() {
 }
 
 
-/* TITLE */
+/* GET WRAPPED TITLE */
 
 function getWrappedTitle() {
 
@@ -882,7 +937,7 @@ function goBack() {
 }
 
 
-/* STAGE 2 */
+/* UPDATE STAGE 2 */
 
 function updateStage2() {
 
@@ -960,7 +1015,7 @@ function renderMonths() {
 
             image.src = selectedImages[index].src;
 
-            image.alt = month.en + " Yeonbin moment";
+            image.alt = month.en + " moment";
 
             card.appendChild(image);
 
@@ -1006,7 +1061,7 @@ function renderMonths() {
 }
 
 
-/* GALLERY */
+/* OPEN GALLERY */
 
 function openGallery(index) {
 
@@ -1042,7 +1097,7 @@ function closeGallery() {
 }
 
 
-/* DISPLAY GALLERY PICTURES */
+/* DISPLAY GALLERY */
 
 function renderGallery() {
 
@@ -1086,7 +1141,7 @@ function renderGallery() {
 
         img.src = image.src;
 
-        img.alt = "Yeonbin moment";
+        img.alt = "Selected moment";
 
         option.appendChild(img);
 
@@ -1112,7 +1167,7 @@ function selectImage(image) {
 }
 
 
-/* PERSONAL UPLOADS */
+/* UPLOAD PERSONAL PICTURES */
 
 function handleUpload(event) {
 
@@ -1125,9 +1180,7 @@ function handleUpload(event) {
     const monthFolder = months[activeMonth].folder;
 
     if (!uploadedImages[monthFolder]) {
-
         uploadedImages[monthFolder] = [];
-
     }
 
     files.forEach(file => {
@@ -1141,13 +1194,9 @@ function handleUpload(event) {
         reader.onload = function(e) {
 
             const image = {
-
                 src: e.target.result,
-
                 name: file.name,
-
                 uploaded: true
-
             };
 
             uploadedImages[monthFolder].push(image);
@@ -1179,7 +1228,8 @@ function updateProgress() {
     document.getElementById("progressFill").style.width =
         (count / 12 * 100) + "%";
 
-    const generateBtn = document.getElementById("generateBtn");
+    const generateBtn =
+        document.getElementById("generateBtn");
 
     generateBtn.disabled = count !== 12;
 
@@ -1191,7 +1241,7 @@ function updateProgress() {
 }
 
 
-/* LOAD AN IMAGE FOR CANVAS */
+/* LOAD IMAGE */
 
 function loadImage(src) {
 
@@ -1212,7 +1262,7 @@ function loadImage(src) {
 }
 
 
-/* DRAW IMAGE WITH CROPPING */
+/* CROP IMAGE TO FIT SQUARE */
 
 function drawCroppedImage(ctx, image, x, y, width, height) {
 
@@ -1272,23 +1322,32 @@ async function generateWrapped() {
 
     try {
 
+        /* WAIT FOR FONTS */
+
+        await document.fonts.ready;
+
+        /* CREATE POSTER */
+
         const canvas = document.createElement("canvas");
 
         const ctx = canvas.getContext("2d");
 
-        /* POSTER SIZE */
-
         canvas.width = 1800;
 
-        canvas.height = 2400;
+        canvas.height = 3000;
 
         /* BACKGROUND */
 
         ctx.fillStyle = "#f5f2ed";
 
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillRect(
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
 
-        /* TITLE */
+        /* MAIN TITLE */
 
         const title = getWrappedTitle();
 
@@ -1298,56 +1357,54 @@ async function generateWrapped() {
 
         ctx.textBaseline = "middle";
 
-        let titleSize = 92;
+        let titleSize = 94;
 
         if (title.length > 25) {
-            titleSize = 75;
+            titleSize = 76;
         }
 
         if (title.length > 34) {
-            titleSize = 60;
+            titleSize = 62;
         }
 
-        ctx.font = "bold " + titleSize + "px Arial";
+        ctx.font = titleSize + "px Anton";
 
         ctx.fillText(
             title,
             canvas.width / 2,
-            160,
-            1600
+            150,
+            1650
         );
 
         /* SUBTITLE */
 
         ctx.fillStyle = "#777777";
 
-        ctx.font = "24px Arial";
+        ctx.font = "bold 34px Anton";
 
         ctx.fillText(
             selectedLanguage === "en"
-                ? "YOUR YEAR IN YEONBIN MOMENTS"
-                : "2026년의 소중한 순간들",
+                ? "WHAT A YEAR!"
+                : "정말 멋진 한 해!",
             canvas.width / 2,
-            245
+            260
         );
 
-        /* GRID DIMENSIONS */
+        /* GRID SETTINGS */
 
         const columns = 3;
-
-        const rows = 4;
 
         const marginX = 105;
 
         const gapX = 38;
 
-        const gapY = 38;
-
         const cellWidth = 500;
 
         const cellHeight = 500;
 
-        const startY = 330;
+        const startY = 380;
+
+        const rowSpacing = 610;
 
         /* DRAW ALL 12 MONTHS */
 
@@ -1357,17 +1414,27 @@ async function generateWrapped() {
 
             const column = i % columns;
 
-            const x = marginX + column * (cellWidth + gapX);
+            const x =
+                marginX + column * (cellWidth + gapX);
 
-            const y = startY + row * (cellHeight + gapY);
+            const y =
+                startY + row * rowSpacing;
 
-            const image = await loadImage(selectedImages[i].src);
+            const image =
+                await loadImage(selectedImages[i].src);
+
+            /* DRAW PHOTO */
 
             ctx.save();
 
             ctx.beginPath();
 
-            ctx.rect(x, y, cellWidth, cellHeight);
+            ctx.rect(
+                x,
+                y,
+                cellWidth,
+                cellHeight
+            );
 
             ctx.clip();
 
@@ -1388,12 +1455,14 @@ async function generateWrapped() {
 
             ctx.textAlign = "center";
 
-            ctx.font = "bold 28px Arial";
+            ctx.textBaseline = "middle";
+
+            ctx.font = "30px Anton";
 
             ctx.fillText(
                 months[i][selectedLanguage],
                 x + cellWidth / 2,
-                y + cellHeight + 22
+                y + cellHeight + 32
             );
 
         }
@@ -1404,15 +1473,15 @@ async function generateWrapped() {
 
         ctx.textAlign = "center";
 
-        ctx.font = "25px Arial";
+        ctx.font = "25px DM Sans";
 
         ctx.fillText(
             "made by @hourlyeonbin",
             canvas.width / 2,
-            2335
+            2890
         );
 
-        /* CREATE IMAGE */
+        /* EXPORT IMAGE */
 
         finalImageURL = canvas.toDataURL("image/png");
 
@@ -1425,6 +1494,8 @@ async function generateWrapped() {
     } catch (error) {
 
         alert(t.error);
+
+        console.error(error);
 
     } finally {
 
