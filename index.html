@@ -18,8 +18,11 @@ body {
     color: #222;
 }
 
-button {
+button, input {
     font: inherit;
+}
+
+button {
     cursor: pointer;
 }
 
@@ -29,7 +32,7 @@ button {
 
 .page {
     min-height: 100vh;
-    padding: 35px 18px 60px;
+    padding: 35px 18px 35px;
 }
 
 .container {
@@ -100,6 +103,43 @@ button {
     font-size: 28px;
 }
 
+.optional-label {
+    font-size: 14px;
+    margin: 22px 0 7px;
+    text-align: left;
+    line-height: 1.6;
+}
+
+.optional-label strong {
+    font-weight: bold;
+}
+
+.optional-label span {
+    font-weight: normal;
+}
+
+.unit-input {
+    width: 100%;
+    max-width: 430px;
+    padding: 15px;
+    border: 2px solid #dedad4;
+    border-radius: 10px;
+    background: white;
+    outline: none;
+    text-align: center;
+    font-size: 16px;
+}
+
+.unit-input:focus {
+    border-color: #222;
+}
+
+.unit-example {
+    font-size: 11px;
+    color: #888;
+    margin: 8px 0 0;
+}
+
 .start-btn {
     width: 100%;
     max-width: 430px;
@@ -110,12 +150,7 @@ button {
     color: white;
     font-weight: bold;
     letter-spacing: 1px;
-    margin-top: 10px;
-}
-
-.start-btn:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
+    margin-top: 30px;
 }
 
 /* STAGE 2 */
@@ -225,6 +260,38 @@ button {
     color: #888;
     font-size: 10px;
     margin-top: 4px;
+}
+
+.creator-credit {
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+    margin: 35px 0 18px;
+}
+
+.generate-btn {
+    display: block;
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 12px;
+    background: #222;
+    color: white;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-top: 25px;
+}
+
+.generate-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.generate-note {
+    text-align: center;
+    font-size: 11px;
+    color: #888;
+    margin-top: 9px;
 }
 
 /* GALLERY MODAL */
@@ -337,6 +404,40 @@ button {
     margin-top: 9px;
 }
 
+/* FINAL WRAPPED */
+
+.final-content {
+    max-width: 700px;
+}
+
+.final-preview {
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+    margin-top: 20px;
+    border: 1px solid #ddd;
+}
+
+.download-btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    background: #222;
+    color: white;
+    font-weight: bold;
+    margin-top: 16px;
+}
+
+.final-note {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
 @media (max-width: 420px) {
     .month-grid {
         gap: 10px;
@@ -355,125 +456,201 @@ button {
 
 <body>
 
-<!-- STAGE 1: PERSONALIZATION -->
+<!-- STAGE 1 -->
 
 <section id="stage1" class="page">
-    <div class="container welcome">
+<div class="container welcome">
 
-        <h1>WELCOME!</h1>
-        <p class="subtitle" id="welcomeSubtitle">
-            Customize your Yeonbin experience.
+    <h1>WELCOME!</h1>
+
+    <p class="subtitle" id="welcomeSubtitle">
+        Customize your hyungaz experience.
+    </p>
+
+    <div class="choice-section">
+        <h2 id="languageHeading">LANGUAGE / 언어</h2>
+
+        <div class="choice-buttons">
+            <button class="choice-btn selected"
+                id="englishBtn"
+                onclick="chooseLanguage('en')">
+                English
+            </button>
+
+            <button class="choice-btn"
+                id="koreanBtn"
+                onclick="chooseLanguage('ko')">
+                한국어
+            </button>
+        </div>
+    </div>
+
+    <div class="choice-section">
+
+        <h2 id="preferenceHeading">PREFERENCE / 취향</h2>
+
+        <div class="choice-buttons">
+            <button class="choice-btn ship-btn"
+                id="rabbitBtn"
+                onclick="chooseShip('rabbit')">
+                🐰🦊
+            </button>
+
+            <button class="choice-btn ship-btn"
+                id="foxBtn"
+                onclick="chooseShip('fox')">
+                🦊🐰
+            </button>
+        </div>
+
+        <p class="optional-label" id="optionalLabel">
+            <strong>Optional:</strong>
+            <span>The title will automatically put YEONBIN 2026 but if you want to change it to your preferred unit name then put it here.</span>
         </p>
 
-        <div class="choice-section">
-            <h2 id="languageHeading">LANGUAGE / 언어</h2>
+        <input
+            type="text"
+            id="unitName"
+            class="unit-input"
+            placeholder="YEONBIN"
+            maxlength="25"
+            autocomplete="off">
 
-            <div class="choice-buttons">
-                <button class="choice-btn selected"
-                    id="englishBtn"
-                    onclick="chooseLanguage('en')">
-                    English
-                </button>
-
-                <button class="choice-btn"
-                    id="koreanBtn"
-                    onclick="chooseLanguage('ko')">
-                    한국어
-                </button>
-            </div>
-        </div>
-
-        <div class="choice-section">
-            <h2 id="preferenceHeading">PREFERENCE / 취향</h2>
-
-            <div class="choice-buttons">
-                <button class="choice-btn ship-btn"
-                    id="rabbitBtn"
-                    onclick="chooseShip('rabbit')">
-                    🐰🦊
-                </button>
-
-                <button class="choice-btn ship-btn"
-                    id="foxBtn"
-                    onclick="chooseShip('fox')">
-                    🦊🐰
-                </button>
-            </div>
-        </div>
-
-        <button class="start-btn"
-            id="startBtn"
-            onclick="startWrapped()">
-            LET'S GO!
-        </button>
+        <p class="unit-example" id="unitExample">
+            _ 2026 WRAPPED<br>
+            ex: yeonbin, soobjun, hyungaz, nickjudyz
+        </p>
 
     </div>
+
+    <button class="start-btn"
+        id="startBtn"
+        onclick="startWrapped()">
+        LET'S GO!
+    </button>
+
+</div>
 </section>
 
 
-<!-- STAGE 2: MONTHLY SELECTION -->
+<!-- STAGE 2 -->
 
 <section id="stage2" class="page hidden">
-    <div class="container">
+<div class="container">
 
-        <button class="back-btn" onclick="goBack()">
-            ← <span id="backText">Back</span>
-        </button>
+    <button class="back-btn" onclick="goBack()">
+        ← <span id="backText">Back</span>
+    </button>
 
-        <div class="header">
-            <h1 id="wrappedTitle">YEONBIN 2026 WRAPPED 🐰🦊</h1>
-            <p id="stageSubtitle">
-                Choose your favorite moment for each month.
-            </p>
-        </div>
+    <div class="header">
+        <h1 id="wrappedTitle">YEONBIN 2026 WRAPPED 🐰🦊</h1>
 
-        <div class="progress-area">
-            <div class="progress-text">
-                <span id="progressLabel">YOUR PROGRESS</span>
-                <span id="progressCount">0 / 12</span>
-            </div>
-
-            <div class="progress-track">
-                <div class="progress-fill" id="progressFill"></div>
-            </div>
-        </div>
-
-        <div class="month-grid" id="monthGrid"></div>
-
+        <p id="stageSubtitle">
+            Choose your favorite moment for each month.
+        </p>
     </div>
+
+    <div class="progress-area">
+        <div class="progress-text">
+            <span id="progressLabel">YOUR PROGRESS</span>
+            <span id="progressCount">0 / 12</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <div class="month-grid" id="monthGrid"></div>
+
+    <button
+        class="generate-btn"
+        id="generateBtn"
+        onclick="generateWrapped()"
+        disabled>
+        GENERATE MY WRAPPED
+    </button>
+
+    <p class="generate-note" id="generateNote">
+        Complete all 12 months to generate your Wrapped!
+    </p>
+
+    <p class="creator-credit">made by @hourlyeonbin</p>
+
+</div>
 </section>
 
 
 <!-- MONTHLY GALLERY -->
 
 <div class="modal hidden" id="galleryModal">
-    <div class="modal-content">
+<div class="modal-content">
 
-        <div class="modal-top">
-            <h2 id="galleryTitle">JANUARY</h2>
-            <button class="close-btn" onclick="closeGallery()">×</button>
-        </div>
+    <div class="modal-top">
+        <h2 id="galleryTitle">JANUARY</h2>
 
-        <p class="modal-description" id="galleryDescription">
-            Choose your favorite picture.
-        </p>
-
-        <div class="gallery-grid" id="galleryGrid"></div>
-
-        <label class="upload-btn">
-            <span id="uploadText">+ Upload your own picture</span>
-            <input type="file"
-                id="imageUpload"
-                accept="image/*"
-                multiple
-                onchange="handleUpload(event)">
-        </label>
-
-        <p class="upload-note" id="uploadNote">
-            You can also select pictures from your device.
-        </p>
-
+        <button class="close-btn"
+            onclick="closeGallery()">×</button>
     </div>
+
+    <p class="modal-description" id="galleryDescription">
+        Choose your favorite picture.
+    </p>
+
+    <div class="gallery-grid" id="galleryGrid"></div>
+
+    <label class="upload-btn">
+        <span id="uploadText">+ Upload your own picture</span>
+
+        <input
+            type="file"
+            id="imageUpload"
+            accept="image/*"
+            multiple
+            onchange="handleUpload(event)">
+    </label>
+
+    <p class="upload-note" id="uploadNote">
+        You can also select pictures from your device.
+    </p>
+
+</div>
+</div>
+
+
+<!-- FINAL WRAPPED PREVIEW -->
+
+<div class="modal hidden" id="finalModal">
+<div class="modal-content final-content">
+
+    <div class="modal-top">
+        <h2 id="finalHeading">YOUR WRAPPED IS READY!</h2>
+
+        <button class="close-btn"
+            onclick="closeFinal()">×</button>
+    </div>
+
+    <p class="modal-description" id="finalDescription">
+        Your 2026 memories in one picture.
+    </p>
+
+    <img
+        id="finalPreview"
+        class="final-preview"
+        alt="Your completed 2026 Wrapped">
+
+    <button
+        class="download-btn"
+        id="downloadBtn"
+        onclick="downloadWrapped()">
+        DOWNLOAD MY WRAPPED
+    </button>
+
+    <p class="final-note" id="finalNote">
+        Save your Wrapped image to your device!
+    </p>
+
+</div>
 </div>
 
 
@@ -499,7 +676,7 @@ const months = [
 
 /* PRELOADED PICTURE GALLERY
 
-Add your pictures here later.
+Add your actual pictures here later.
 
 Example:
 
@@ -531,16 +708,23 @@ const galleryImages = {
 let selectedLanguage = "en";
 let selectedShip = "rabbit";
 let activeMonth = null;
+let finalImageURL = null;
 
 const selectedImages = Array(12).fill(null);
-
 const uploadedImages = {};
 
+
+/* TRANSLATIONS */
+
 const translations = {
+
     en: {
-        welcome: "Customize your Yeonbin experience.",
+        welcome: "Customize your hyungaz experience.",
         language: "LANGUAGE / 언어",
         preference: "PREFERENCE / 취향",
+        optional: "The title will automatically put YEONBIN 2026 but if you want to change it to your preferred unit name then put it here.",
+        example: "_ 2026 WRAPPED<br>ex: yeonbin, soobjun, hyungaz, nickjudyz",
+        placeholder: "YEONBIN",
         start: "LET'S GO!",
         back: "Back",
         subtitle: "Choose your favorite moment for each month.",
@@ -550,13 +734,25 @@ const translations = {
         note: "You can also select pictures from your device.",
         empty: "No preloaded pictures yet.<br>Upload your own picture below!",
         change: "CHANGE PICTURE",
-        add: "ADD PICTURE"
+        add: "ADD PICTURE",
+        generate: "GENERATE MY WRAPPED",
+        incomplete: "Complete all 12 months to generate your Wrapped!",
+        complete: "All 12 months completed! Your Wrapped is ready.",
+        finalTitle: "YOUR WRAPPED IS READY!",
+        finalDescription: "Your 2026 memories in one picture.",
+        download: "DOWNLOAD MY WRAPPED",
+        finalNote: "Save your Wrapped image to your device!",
+        generating: "GENERATING...",
+        error: "There was a problem creating your image. Please try again."
     },
 
     ko: {
-        welcome: "나만의 연빈 경험을 만들어 보세요.",
+        welcome: "나만의 형아즈 경험을 만들어 보세요.",
         language: "언어 / LANGUAGE",
         preference: "취향 / PREFERENCE",
+        optional: "기본 제목은 YEONBIN 2026으로 표시돼요. 원하는 유닛 이름으로 변경하고 싶다면 여기에 입력하세요.",
+        example: "_ 2026 WRAPPED<br>예: yeonbin, soobjun, hyungaz, nickjudyz",
+        placeholder: "YEONBIN",
         start: "시작하기!",
         back: "뒤로",
         subtitle: "매달 가장 좋아하는 순간을 선택하세요.",
@@ -566,14 +762,25 @@ const translations = {
         note: "기기에서 사진을 선택할 수도 있어요.",
         empty: "아직 등록된 사진이 없어요.<br>아래에서 직접 사진을 업로드하세요!",
         change: "사진 변경하기",
-        add: "사진 추가하기"
+        add: "사진 추가하기",
+        generate: "나의 랩 만들기",
+        incomplete: "12개월을 모두 선택하면 나만의 랩을 만들 수 있어요!",
+        complete: "12개월 선택 완료! 나만의 랩이 준비됐어요.",
+        finalTitle: "나만의 랩이 완성됐어요!",
+        finalDescription: "2026년의 추억을 한 장의 사진으로.",
+        download: "랩 다운로드하기",
+        finalNote: "완성된 이미지를 기기에 저장하세요!",
+        generating: "생성 중...",
+        error: "이미지를 만드는 중 문제가 발생했어요. 다시 시도해 주세요."
     }
+
 };
 
 
 /* STAGE 1 CHOICES */
 
 function chooseLanguage(language) {
+
     selectedLanguage = language;
 
     document.getElementById("englishBtn")
@@ -583,9 +790,12 @@ function chooseLanguage(language) {
         .classList.toggle("selected", language === "ko");
 
     updateWelcome();
+
 }
 
+
 function chooseShip(ship) {
+
     selectedShip = ship;
 
     document.getElementById("rabbitBtn")
@@ -593,61 +803,141 @@ function chooseShip(ship) {
 
     document.getElementById("foxBtn")
         .classList.toggle("selected", ship === "fox");
+
 }
 
+
 function updateWelcome() {
+
     const t = translations[selectedLanguage];
 
-    document.getElementById("welcomeSubtitle").textContent = t.welcome;
-    document.getElementById("languageHeading").textContent = t.language;
-    document.getElementById("preferenceHeading").textContent = t.preference;
-    document.getElementById("startBtn").textContent = t.start;
+    document.getElementById("welcomeSubtitle").textContent =
+        t.welcome;
+
+    document.getElementById("languageHeading").textContent =
+        t.language;
+
+    document.getElementById("preferenceHeading").textContent =
+        t.preference;
+
+    document.getElementById("optionalLabel").innerHTML =
+        "<strong>" +
+        (selectedLanguage === "en" ? "Optional:" : "선택 사항:") +
+        "</strong> <span>" + t.optional + "</span>";
+
+    document.getElementById("unitExample").innerHTML =
+        t.example;
+
+    document.getElementById("unitName").placeholder =
+        t.placeholder;
+
+    document.getElementById("startBtn").textContent =
+        t.start;
+
+}
+
+
+/* TITLE */
+
+function getWrappedTitle() {
+
+    const customName = document
+        .getElementById("unitName")
+        .value.trim();
+
+    const unitName = customName || "YEONBIN";
+
+    const shipEmoji =
+        selectedShip === "rabbit" ? "🐰🦊" : "🦊🐰";
+
+    return unitName.toUpperCase() +
+        " 2026 WRAPPED " + shipEmoji;
+
 }
 
 
 /* START WRAPPED */
 
 function startWrapped() {
+
     document.getElementById("stage1").classList.add("hidden");
+
     document.getElementById("stage2").classList.remove("hidden");
 
     document.documentElement.lang = selectedLanguage;
 
-    const shipEmoji = selectedShip === "rabbit" ? "🐰🦊" : "🦊🐰";
-
-    document.getElementById("wrappedTitle").textContent =
-        "YEONBIN 2026 WRAPPED " + shipEmoji;
-
     updateStage2();
+
     renderMonths();
+
 }
+
 
 function goBack() {
+
     document.getElementById("stage2").classList.add("hidden");
+
     document.getElementById("stage1").classList.remove("hidden");
+
 }
 
 
-/* STAGE 2 TRANSLATIONS */
+/* STAGE 2 */
 
 function updateStage2() {
+
     const t = translations[selectedLanguage];
 
-    document.getElementById("backText").textContent = t.back;
-    document.getElementById("stageSubtitle").textContent = t.subtitle;
-    document.getElementById("progressLabel").textContent = t.progress;
-    document.getElementById("galleryDescription").textContent = t.gallery;
-    document.getElementById("uploadText").textContent = t.upload;
-    document.getElementById("uploadNote").textContent = t.note;
+    document.getElementById("backText").textContent =
+        t.back;
+
+    document.getElementById("wrappedTitle").textContent =
+        getWrappedTitle();
+
+    document.getElementById("stageSubtitle").textContent =
+        t.subtitle;
+
+    document.getElementById("progressLabel").textContent =
+        t.progress;
+
+    document.getElementById("galleryDescription").textContent =
+        t.gallery;
+
+    document.getElementById("uploadText").textContent =
+        t.upload;
+
+    document.getElementById("uploadNote").textContent =
+        t.note;
+
+    document.getElementById("generateBtn").textContent =
+        t.generate;
+
+    document.getElementById("generateNote").textContent =
+        t.incomplete;
+
+    document.getElementById("finalHeading").textContent =
+        t.finalTitle;
+
+    document.getElementById("finalDescription").textContent =
+        t.finalDescription;
+
+    document.getElementById("downloadBtn").textContent =
+        t.download;
+
+    document.getElementById("finalNote").textContent =
+        t.finalNote;
 
     updateProgress();
+
 }
 
 
 /* MONTHLY SQUARES */
 
 function renderMonths() {
+
     const grid = document.getElementById("monthGrid");
+
     const t = translations[selectedLanguage];
 
     grid.innerHTML = "";
@@ -655,102 +945,147 @@ function renderMonths() {
     months.forEach((month, index) => {
 
         const item = document.createElement("div");
+
         item.className = "month-item";
 
         const card = document.createElement("button");
+
         card.className = "month-card";
 
         if (selectedImages[index]) {
+
             card.classList.add("filled");
 
             const image = document.createElement("img");
+
             image.src = selectedImages[index].src;
+
             image.alt = month.en + " Yeonbin moment";
 
             card.appendChild(image);
 
         } else {
+
             const plus = document.createElement("span");
+
             plus.className = "plus";
+
             plus.textContent = "+";
+
             card.appendChild(plus);
+
         }
 
         card.onclick = () => openGallery(index);
 
         const label = document.createElement("div");
+
         label.className = "month-label";
+
         label.textContent = month[selectedLanguage];
 
         const change = document.createElement("div");
+
         change.className = "change-label";
-        change.textContent = selectedImages[index] ? t.change : t.add;
+
+        change.textContent =
+            selectedImages[index] ? t.change : t.add;
 
         item.appendChild(card);
+
         item.appendChild(label);
+
         item.appendChild(change);
 
         grid.appendChild(item);
+
     });
 
     updateProgress();
+
 }
 
 
-/* OPEN GALLERY */
+/* GALLERY */
 
 function openGallery(index) {
+
     activeMonth = index;
 
     const month = months[index];
+
     const t = translations[selectedLanguage];
 
     document.getElementById("galleryTitle").textContent =
         month[selectedLanguage];
 
-    document.getElementById("galleryDescription").textContent = t.gallery;
+    document.getElementById("galleryDescription").textContent =
+        t.gallery;
 
     document.getElementById("imageUpload").value = "";
 
     renderGallery();
 
-    document.getElementById("galleryModal").classList.remove("hidden");
+    document.getElementById("galleryModal")
+        .classList.remove("hidden");
+
 }
+
 
 function closeGallery() {
-    document.getElementById("galleryModal").classList.add("hidden");
+
+    document.getElementById("galleryModal")
+        .classList.add("hidden");
+
     activeMonth = null;
+
 }
 
 
-/* DISPLAY PICTURES */
+/* DISPLAY GALLERY PICTURES */
 
 function renderGallery() {
+
     const grid = document.getElementById("galleryGrid");
+
     const month = months[activeMonth];
+
     const t = translations[selectedLanguage];
 
     grid.innerHTML = "";
 
     const images = [
-        ...galleryImages[month.folder],
+
+        ...galleryImages[month.folder].map(src => ({
+            src: src
+        })),
+
         ...(uploadedImages[month.folder] || [])
+
     ];
 
     if (images.length === 0) {
+
         const empty = document.createElement("div");
+
         empty.className = "empty-gallery";
+
         empty.innerHTML = t.empty;
+
         grid.appendChild(empty);
+
     }
 
-    images.forEach((image) => {
+    images.forEach(image => {
 
         const option = document.createElement("button");
+
         option.className = "gallery-option";
 
         const img = document.createElement("img");
+
         img.src = image.src;
+
         img.alt = "Yeonbin moment";
 
         option.appendChild(img);
@@ -758,23 +1093,29 @@ function renderGallery() {
         option.onclick = () => selectImage(image);
 
         grid.appendChild(option);
+
     });
+
 }
 
 
-/* SELECT A PICTURE */
+/* SELECT PICTURE */
 
 function selectImage(image) {
+
     selectedImages[activeMonth] = image;
 
     closeGallery();
+
     renderMonths();
+
 }
 
 
-/* UPLOAD PERSONAL PICTURES */
+/* PERSONAL UPLOADS */
 
 function handleUpload(event) {
+
     const files = Array.from(event.target.files || []);
 
     if (activeMonth === null || files.length === 0) {
@@ -784,10 +1125,13 @@ function handleUpload(event) {
     const monthFolder = months[activeMonth].folder;
 
     if (!uploadedImages[monthFolder]) {
+
         uploadedImages[monthFolder] = [];
+
     }
 
     files.forEach(file => {
+
         if (!file.type.startsWith("image/")) {
             return;
         }
@@ -795,34 +1139,342 @@ function handleUpload(event) {
         const reader = new FileReader();
 
         reader.onload = function(e) {
+
             const image = {
+
                 src: e.target.result,
+
                 name: file.name,
+
                 uploaded: true
+
             };
 
             uploadedImages[monthFolder].push(image);
 
             renderGallery();
+
         };
 
         reader.readAsDataURL(file);
+
     });
 
     event.target.value = "";
+
 }
 
 
 /* PROGRESS BAR */
 
 function updateProgress() {
-    const count = selectedImages.filter(image => image !== null).length;
+
+    const count = selectedImages.filter(
+        image => image !== null
+    ).length;
 
     document.getElementById("progressCount").textContent =
         count + " / 12";
 
     document.getElementById("progressFill").style.width =
         (count / 12 * 100) + "%";
+
+    const generateBtn = document.getElementById("generateBtn");
+
+    generateBtn.disabled = count !== 12;
+
+    const t = translations[selectedLanguage];
+
+    document.getElementById("generateNote").textContent =
+        count === 12 ? t.complete : t.incomplete;
+
+}
+
+
+/* LOAD AN IMAGE FOR CANVAS */
+
+function loadImage(src) {
+
+    return new Promise((resolve, reject) => {
+
+        const image = new Image();
+
+        image.onload = () => resolve(image);
+
+        image.onerror = () => reject(
+            new Error("Unable to load an image.")
+        );
+
+        image.src = src;
+
+    });
+
+}
+
+
+/* DRAW IMAGE WITH CROPPING */
+
+function drawCroppedImage(ctx, image, x, y, width, height) {
+
+    const imageRatio = image.width / image.height;
+
+    const boxRatio = width / height;
+
+    let sourceX = 0;
+    let sourceY = 0;
+    let sourceWidth = image.width;
+    let sourceHeight = image.height;
+
+    if (imageRatio > boxRatio) {
+
+        sourceWidth = image.height * boxRatio;
+
+        sourceX = (image.width - sourceWidth) / 2;
+
+    } else {
+
+        sourceHeight = image.width / boxRatio;
+
+        sourceY = (image.height - sourceHeight) / 2;
+
+    }
+
+    ctx.drawImage(
+        image,
+        sourceX,
+        sourceY,
+        sourceWidth,
+        sourceHeight,
+        x,
+        y,
+        width,
+        height
+    );
+
+}
+
+
+/* GENERATE FINAL WRAPPED */
+
+async function generateWrapped() {
+
+    if (selectedImages.some(image => image === null)) {
+        return;
+    }
+
+    const button = document.getElementById("generateBtn");
+
+    const t = translations[selectedLanguage];
+
+    button.disabled = true;
+
+    button.textContent = t.generating;
+
+    try {
+
+        const canvas = document.createElement("canvas");
+
+        const ctx = canvas.getContext("2d");
+
+        /* POSTER SIZE */
+
+        canvas.width = 1800;
+
+        canvas.height = 2400;
+
+        /* BACKGROUND */
+
+        ctx.fillStyle = "#f5f2ed";
+
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        /* TITLE */
+
+        const title = getWrappedTitle();
+
+        ctx.fillStyle = "#222222";
+
+        ctx.textAlign = "center";
+
+        ctx.textBaseline = "middle";
+
+        let titleSize = 92;
+
+        if (title.length > 25) {
+            titleSize = 75;
+        }
+
+        if (title.length > 34) {
+            titleSize = 60;
+        }
+
+        ctx.font = "bold " + titleSize + "px Arial";
+
+        ctx.fillText(
+            title,
+            canvas.width / 2,
+            160,
+            1600
+        );
+
+        /* SUBTITLE */
+
+        ctx.fillStyle = "#777777";
+
+        ctx.font = "24px Arial";
+
+        ctx.fillText(
+            selectedLanguage === "en"
+                ? "YOUR YEAR IN YEONBIN MOMENTS"
+                : "2026년의 소중한 순간들",
+            canvas.width / 2,
+            245
+        );
+
+        /* GRID DIMENSIONS */
+
+        const columns = 3;
+
+        const rows = 4;
+
+        const marginX = 105;
+
+        const gapX = 38;
+
+        const gapY = 38;
+
+        const cellWidth = 500;
+
+        const cellHeight = 500;
+
+        const startY = 330;
+
+        /* DRAW ALL 12 MONTHS */
+
+        for (let i = 0; i < 12; i++) {
+
+            const row = Math.floor(i / columns);
+
+            const column = i % columns;
+
+            const x = marginX + column * (cellWidth + gapX);
+
+            const y = startY + row * (cellHeight + gapY);
+
+            const image = await loadImage(selectedImages[i].src);
+
+            ctx.save();
+
+            ctx.beginPath();
+
+            ctx.rect(x, y, cellWidth, cellHeight);
+
+            ctx.clip();
+
+            drawCroppedImage(
+                ctx,
+                image,
+                x,
+                y,
+                cellWidth,
+                cellHeight
+            );
+
+            ctx.restore();
+
+            /* MONTH LABEL */
+
+            ctx.fillStyle = "#222222";
+
+            ctx.textAlign = "center";
+
+            ctx.font = "bold 28px Arial";
+
+            ctx.fillText(
+                months[i][selectedLanguage],
+                x + cellWidth / 2,
+                y + cellHeight + 22
+            );
+
+        }
+
+        /* FOOTER */
+
+        ctx.fillStyle = "#888888";
+
+        ctx.textAlign = "center";
+
+        ctx.font = "25px Arial";
+
+        ctx.fillText(
+            "made by @hourlyeonbin",
+            canvas.width / 2,
+            2335
+        );
+
+        /* CREATE IMAGE */
+
+        finalImageURL = canvas.toDataURL("image/png");
+
+        document.getElementById("finalPreview").src =
+            finalImageURL;
+
+        document.getElementById("finalModal")
+            .classList.remove("hidden");
+
+    } catch (error) {
+
+        alert(t.error);
+
+    } finally {
+
+        button.disabled = false;
+
+        button.textContent = t.generate;
+
+    }
+
+}
+
+
+/* DOWNLOAD FINAL IMAGE */
+
+function downloadWrapped() {
+
+    if (!finalImageURL) {
+        return;
+    }
+
+    const customName = document
+        .getElementById("unitName")
+        .value.trim();
+
+    const fileName = (
+        customName || "YEONBIN"
+    ).replace(/[^a-z0-9_-]/gi, "_");
+
+    const link = document.createElement("a");
+
+    link.href = finalImageURL;
+
+    link.download = fileName + "_2026_WRAPPED.png";
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    document.body.removeChild(link);
+
+}
+
+
+/* CLOSE FINAL PREVIEW */
+
+function closeFinal() {
+
+    document.getElementById("finalModal")
+        .classList.add("hidden");
+
 }
 
 
