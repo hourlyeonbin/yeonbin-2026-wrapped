@@ -37,8 +37,6 @@ button { cursor: pointer; }
 
 h1, h2, h3, p { overflow-wrap: anywhere; }
 
-/* STAGE 1 */
-
 .welcome {
     min-height: 85vh;
     display: flex;
@@ -157,8 +155,6 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
     margin-top: 25px;
 }
 
-/* GENERAL HEADERS */
-
 .header {
     text-align: center;
     margin-bottom: 25px;
@@ -183,8 +179,6 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
     padding: 8px;
     margin-bottom: 15px;
 }
-
-/* STAGE 2 */
 
 .progress-area { margin: 20px 0 28px; }
 
@@ -273,8 +267,6 @@ button:disabled { opacity: .4; cursor: not-allowed; }
     margin: 35px 0 18px;
 }
 
-/* MODALS */
-
 .modal {
     position: fixed;
     inset: 0;
@@ -326,8 +318,6 @@ button:disabled { opacity: .4; cursor: not-allowed; }
     margin: 12px 0 20px;
 }
 
-/* GALLERY */
-
 .gallery-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -373,8 +363,6 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 }
 
 .upload-btn input { display: none; }
-
-/* STAGE 3 */
 
 .poster-preview {
     display: block;
@@ -431,8 +419,6 @@ button:disabled { opacity: .4; cursor: not-allowed; }
     background: #222;
     color: white;
 }
-
-/* STAGE 4 */
 
 .battle-info {
     text-align: center;
@@ -506,8 +492,6 @@ button:disabled { opacity: .4; cursor: not-allowed; }
     color: #777;
     margin-top: 20px;
 }
-
-/* STAGE 5 */
 
 .stage5-container { max-width: 650px; }
 
@@ -609,8 +593,6 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 
 <body>
 
-<!-- STAGE 1 -->
-
 <section id="stage1" class="page">
 <div class="container welcome">
 
@@ -650,8 +632,6 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 </div>
 </section>
 
-<!-- STAGE 2 -->
-
 <section id="stage2" class="page hidden">
 <div class="container">
 
@@ -681,8 +661,6 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 </div>
 </section>
 
-<!-- GALLERY MODAL -->
-
 <div class="modal hidden" id="galleryModal">
 <div class="modal-content">
 
@@ -704,8 +682,6 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 </div>
 </div>
 
-<!-- STAGE 3 -->
-
 <section id="stage3" class="page hidden">
 <div class="container">
 
@@ -725,8 +701,6 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 </div>
 </section>
 
-<!-- TOP 5 QUESTION -->
-
 <div class="modal hidden" id="top5Question">
 <div class="modal-content question-content">
 
@@ -741,8 +715,6 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 
 </div>
 </div>
-
-<!-- STAGE 4 -->
 
 <section id="stage4" class="page hidden">
 <div class="container">
@@ -795,8 +767,6 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 </div>
 </section>
 
-<!-- STAGE 5 -->
-
 <section id="stage5" class="page hidden">
 <div class="container stage5-container">
 
@@ -819,8 +789,6 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 
 </div>
 </section>
-
-<!-- STAGE 5 RESULT -->
 
 <div class="modal hidden" id="stage5ResultModal">
 <div class="modal-content">
@@ -857,9 +825,7 @@ const months = [
     {en:"DECEMBER",ko:"12월",folder:"december"}
 ];
 
-/* JANUARY PRELOADED PICTURES
-   The name and origin appear only in Stages 4 and 5.
-*/
+/* PRELOADED PICTURES */
 
 const galleryImages = {
     january: [
@@ -894,7 +860,35 @@ const galleryImages = {
             origin:"Dunkin Commercial"
         }
     ],
-    february: [],
+
+    february: [
+        {
+            src:"images/february/lollipop.jpg",
+            name:"soobin using yeonjun's lollipop",
+            origin:"TO DO Ep. 168"
+        },
+        {
+            src:"images/february/moacon1.jpg",
+            name:"hwangmeong",
+            origin:"260227 MOACON"
+        },
+        {
+            src:"images/february/photogray.jpg",
+            name:"soobin's most prized possession",
+            origin:"260225"
+        },
+        {
+            src:"images/february/photogray1.jpg",
+            name:"best day of our lives",
+            origin:"260225"
+        },
+        {
+            src:"images/february/pgnickjudy.jpg",
+            name:"nick and judy",
+            origin:"260225"
+        }
+    ],
+
     march: [],
     april: [],
     may: [],
@@ -1102,7 +1096,7 @@ function updateStage2() {
     document.getElementById("generateNote").textContent = t.incomplete;
 }
 
-/* STAGE 2: MONTHLY SQUARES */
+/* STAGE 2 */
 
 function renderMonths() {
     const grid = document.getElementById("monthGrid");
@@ -1279,7 +1273,7 @@ function drawCrop(ctx,image,x,y,width,height) {
     ctx.drawImage(image,sx,sy,sw,sh,x,y,width,height);
 }
 
-/* STAGE 3: MONTHLY POSTER */
+/* STAGE 3 */
 
 async function generateStage3() {
     if(selectedImages.some(image => !image)) return;
@@ -1407,7 +1401,7 @@ let leftPosition=0;
 let rightPosition=0;
 let runPosition=0;
 
-let totalComparisons=0;
+let totalComparisons=30;
 let currentComparison=0;
 let sortFinished=false;
 
