@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,581 +11,106 @@
 
 <style>
 * { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    background: #f5f2ed;
-    color: #222;
-    font-family: "DM Sans", "Noto Sans KR", sans-serif;
-}
-
-button, input { font: inherit; }
-button { cursor: pointer; }
-.hidden { display: none !important; }
-
-.page {
-    min-height: 100vh;
-    padding: 30px 18px;
-}
-
-.container {
-    width: 100%;
-    max-width: 760px;
-    margin: auto;
-}
-
-h1, h2, h3, p { overflow-wrap: anywhere; }
-
-.welcome {
-    min-height: 85vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-}
-
-.welcome h1 {
-    font-family: "Anton", sans-serif;
-    font-weight: normal;
-    font-size: clamp(38px, 8vw, 65px);
-    margin: 0 0 10px;
-}
-
-.subtitle {
-    color: #777;
-    font-size: 14px;
-    margin-bottom: 38px;
-}
-
-.choice-section {
-    width: 100%;
-    margin-bottom: 28px;
-}
-
-.choice-section h2 {
-    font-family: "Anton", sans-serif;
-    font-size: 19px;
-    font-weight: normal;
-    letter-spacing: 1px;
-    margin-bottom: 15px;
-}
-
-.choice-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-}
-
-.choice-btn {
-    flex: 1;
-    max-width: 210px;
-    min-height: 62px;
-    border: 2px solid #dedad4;
-    border-radius: 12px;
-    background: white;
-    font-weight: bold;
-}
-
-.choice-btn.selected {
-    border-color: #222;
-    background: #222;
-    color: white;
-}
-
-.ship-btn { font-size: 28px; }
-
-.optional-label {
-    font-size: 13px;
-    text-align: left;
-    line-height: 1.6;
-    margin: 22px 0 13px;
-}
-
-.unit-title-line {
-    display: flex;
-    justify-content: center;
-    align-items: baseline;
-    gap: 7px;
-    width: 100%;
-}
-
-.unit-input {
-    width: 42%;
-    min-width: 0;
-    max-width: 180px;
-    border: none;
-    border-bottom: 2px solid #222;
-    border-radius: 0;
-    background: transparent;
-    outline: none;
-    text-align: center;
-    font-family: "Anton", sans-serif;
-    font-size: clamp(20px, 5vw, 30px);
-    color: #222;
-    text-transform: uppercase;
-    padding: 4px 2px;
-}
-
-.unit-input::placeholder { color: #888; opacity: 1; }
-
-.unit-suffix {
-    font-family: "Anton", sans-serif;
-    font-size: clamp(20px, 5vw, 30px);
-    white-space: nowrap;
-}
-
-.unit-example {
-    font-size: 11px;
-    color: #888;
-    margin-top: 9px;
-}
-
-.start-btn, .primary-btn {
-    width: 100%;
-    max-width: 430px;
-    padding: 16px;
-    border: none;
-    border-radius: 12px;
-    background: #222;
-    color: white;
-    font-weight: bold;
-    letter-spacing: 1px;
-    margin-top: 25px;
-}
-
-.header {
-    text-align: center;
-    margin-bottom: 25px;
-}
-
-.header h1 {
-    font-family: "Anton", sans-serif;
-    font-size: clamp(28px, 6vw, 47px);
-    font-weight: normal;
-    margin: 8px 0;
-}
-
-.header p {
-    font-size: 13px;
-    color: #777;
-}
-
-.back-btn {
-    border: none;
-    background: transparent;
-    color: #555;
-    padding: 8px;
-    margin-bottom: 15px;
-}
-
-.progress-area { margin: 20px 0 28px; }
-
-.progress-text {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    color: #777;
-    margin-bottom: 8px;
-}
-
-.progress-track, .battle-progress {
-    height: 7px;
-    background: #e2ded8;
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-.progress-fill, .battle-progress-fill {
-    height: 100%;
-    width: 0%;
-    background: #222;
-    transition: width .3s;
-}
-
-.month-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 15px;
-}
-
-.month-item { min-width: 0; }
-
-.month-card {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1;
-    overflow: hidden;
-    border: 2px dashed #bcb7af;
-    border-radius: 9px;
-    background: #ebe7e0;
-    padding: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.month-card.filled { border: 2px solid #222; }
-
-.month-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.plus { font-size: 38px; color: #777; }
-
-.month-label {
-    text-align: center;
-    font-family: "Anton", sans-serif;
-    font-size: 15px;
-    letter-spacing: 1px;
-    margin-top: 9px;
-}
-
-.change-label {
-    text-align: center;
-    color: #888;
-    font-size: 10px;
-    margin-top: 4px;
-}
-
-.generate-note, .small-note {
-    text-align: center;
-    font-size: 11px;
-    color: #888;
-    margin-top: 10px;
-}
-
-button:disabled { opacity: .4; cursor: not-allowed; }
-
-.creator-credit {
-    text-align: center;
-    font-size: 12px;
-    color: #888;
-    margin: 35px 0 18px;
-}
-
-.modal {
-    position: fixed;
-    inset: 0;
-    z-index: 20;
-    background: rgba(0,0,0,.68);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 15px;
-}
-
-.modal-content {
-    background: white;
-    width: 100%;
-    max-width: 650px;
-    max-height: 90vh;
-    overflow-y: auto;
-    border-radius: 16px;
-    padding: 22px;
-}
-
-.modal-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-}
-
-.modal-top h2 {
-    font-family: "Anton", sans-serif;
-    font-weight: normal;
-    font-size: 24px;
-    margin: 0;
-}
-
-.close-btn {
-    border: none;
-    background: #eee;
-    border-radius: 50%;
-    width: 36px;
-    height: 36px;
-    font-size: 20px;
-    flex-shrink: 0;
-}
-
-.modal-description {
-    font-size: 13px;
-    color: #777;
-    margin: 12px 0 20px;
-}
-
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-}
-
-.gallery-option {
-    border: 3px solid transparent;
-    padding: 0;
-    border-radius: 9px;
-    overflow: hidden;
-    aspect-ratio: 1;
-}
-
-.gallery-option img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.gallery-option:focus { border-color: #222; }
-
-.empty-gallery {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 25px 10px;
-    background: #f5f2ed;
-    border-radius: 10px;
-    color: #777;
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-.upload-btn {
-    display: block;
-    text-align: center;
-    background: #222;
-    color: white;
-    padding: 15px;
-    border-radius: 10px;
-    font-weight: bold;
-    margin-top: 18px;
-}
-
-.upload-btn input { display: none; }
-
-.poster-preview {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
-    margin-top: 20px;
-    border: 1px solid #ddd;
-}
-
-.download-btn {
-    display: block;
-    width: 100%;
-    padding: 16px;
-    border: none;
-    border-radius: 10px;
-    background: #222;
-    color: white;
-    font-weight: bold;
-    margin-top: 16px;
-}
-
-.question-content {
-    max-width: 430px;
-    text-align: center;
-    padding: 30px 24px;
-}
-
-.question-content h2 {
-    font-family: "Anton", sans-serif;
-    font-weight: normal;
-    font-size: 28px;
-    margin: 5px 0 15px;
-}
-
-.question-content p {
-    font-size: 13px;
-    line-height: 1.6;
-    color: #777;
-}
-
-.question-buttons {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 25px;
-}
-
-.question-buttons button {
-    padding: 15px;
-    border: none;
-    border-radius: 10px;
-    font-weight: bold;
-    background: #222;
-    color: white;
-}
-
-.battle-info {
-    text-align: center;
-    margin: 15px 0 25px;
-}
-
-.battle-info h2 {
-    font-family: "Anton", sans-serif;
-    font-weight: normal;
-    font-size: 25px;
-    margin: 0;
-}
-
-.battle-info p {
-    font-size: 12px;
-    color: #777;
-}
-
-.battle-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 13px;
-    align-items: start;
-}
-
-.battle-choice {
-    min-width: 0;
-    border: 3px solid transparent;
-    border-radius: 12px;
-    background: white;
-    padding: 9px;
-    color: #222;
-}
-
-.battle-choice:active { border-color: #222; }
-
-.battle-choice img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: 7px;
-}
-
-.battle-choice .moment-name {
-    font-weight: 800;
-    font-size: 13px;
-    margin-top: 10px;
-    word-break: break-word;
-}
-
-.battle-choice .moment-origin {
-    font-size: 10px;
-    color: #888;
-    margin-top: 5px;
-    line-height: 1.5;
-    word-break: break-word;
-}
-
-.battle-choice .choice-word {
-    display: block;
-    font-family: "Anton", sans-serif;
-    font-size: 24px;
-    letter-spacing: 1px;
-    margin-top: 12px;
-}
-
-.sorting-message {
-    text-align: center;
-    font-size: 12px;
-    color: #777;
-    margin-top: 20px;
-}
-
-.stage5-container { max-width: 650px; }
-
-.stage5-heading {
-    text-align: center;
-    margin: 15px 0 25px;
-}
-
-.stage5-heading h1 {
-    font-family: "Anton", sans-serif;
-    font-weight: normal;
-    font-size: clamp(35px, 8vw, 55px);
-    margin: 0;
-}
-
-.stage5-heading h2 {
-    font-family: "Anton", sans-serif;
-    font-weight: normal;
-    font-size: clamp(25px, 6vw, 38px);
-    margin: 5px 0;
-}
-
-.top5-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 20px;
-}
-
-.top5-edit-row {
-    display: grid;
-    grid-template-columns: 30px 85px minmax(0, 1fr);
-    gap: 10px;
-    align-items: center;
-    background: white;
-    padding: 9px;
-    border-radius: 10px;
-}
-
-.top5-rank {
-    font-family: "Anton", sans-serif;
-    font-size: 25px;
-    text-align: center;
-}
-
-.top5-edit-row img {
-    width: 85px;
-    height: 85px;
-    object-fit: cover;
-    border-radius: 5px;
-}
-
-.top5-fields { min-width: 0; }
-
-.top5-fields label {
-    display: block;
-    font-size: 10px;
-    color: #777;
-    margin: 4px 0;
-}
-
-.top5-fields input {
-    width: 100%;
-    border: none;
-    border-bottom: 1px solid #bbb;
-    border-radius: 0;
-    padding: 5px 2px;
-    outline: none;
-    background: transparent;
-    font-size: 13px;
-}
-
-.top5-fields input:focus { border-bottom: 2px solid #222; }
-
-.stage5-credit {
-    text-align: center;
-    color: #888;
-    font-size: 12px;
-    margin: 25px 0;
-}
+body { margin:0; background:#f5f2ed; color:#222; font-family:"DM Sans","Noto Sans KR",sans-serif; }
+button,input { font:inherit; }
+button { cursor:pointer; }
+.hidden { display:none !important; }
+.page { min-height:100vh; padding:30px 18px; }
+.container { width:100%; max-width:760px; margin:auto; }
+h1,h2,h3,p { overflow-wrap:anywhere; }
+
+.welcome { min-height:85vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+.welcome h1 { font-family:"Anton",sans-serif; font-weight:normal; font-size:clamp(38px,8vw,65px); margin:0 0 10px; }
+.subtitle { color:#777; font-size:14px; margin-bottom:38px; }
+.choice-section { width:100%; margin-bottom:28px; }
+.choice-section h2 { font-family:"Anton",sans-serif; font-size:19px; font-weight:normal; letter-spacing:1px; margin-bottom:15px; }
+.choice-buttons { display:flex; justify-content:center; gap:12px; }
+.choice-btn { flex:1; max-width:210px; min-height:62px; border:2px solid #dedad4; border-radius:12px; background:white; font-weight:bold; }
+.choice-btn.selected { border-color:#222; background:#222; color:white; }
+.ship-btn { font-size:28px; }
+.optional-label { font-size:13px; text-align:left; line-height:1.6; margin:22px 0 13px; }
+.unit-title-line { display:flex; justify-content:center; align-items:baseline; gap:7px; width:100%; }
+.unit-input { width:42%; min-width:0; max-width:180px; border:none; border-bottom:2px solid #222; border-radius:0; background:transparent; outline:none; text-align:center; font-family:"Anton",sans-serif; font-size:clamp(20px,5vw,30px); color:#222; text-transform:uppercase; padding:4px 2px; }
+.unit-input::placeholder { color:#888; opacity:1; }
+.unit-suffix { font-family:"Anton",sans-serif; font-size:clamp(20px,5vw,30px); white-space:nowrap; }
+.unit-example { font-size:11px; color:#888; margin-top:9px; }
+.start-btn,.primary-btn { width:100%; max-width:430px; padding:16px; border:none; border-radius:12px; background:#222; color:white; font-weight:bold; letter-spacing:1px; margin-top:25px; }
+
+.header { text-align:center; margin-bottom:25px; }
+.header h1 { font-family:"Anton",sans-serif; font-size:clamp(28px,6vw,47px); font-weight:normal; margin:8px 0; }
+.header p { font-size:13px; color:#777; }
+.back-btn { border:none; background:transparent; color:#555; padding:8px; margin-bottom:15px; }
+
+.progress-area { margin:20px 0 28px; }
+.progress-text { display:flex; justify-content:space-between; font-size:12px; color:#777; margin-bottom:8px; }
+.progress-track,.battle-progress { height:7px; background:#e2ded8; border-radius:20px; overflow:hidden; }
+.progress-fill,.battle-progress-fill { height:100%; width:0%; background:#222; transition:width .3s; }
+.month-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
+.month-item { min-width:0; }
+.month-card { position:relative; width:100%; aspect-ratio:1; overflow:hidden; border:2px dashed #bcb7af; border-radius:9px; background:#ebe7e0; padding:0; display:flex; justify-content:center; align-items:center; }
+.month-card.filled { border:2px solid #222; }
+.month-card img { width:100%; height:100%; object-fit:cover; }
+.plus { font-size:38px; color:#777; }
+.month-label { text-align:center; font-family:"Anton",sans-serif; font-size:15px; letter-spacing:1px; margin-top:9px; }
+.change-label { text-align:center; color:#888; font-size:10px; margin-top:4px; }
+.generate-note,.small-note { text-align:center; font-size:11px; color:#888; margin-top:10px; }
+button:disabled { opacity:.4; cursor:not-allowed; }
+.creator-credit { text-align:center; font-size:12px; color:#888; margin:35px 0 18px; }
+
+.modal { position:fixed; inset:0; z-index:20; background:rgba(0,0,0,.68); display:flex; justify-content:center; align-items:center; padding:15px; }
+.modal-content { background:white; width:100%; max-width:650px; max-height:90vh; overflow-y:auto; border-radius:16px; padding:22px; }
+.modal-top { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.modal-top h2 { font-family:"Anton",sans-serif; font-weight:normal; font-size:24px; margin:0; }
+.close-btn { border:none; background:#eee; border-radius:50%; width:36px; height:36px; font-size:20px; flex-shrink:0; }
+.modal-description { font-size:13px; color:#777; margin:12px 0 20px; }
+.gallery-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.gallery-option { border:3px solid transparent; padding:0; border-radius:9px; overflow:hidden; aspect-ratio:1; }
+.gallery-option img { width:100%; height:100%; object-fit:cover; }
+.gallery-option:focus { border-color:#222; }
+.empty-gallery { grid-column:1/-1; text-align:center; padding:25px 10px; background:#f5f2ed; border-radius:10px; color:#777; font-size:13px; line-height:1.7; }
+.upload-btn { display:block; text-align:center; background:#222; color:white; padding:15px; border-radius:10px; font-weight:bold; margin-top:18px; }
+.upload-btn input { display:none; }
+
+.poster-preview { display:block; width:100%; height:auto; border-radius:8px; margin-top:20px; border:1px solid #ddd; }
+.download-btn { display:block; width:100%; padding:16px; border:none; border-radius:10px; background:#222; color:white; font-weight:bold; margin-top:16px; }
+.question-content { max-width:430px; text-align:center; padding:30px 24px; }
+.question-content h2 { font-family:"Anton",sans-serif; font-weight:normal; font-size:28px; margin:5px 0 15px; }
+.question-content p { font-size:13px; line-height:1.6; color:#777; }
+.question-buttons { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:25px; }
+.question-buttons button { padding:15px; border:none; border-radius:10px; font-weight:bold; background:#222; color:white; }
+
+.battle-info { text-align:center; margin:15px 0 25px; }
+.battle-info h2 { font-family:"Anton",sans-serif; font-weight:normal; font-size:25px; margin:0; }
+.battle-info p { font-size:12px; color:#777; }
+.battle-grid { display:grid; grid-template-columns:1fr 1fr; gap:13px; align-items:start; }
+.battle-choice { min-width:0; border:3px solid transparent; border-radius:12px; background:white; padding:9px; color:#222; }
+.battle-choice:active { border-color:#222; }
+.battle-choice img { display:block; width:100%; aspect-ratio:1; object-fit:cover; border-radius:7px; }
+.battle-choice .moment-name { font-weight:800; font-size:13px; margin-top:10px; word-break:break-word; }
+.battle-choice .moment-origin { font-size:10px; color:#888; margin-top:5px; line-height:1.5; word-break:break-word; }
+.battle-choice .choice-word { display:block; font-family:"Anton",sans-serif; font-size:24px; letter-spacing:1px; margin-top:12px; }
+.sorting-message { text-align:center; font-size:12px; color:#777; margin-top:20px; }
+
+.stage5-container { max-width:650px; }
+.stage5-heading { text-align:center; margin:15px 0 25px; }
+.stage5-heading h1 { font-family:"Anton",sans-serif; font-weight:normal; font-size:clamp(35px,8vw,55px); margin:0; }
+.stage5-heading h2 { font-family:"Anton",sans-serif; font-weight:normal; font-size:clamp(25px,6vw,38px); margin:5px 0; }
+.top5-list { display:flex; flex-direction:column; gap:12px; margin-top:20px; }
+.top5-edit-row { display:grid; grid-template-columns:30px 85px minmax(0,1fr); gap:10px; align-items:center; background:white; padding:9px; border-radius:10px; }
+.top5-rank { font-family:"Anton",sans-serif; font-size:25px; text-align:center; }
+.top5-edit-row img { width:85px; height:85px; object-fit:cover; border-radius:5px; }
+.top5-fields { min-width:0; }
+.top5-fields label { display:block; font-size:10px; color:#777; margin:4px 0; }
+.top5-fields input { width:100%; border:none; border-bottom:1px solid #bbb; border-radius:0; padding:5px 2px; outline:none; background:transparent; font-size:13px; }
+.top5-fields input:focus { border-bottom:2px solid #222; }
+.stage5-credit { text-align:center; color:#888; font-size:12px; margin:25px 0; }
 
 @media(max-width:420px) {
-    .month-grid { gap: 10px; }
-    .month-label { font-size: 12px; }
-    .gallery-grid { gap: 7px; }
-
-    .top5-edit-row {
-        grid-template-columns: 25px 72px minmax(0,1fr);
-        gap: 7px;
-    }
-
-    .top5-edit-row img {
-        width: 72px;
-        height: 72px;
-    }
+.month-grid { gap:10px; }
+.month-label { font-size:12px; }
+.gallery-grid { gap:7px; }
+.top5-edit-row { grid-template-columns:25px 72px minmax(0,1fr); gap:7px; }
+.top5-edit-row img { width:72px; height:72px; }
 }
 </style>
 </head>
@@ -595,798 +119,703 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 
 <section id="stage1" class="page">
 <div class="container welcome">
+<h1>WELCOME!</h1>
+<p class="subtitle" id="welcomeSubtitle">Customize your experience.</p>
 
-    <h1>WELCOME!</h1>
-    <p class="subtitle" id="welcomeSubtitle">Customize your experience.</p>
+<div class="choice-section">
+<h2 id="languageHeading">LANGUAGE / 언어</h2>
+<div class="choice-buttons">
+<button class="choice-btn selected" id="englishBtn" onclick="chooseLanguage('en')">English</button>
+<button class="choice-btn" id="koreanBtn" onclick="chooseLanguage('ko')">한국어</button>
+</div>
+</div>
 
-    <div class="choice-section">
-        <h2 id="languageHeading">LANGUAGE / 언어</h2>
-        <div class="choice-buttons">
-            <button class="choice-btn selected" id="englishBtn" onclick="chooseLanguage('en')">English</button>
-            <button class="choice-btn" id="koreanBtn" onclick="chooseLanguage('ko')">한국어</button>
-        </div>
-    </div>
+<div class="choice-section">
+<h2 id="preferenceHeading">PREFERENCE / 취향</h2>
+<div class="choice-buttons">
+<button class="choice-btn ship-btn selected" id="rabbitBtn" onclick="chooseShip('rabbit')">🐰🦊</button>
+<button class="choice-btn ship-btn" id="foxBtn" onclick="chooseShip('fox')">🦊🐰</button>
+</div>
 
-    <div class="choice-section">
-        <h2 id="preferenceHeading">PREFERENCE / 취향</h2>
-        <div class="choice-buttons">
-            <button class="choice-btn ship-btn selected" id="rabbitBtn" onclick="chooseShip('rabbit')">🐰🦊</button>
-            <button class="choice-btn ship-btn" id="foxBtn" onclick="chooseShip('fox')">🦊🐰</button>
-        </div>
+<p class="optional-label" id="optionalLabel"><strong>Optional:</strong> <span>The title will automatically use YEONBIN. If you want to change it to your preferred unit name, enter it here.</span></p>
 
-        <p class="optional-label" id="optionalLabel">
-            <strong>Optional:</strong>
-            <span>The title will automatically use YEONBIN. If you want to change it to your preferred unit name, enter it here.</span>
-        </p>
+<div class="unit-title-line">
+<input type="text" id="unitName" class="unit-input" placeholder="YEONBIN" maxlength="25" autocomplete="off">
+<span class="unit-suffix">2026 WRAPPED</span>
+</div>
+<p class="unit-example" id="unitExample">Ex: HYUNGAZ, NICKJUDYZ, SOOBJUN, ETC.</p>
+</div>
 
-        <div class="unit-title-line">
-            <input type="text" id="unitName" class="unit-input" placeholder="YEONBIN" maxlength="25" autocomplete="off">
-            <span class="unit-suffix">2026 WRAPPED</span>
-        </div>
-
-        <p class="unit-example" id="unitExample">Ex: HYUNGAZ, NICKJUDYZ, SOOBJUN, ETC.</p>
-    </div>
-
-    <button class="start-btn" id="startBtn" onclick="startWrapped()">LET'S GO!</button>
-
+<button class="start-btn" id="startBtn" onclick="startWrapped()">LET'S GO!</button>
 </div>
 </section>
 
 <section id="stage2" class="page hidden">
 <div class="container">
+<button class="back-btn" onclick="goBack(1)">← <span id="backText">Back</span></button>
+<div class="header">
+<h1 id="wrappedTitle">YEONBIN 2026 WRAPPED 🐰🦊</h1>
+<p id="stageSubtitle">Choose your favorite moment for each month.</p>
+</div>
 
-    <button class="back-btn" onclick="goBack(1)">← <span id="backText">Back</span></button>
+<div class="progress-area">
+<div class="progress-text">
+<span id="progressLabel">YOUR PROGRESS</span>
+<span id="progressCount">0 / 12</span>
+</div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+</div>
 
-    <div class="header">
-        <h1 id="wrappedTitle">YEONBIN 2026 WRAPPED 🐰🦊</h1>
-        <p id="stageSubtitle">Choose your favorite moment for each month.</p>
-    </div>
-
-    <div class="progress-area">
-        <div class="progress-text">
-            <span id="progressLabel">YOUR PROGRESS</span>
-            <span id="progressCount">0 / 12</span>
-        </div>
-        <div class="progress-track">
-            <div class="progress-fill" id="progressFill"></div>
-        </div>
-    </div>
-
-    <div class="month-grid" id="monthGrid"></div>
-
-    <button class="primary-btn" id="generateBtn" onclick="generateStage3()" disabled>GENERATE MY WRAPPED</button>
-    <p class="generate-note" id="generateNote">Complete all 12 months to generate your Wrapped!</p>
-    <p class="creator-credit">made by @hourlyeonbin</p>
-
+<div class="month-grid" id="monthGrid"></div>
+<button class="primary-btn" id="generateBtn" onclick="generateStage3()" disabled>GENERATE MY WRAPPED</button>
+<p class="generate-note" id="generateNote">Complete all 12 months to generate your Wrapped!</p>
+<p class="creator-credit">made by @hourlyeonbin</p>
 </div>
 </section>
 
 <div class="modal hidden" id="galleryModal">
 <div class="modal-content">
-
-    <div class="modal-top">
-        <h2 id="galleryTitle">JANUARY</h2>
-        <button class="close-btn" onclick="closeGallery()">×</button>
-    </div>
-
-    <p class="modal-description" id="galleryDescription">Choose your favorite picture.</p>
-    <div class="gallery-grid" id="galleryGrid"></div>
-
-    <label class="upload-btn">
-        <span id="uploadText">+ Upload your own picture</span>
-        <input type="file" id="imageUpload" accept="image/*" onchange="handleUpload(event)">
-    </label>
-
-    <p class="small-note" id="uploadNote">Choose a picture from your device.</p>
-
+<div class="modal-top">
+<h2 id="galleryTitle">JANUARY</h2>
+<button class="close-btn" onclick="closeGallery()">×</button>
+</div>
+<p class="modal-description" id="galleryDescription">Choose your favorite picture.</p>
+<div class="gallery-grid" id="galleryGrid"></div>
+<label class="upload-btn">
+<span id="uploadText">+ Upload your own picture</span>
+<input type="file" id="imageUpload" accept="image/*" onchange="handleUpload(event)">
+</label>
+<p class="small-note" id="uploadNote">Choose a picture from your device.</p>
 </div>
 </div>
 
 <section id="stage3" class="page hidden">
 <div class="container">
-
-    <button class="back-btn" onclick="goBack(2)">← <span id="stage3Back">Back</span></button>
-
-    <div class="header">
-        <h1 id="stage3Title">YOUR 2026 WRAPPED</h1>
-        <p id="stage3Description">Your year in pictures.</p>
-    </div>
-
-    <img id="stage3Preview" class="poster-preview" alt="Your 2026 Wrapped">
-
-    <button class="download-btn" id="stage3Download" onclick="downloadStage3()">DOWNLOAD MY WRAPPED</button>
-    <p class="small-note" id="stage3Note">Your 12 favorite moments in one picture.</p>
-    <p class="creator-credit">made by @hourlyeonbin</p>
-
+<button class="back-btn" onclick="goBack(2)">← <span id="stage3Back">Back</span></button>
+<div class="header">
+<h1 id="stage3Title">YOUR 2026 WRAPPED</h1>
+<p id="stage3Description">Your year in pictures.</p>
+</div>
+<img id="stage3Preview" class="poster-preview" alt="Your 2026 Wrapped">
+<button class="download-btn" id="stage3Download" onclick="downloadStage3()">DOWNLOAD MY WRAPPED</button>
+<p class="small-note" id="stage3Note">Your 12 favorite moments in one picture.</p>
+<p class="creator-credit">made by @hourlyeonbin</p>
 </div>
 </section>
 
 <div class="modal hidden" id="top5Question">
 <div class="modal-content question-content">
-
-    <h2 id="questionHeading">ONE MORE THING...</h2>
-    <p id="questionText">Do you want to know your Top 5 Moments?</p>
-    <p id="questionNote">NOTE: It will use your chosen 12 moments.</p>
-
-    <div class="question-buttons">
-        <button onclick="answerTop5(true)" id="yesButton">YES!</button>
-        <button onclick="answerTop5(false)" id="noButton">NO</button>
-    </div>
-
+<h2 id="questionHeading">ONE MORE THING...</h2>
+<p id="questionText">Do you want to know your Top 5 Moments?</p>
+<p id="questionNote">NOTE: It will use your chosen 12 moments.</p>
+<div class="question-buttons">
+<button onclick="answerTop5(true)" id="yesButton">YES!</button>
+<button onclick="answerTop5(false)" id="noButton">NO</button>
+</div>
 </div>
 </div>
 
 <section id="stage4" class="page hidden">
 <div class="container">
+<button class="back-btn" onclick="goBack(3)">← <span id="stage4Back">Back</span></button>
+<div class="header">
+<h1 id="stage4Title">THIS OR THAT?</h1>
+<p id="stage4Subtitle">Let's find your Top 5 moments of 2026!</p>
+</div>
 
-    <button class="back-btn" onclick="goBack(3)">← <span id="stage4Back">Back</span></button>
+<div class="battle-info">
+<h2 id="battleNumber">BATTLE #1</h2>
+<p id="battleProgressText">0% SORTED</p>
+<div class="battle-progress"><div class="battle-progress-fill" id="battleProgressFill"></div></div>
+</div>
 
-    <div class="header">
-        <h1 id="stage4Title">THIS OR THAT?</h1>
-        <p id="stage4Subtitle">Let's find your Top 5 moments of 2026!</p>
-    </div>
+<div id="battleArea">
+<div class="battle-grid">
+<button class="battle-choice" id="leftBattle" onclick="chooseBattle('left')">
+<img id="leftImage" alt="First moment">
+<div class="moment-name" id="leftName"></div>
+<div class="moment-origin" id="leftOrigin"></div>
+<span class="choice-word">THIS</span>
+</button>
+<button class="battle-choice" id="rightBattle" onclick="chooseBattle('right')">
+<img id="rightImage" alt="Second moment">
+<div class="moment-name" id="rightName"></div>
+<div class="moment-origin" id="rightOrigin"></div>
+<span class="choice-word">THAT</span>
+</button>
+</div>
+<p class="sorting-message" id="sortingMessage">Tap the moment you like more!</p>
+</div>
 
-    <div class="battle-info">
-        <h2 id="battleNumber">BATTLE #1</h2>
-        <p id="battleProgressText">0% SORTED</p>
-        <div class="battle-progress">
-            <div class="battle-progress-fill" id="battleProgressFill"></div>
-        </div>
-    </div>
-
-    <div id="battleArea">
-        <div class="battle-grid">
-
-            <button class="battle-choice" id="leftBattle" onclick="chooseBattle('left')">
-                <img id="leftImage" alt="First moment">
-                <div class="moment-name" id="leftName"></div>
-                <div class="moment-origin" id="leftOrigin"></div>
-                <span class="choice-word">THIS</span>
-            </button>
-
-            <button class="battle-choice" id="rightBattle" onclick="chooseBattle('right')">
-                <img id="rightImage" alt="Second moment">
-                <div class="moment-name" id="rightName"></div>
-                <div class="moment-origin" id="rightOrigin"></div>
-                <span class="choice-word">THAT</span>
-            </button>
-
-        </div>
-
-        <p class="sorting-message" id="sortingMessage">Tap the moment you like more!</p>
-    </div>
-
-    <div id="sortingComplete" class="hidden">
-        <h2 id="sortingCompleteTitle" style="text-align:center;font-family:Anton;font-weight:normal;">SORTING COMPLETE!</h2>
-        <p id="sortingCompleteText" style="text-align:center;color:#777;font-size:13px;">Your Top 5 moments are ready!</p>
-        <button class="primary-btn" onclick="openStage5()" id="viewTop5Button">VIEW MY TOP 5</button>
-    </div>
-
-    <p class="creator-credit">made by @hourlyeonbin</p>
-
+<div id="sortingComplete" class="hidden">
+<h2 id="sortingCompleteTitle" style="text-align:center;font-family:Anton;font-weight:normal;">SORTING COMPLETE!</h2>
+<p id="sortingCompleteText" style="text-align:center;color:#777;font-size:13px;">Your Top 5 moments are ready!</p>
+<button class="primary-btn" onclick="openStage5()" id="viewTop5Button">VIEW MY TOP 5</button>
+</div>
+<p class="creator-credit">made by @hourlyeonbin</p>
 </div>
 </section>
 
 <section id="stage5" class="page hidden">
 <div class="container stage5-container">
-
-    <button class="back-btn" onclick="goBack(4)">← <span id="stage5Back">Back</span></button>
-
-    <div class="stage5-heading">
-        <h1>WHAT A YEAR!</h1>
-        <h2 id="top5Heading">MY TOP 5 MOMENTS</h2>
-    </div>
-
-    <p id="stage5Description" style="text-align:center;font-size:13px;color:#777;">
-        Customize your Top 5 moment names and origins.
-    </p>
-
-    <div class="top5-list" id="top5Editor"></div>
-
-    <button class="primary-btn" id="generateTop5Button" onclick="generateStage5()">GENERATE MY TOP 5 POSTER</button>
-    <p class="small-note" id="stage5Note">Your Top 5 moments will appear in your final poster.</p>
-    <p class="creator-credit">made by @hourlyeonbin</p>
-
+<button class="back-btn" onclick="goBack(4)">← <span id="stage5Back">Back</span></button>
+<div class="stage5-heading">
+<h1>WHAT A YEAR!</h1>
+<h2 id="top5Heading">MY TOP 5 MOMENTS</h2>
+</div>
+<p id="stage5Description" style="text-align:center;font-size:13px;color:#777;">Customize your Top 5 moment names and origins.</p>
+<div class="top5-list" id="top5Editor"></div>
+<button class="primary-btn" id="generateTop5Button" onclick="generateStage5()">GENERATE MY TOP 5 POSTER</button>
+<p class="small-note" id="stage5Note">Your Top 5 moments will appear in your final poster.</p>
+<p class="creator-credit">made by @hourlyeonbin</p>
 </div>
 </section>
 
 <div class="modal hidden" id="stage5ResultModal">
 <div class="modal-content">
-
-    <div class="modal-top">
-        <h2 id="resultModalTitle">YOUR TOP 5!</h2>
-        <button class="close-btn" onclick="closeStage5Result()">×</button>
-    </div>
-
-    <img id="stage5Preview" class="poster-preview" alt="Your Top 5 Moments">
-
-    <button class="download-btn" onclick="downloadStage5()" id="stage5DownloadButton">DOWNLOAD MY TOP 5</button>
-    <p class="small-note">made by @hourlyeonbin</p>
-
+<div class="modal-top">
+<h2 id="resultModalTitle">YOUR TOP 5!</h2>
+<button class="close-btn" onclick="closeStage5Result()">×</button>
+</div>
+<img id="stage5Preview" class="poster-preview" alt="Your Top 5 Moments">
+<button class="download-btn" onclick="downloadStage5()" id="stage5DownloadButton">DOWNLOAD MY TOP 5</button>
+<p class="small-note">made by @hourlyeonbin</p>
 </div>
 </div>
 
 <script>
-
 /* MONTHS */
 
 const months = [
-    {en:"JANUARY",ko:"1월",folder:"january"},
-    {en:"FEBRUARY",ko:"2월",folder:"february"},
-    {en:"MARCH",ko:"3월",folder:"march"},
-    {en:"APRIL",ko:"4월",folder:"april"},
-    {en:"MAY",ko:"5월",folder:"may"},
-    {en:"JUNE",ko:"6월",folder:"june"},
-    {en:"JULY",ko:"7월",folder:"july"},
-    {en:"AUGUST",ko:"8월",folder:"august"},
-    {en:"SEPTEMBER",ko:"9월",folder:"september"},
-    {en:"OCTOBER",ko:"10월",folder:"october"},
-    {en:"NOVEMBER",ko:"11월",folder:"november"},
-    {en:"DECEMBER",ko:"12월",folder:"december"}
+{en:"JANUARY",ko:"1월",folder:"january"},
+{en:"FEBRUARY",ko:"2월",folder:"february"},
+{en:"MARCH",ko:"3월",folder:"march"},
+{en:"APRIL",ko:"4월",folder:"april"},
+{en:"MAY",ko:"5월",folder:"may"},
+{en:"JUNE",ko:"6월",folder:"june"},
+{en:"JULY",ko:"7월",folder:"july"},
+{en:"AUGUST",ko:"8월",folder:"august"},
+{en:"SEPTEMBER",ko:"9월",folder:"september"},
+{en:"OCTOBER",ko:"10월",folder:"october"},
+{en:"NOVEMBER",ko:"11월",folder:"november"},
+{en:"DECEMBER",ko:"12월",folder:"december"}
 ];
 
-/* PRELOADED PICTURES */
+/* PRELOADED GALLERY PICTURES */
 
 const galleryImages = {
-    january: [
-        {
-            src:"images/january/mypiggy.jpg",
-            name:"MY piggy",
-            origin:"TO DO EP. 165"
-        },
-        {
-            src:"images/january/insertfinger.jpg",
-            name:"ragebaiting yeonjun",
-            origin:"TO DO EP. 165"
-        },
-        {
-            src:"images/january/zipper.jpg",
-            name:"exposing yeonjun's underwear",
-            origin:"TO DO EP. 166"
-        },
-        {
-            src:"images/january/gimmegimme.jpg",
-            name:"gimme gimme more tiktok",
-            origin:"260119 TikTok"
-        },
-        {
-            src:"images/january/meanttobe.jpg",
-            name:"meant to be tiktok",
-            origin:"260131 TikTok"
-        },
-        {
-            src:"images/january/dunkin.jpg",
-            name:"the eyes",
-            origin:"Dunkin Commercial"
-        }
-    ],
+january:[
+{src:"images/january/mypiggy.jpg",name:"MY piggy",origin:"TO DO EP. 165"},
+{src:"images/january/insertfinger.jpg",name:"ragebaiting yeonjun",origin:"TO DO EP. 165"},
+{src:"images/january/zipper.jpg",name:"exposing yeonjun's underwear",origin:"TO DO EP. 166"},
+{src:"images/january/gimmegimme.jpg",name:"gimme gimme more tiktok",origin:"260119 TikTok"},
+{src:"images/january/meanttobe.jpg",name:"meant to be tiktok",origin:"260131 TikTok"},
+{src:"images/january/dunkin.jpg",name:"the eyes",origin:"Dunkin Commercial"}
+],
 
-    february: [
-        {
-            src:"images/february/lollipop.jpg",
-            name:"soobin using yeonjun's lollipop",
-            origin:"TO DO Ep. 168"
-        },
-        {
-            src:"images/february/moacon1.jpg",
-            name:"hwangmeong",
-            origin:"260227 MOACON"
-        },
-        {
-            src:"images/february/photogray.jpg",
-            name:"soobin's most prized possession",
-            origin:"260225"
-        },
-        {
-            src:"images/february/photogray1.jpg",
-            name:"best day of our lives",
-            origin:"260225"
-        },
-        {
-            src:"images/february/pgnickjudy.jpg",
-            name:"nick and judy",
-            origin:"260225"
-        }
-    ],
+february:[
+{src:"images/february/lollipop.jpg",name:"soobin using yeonjun's lollipop",origin:"TO DO Ep. 168"},
+{src:"images/february/moacon1.jpg",name:"hwangmeong",origin:"260227 MOACON"},
+{src:"images/february/photogray.jpg",name:"soobin's most prized possession",origin:"260225"},
+{src:"images/february/photogray1.jpg",name:"best day of our lives",origin:"260225"},
+{src:"images/february/pgnickjudy.jpg",name:"nick and judy",origin:"260225"}
+],
 
-    march: [],
-    april: [],
-    may: [],
-    june: [],
-    july: [],
-    august: [],
-    september: [],
-    october: [],
-    november: [],
-    december: []
+march:[
+{src:"images/march/moacon2.jpg",name:"at the same cart",origin:"260301 MOACON"},
+{src:"images/march/dontleave.jpg",name:"Don't Leave Cover",origin:"260301 MOACON"},
+{src:"images/march/predebut.jpg",name:"predebut hyungaz",origin:"2026 DREAM WEEK"},
+{src:"images/march/unitvlog.jpg",name:"unit vlog almost",origin:"MOACON BEHIND"},
+{src:"images/march/meanie.jpg",name:"meanie tiktok",origin:"260303 TikTok"},
+{src:"images/march/salondrip.jpg",name:"Salon Drip",origin:"260331"},
+{src:"images/march/launch1.jpg",name:"page.soobin hardlaunch",origin:"260304"},
+{src:"images/march/launch2.jpg",name:"page.soobin hardlunch",origin:"260304"}
+],
+
+april:[
+{src:"images/april/anxiety.jpg",name:"7TH YEAR: Anxiety Concept Photo",origin:"260401"},
+{src:"images/april/anxiety1.jpg",name:"Instagram Update",origin:"260408"},
+{src:"images/april/unitlive.jpg",name:"First Unit Live",origin:"260408"},
+{src:"images/april/hearttiktok.jpg",name:"Heart Douyin Challenge",origin:"260421"},
+{src:"images/april/onlyone.jpg",name:"Only One Person in my Life",origin:"260421 Musickorea fansign"},
+{src:"images/april/idolhuman.jpg",name:"Idol Human Theater",origin:"260419"},
+{src:"images/april/halmyungsoo.jpg",name:"Hal Myungsoo Show",origin:"260424"},
+{src:"images/april/thekillamushow.jpg",name:"The Killa at Inkigayo",origin:"260426"},
+{src:"images/april/bump.jpg",name:"bumping each other",origin:"260426 Inkigayo"}
+],
+
+may:[
+{src:"images/may/PE1.jpg",name:"first time feeding yoojun",origin:"260501 Parenting Diary Ep. 1"},
+{src:"images/may/chest.jpg",name:"touching soobin's chest",origin:"260505"},
+{src:"images/may/phone.jpg",name:"teasing over yeonjun losing his phone",origin:"260510"},
+{src:"images/may/dingolive.jpg",name:"drunk yeonbin singing",origin:"Dingo Live"},
+{src:"images/may/PE4.jpg",name:"mama and papa",origin:"Parenting Ep. 4"},
+{src:"images/may/PE51.jpg",name:"feeding yoojun together",origin:"Parenting Diary Ep. 5"},
+{src:"images/may/PE52.jpg",name:"lunch out with yoojun",origin:"Parenting Diary Ep. 5"},
+{src:"images/may/PE53.jpg",name:"sleep time with yoojun",origin:"Parenting Diary Ep. 5"},
+{src:"images/may/chacha.jpg",name:"ChaChaCha unit tiktok",origin:"260523"},
+{src:"images/may/wevupdate.jpg",name:"Weverse Update",origin:"260525"},
+{src:"images/may/PE61.jpg",name:"walk outside with yoojun",origin:"260529"},
+{src:"images/may/PE62.jpg",name:"walk outside with yoojun",origin:"260529"},
+{src:"images/may/haruharu.jpg",name:"Haru Haru skit",origin:"260524 MOACON Liveviewing"},
+{src:"images/may/setlog.jpg",name:"Workout at Setlog",origin:"260526"}
+],
+
+june:[
+{src:"images/june/PE7.jpg",name:"Parenting Diary Ep.?",origin:"260605"},
+{src:"images/june/cccselca.jpg",name:"ChoiChoiChoi selca",origin:"260609"},
+{src:"images/june/lmty.jpg",name:"Let Me Tell You Cover",origin:"260617"},
+{src:"images/june/lmtytt.jpg",name:"Let Me Tell You Tiktok",origin:"260618"},
+{src:"images/june/PE8.jpg",name:"Parenting Diary Ep.?",origin:"260619"},
+{src:"images/june/force.jpg",name:"this moment at force",origin:"26063"}
+],
+
+july:[
+{src:"images/july/carry.jpg",name:"yeonjun carrying soobin",origin:"260723"},
+{src:"images/july/kcon.jpg",name:"kcon video",origin:"260724"},
+{src:"images/july/interview.jpg",name:"suntori",origin:"260721"},
+{src:"images/july/icecream.jpg",name:"yoojun ice cream challenge",origin:"260720"},
+{src:"images/july/icecream1.jpg",name:"soobin ice cream tiktok",origin:"260716"},
+{src:"images/july/react.jpg",name:"no labels part 2 reaction",origin:"260712"},
+{src:"images/july/wink.jpg",name:"wink!",origin:"260710"},
+{src:"images/july/takepic.jpg",name:"no labels part 2 showcase",origin:"260708"},
+{src:"images/july/story.jpg",name:"yawnzzn story",origin:"260707"},
+{src:"images/july/jacket.jpg",name:"soobin giving yeonjun his jacket",origin:"260703 Parenting Diary?"}
+],
+
+august:[
+{src:"images/august/unicef.jpg",name:"unicef shoot",origin:"260801"},
+{src:"images/august/summer.jpg",name:"summer vlog?",origin:"260805"},
+{src:"images/august/domang.jpg",name:"run away?",origin:"260810"},
+{src:"images/august/setsuna.jpg",name:"Setsuna Hanabi MV",origin:"260806"},
+{src:"images/august/setsuna2.jpg",name:"IG Update",origin:"260819"},
+{src:"images/august/setsuna3.jpg",name:"IG Update",origin:"260819"}
+],
+
+september:[
+{src:"images/september/whokiss.jpg",name:"Fansign?",origin:"260924"},
+{src:"images/september/todoeat.jpg",name:"To Do Ep.?",origin:"260921"},
+{src:"images/september/tododate.jpg",name:"To Do Ep.?",origin:"260914"},
+{src:"images/september/tododate2.jpg",name:"To Do Ep.?",origin:"260914"}
+],
+
+october:[
+{src:"images/october/festa.jpg",name:"D'Festa",origin:"261031"},
+{src:"images/october/heated.jpg",name:"???",origin:"261028"},
+{src:"images/october/comeback.jpg",name:"comeback tiktok",origin:"261009"}
+],
+
+november:[
+{src:"images/november/sanc.jpg",name:"TXT in Magic Land",origin:"261131"},
+{src:"images/november/sweetdreams.jpg",name:"Sweet Dreams MV",origin:"261130"},
+{src:"images/november/bitetyun.jpg",name:"biting taehyun together",origin:"261127"},
+{src:"images/november/PS1.jpg",name:"Perfect Storm Movie Ep. 1",origin:"261126"},
+{src:"images/november/PS2.jpg",name:"Perfect Storm Movie Ep.2",origin:"261125"},
+{src:"images/november/yoojuntt.jpg",name:"yoojun angel bite tiktok",origin:"261122"},
+{src:"images/november/wassup.jpg",name:"wassup unit tiktok",origin:"261119"},
+{src:"images/november/workload1.jpg",name:"workdol",origin:"261118"},
+{src:"images/november/workload2.jpg",name:"workdol",origin:"261118"},
+{src:"images/november/abbehind1.jpg",name:"Angel Bite MV Behind",origin:"261117"},
+{src:"images/november/abbehind2.jpg",name:"Angel Bite MV Behind",origin:"261117"},
+{src:"images/november/mnet1.jpg",name:"Perfect Storm Mnet Showcase",origin:"261116"},
+{src:"images/november/mnet2.jpg",name:"Perfect Storm Mnet Showcase",origin:"261116"},
+{src:"images/november/mnet3.jpg",name:"Perfect Storm Mnet Showcase",origin:"261116"},
+{src:"images/november/promo1.jpg",name:"HIP IG Reel",origin:"261116"},
+{src:"images/november/promo2.jpg",name:"HIP IG Reel",origin:"261116"},
+{src:"images/november/thekilla.jpg",name:"Steal the Wind",origin:"261113"},
+{src:"images/november/bonk.jpg",name:"Instagram Update",origin:"261101"}
+],
+
+december:[
+{src:"images/december/SY1.jpg",name:"Sugarcoated Youth",origin:"261202"},
+{src:"images/december/SY2.jpg",name:"Sugarcoated Yourh",origin:"261202"},
+{src:"images/december/ABDP1.jpg",name:"Angel Bite Dance Practice",origin:"261210"},
+{src:"images/december/ABDP2.jpg",name:"Angel Bite Dance Practice",origin:"261210"},
+{src:"images/december/BDAYG.jpg",name:"yeonjun's birthday greeting",origin:"261205"},
+{src:"images/december/BDAYL.jpg",name:"soobin birthday live",origin:"261205"},
+{src:"images/december/PSB.jpg",name:"Perfect Storm Blooper",origin:"261203"},
+{src:"images/december/DI1.jpg",name:"Drive Is…",origin:"261221"},
+{src:"images/december/DI2.jpg",name:"Drive Is…",origin:"261221"}
+]
 };
 
 /* TRANSLATIONS */
 
 const translations = {
-    en: {
-        welcome:"Customize your experience.",
-        language:"LANGUAGE / 언어",
-        preference:"PREFERENCE / 취향",
-        optional:"The title will automatically use YEONBIN. If you want to change it to your preferred unit name, enter it here.",
-        example:"Ex: HYUNGAZ, NICKJUDYZ, SOOBJUN, ETC.",
-        placeholder:"YEONBIN",
-        start:"LET'S GO!",
-        back:"Back",
-        subtitle:"Choose your favorite moment for each month.",
-        progress:"YOUR PROGRESS",
-        gallery:"Choose your favorite picture.",
-        upload:"+ Upload your own picture",
-        uploadNote:"Choose a picture from your device.",
-        empty:"No preloaded pictures yet.<br>Upload your own picture below!",
-        change:"CHANGE PICTURE",
-        add:"ADD PICTURE",
-        generate:"GENERATE MY WRAPPED",
-        incomplete:"Complete all 12 months to generate your Wrapped!",
-        complete:"All 12 months completed!",
-        stage3Title:"YOUR 2026 WRAPPED",
-        stage3Description:"Your year in pictures.",
-        stage3Download:"DOWNLOAD MY WRAPPED",
-        stage3Note:"Your 12 favorite moments in one picture.",
-        questionHeading:"ONE MORE THING...",
-        questionText:"Do you want to know your Top 5 Moments?",
-        questionNote:"NOTE: It will use your chosen 12 moments.",
-        yes:"YES!",
-        no:"NO",
-        stage4Title:"THIS OR THAT?",
-        stage4Subtitle:"Let's find your Top 5 moments of 2026!",
-        sorted:"SORTED",
-        tap:"Tap the moment you like more!",
-        sortingComplete:"SORTING COMPLETE!",
-        ready:"Your Top 5 moments are ready!",
-        viewTop5:"VIEW MY TOP 5",
-        top5Heading:"MY TOP 5 MOMENTS",
-        stage5Description:"Customize your Top 5 moment names and origins.",
-        momentName:"Moment name",
-        momentOrigin:"Origin",
-        namePlaceholder:"Enter moment name",
-        originPlaceholder:"Enter origin",
-        generateTop5:"GENERATE MY TOP 5 POSTER",
-        stage5Note:"Your Top 5 moments will appear in your final poster.",
-        resultTitle:"YOUR TOP 5!",
-        downloadTop5:"DOWNLOAD MY TOP 5",
-        error:"Unable to generate your poster. Please try again."
-    },
-    ko: {
-        welcome:"나만의 경험을 만들어 보세요.",
-        language:"언어 / LANGUAGE",
-        preference:"취향 / PREFERENCE",
-        optional:"기본 제목은 YEONBIN으로 표시돼요. 원하는 유닛 이름으로 변경하고 싶다면 여기에 입력하세요.",
-        example:"예: 닉주디즈, 형아즈, 숩준, 연숩",
-        placeholder:"YEONBIN",
-        start:"시작하기!",
-        back:"뒤로",
-        subtitle:"매달 가장 좋아하는 순간을 선택하세요.",
-        progress:"선택 진행 상황",
-        gallery:"가장 좋아하는 사진을 선택하세요.",
-        upload:"+ 내 사진 업로드하기",
-        uploadNote:"기기에서 사진을 선택하세요.",
-        empty:"아직 등록된 사진이 없어요.<br>아래에서 직접 사진을 업로드하세요!",
-        change:"사진 변경하기",
-        add:"사진 추가하기",
-        generate:"나의 랩 만들기",
-        incomplete:"12개월을 모두 선택하면 나만의 랩을 만들 수 있어요!",
-        complete:"12개월 선택 완료!",
-        stage3Title:"나의 2026 랩",
-        stage3Description:"사진으로 돌아보는 나의 한 해.",
-        stage3Download:"랩 다운로드하기",
-        stage3Note:"내가 선택한 12개의 순간.",
-        questionHeading:"한 가지 더!",
-        questionText:"나의 TOP 5 순간을 확인해 볼까요?",
-        questionNote:"참고: 선택한 12개의 순간을 사용합니다.",
-        yes:"네!",
-        no:"아니요",
-        stage4Title:"THIS OR THAT?",
-        stage4Subtitle:"2026년 최고의 순간을 찾아보세요!",
-        sorted:"정렬 완료",
-        tap:"더 좋아하는 순간을 선택하세요!",
-        sortingComplete:"정렬 완료!",
-        ready:"나의 TOP 5 순간이 준비됐어요!",
-        viewTop5:"TOP 5 보기",
-        top5Heading:"MY TOP 5 MOMENTS",
-        stage5Description:"TOP 5 순간의 이름과 출처를 수정하세요.",
-        momentName:"순간 이름",
-        momentOrigin:"출처",
-        namePlaceholder:"순간 이름 입력",
-        originPlaceholder:"출처 입력",
-        generateTop5:"TOP 5 포스터 만들기",
-        stage5Note:"선택한 TOP 5 순간이 포스터에 표시됩니다.",
-        resultTitle:"나의 TOP 5!",
-        downloadTop5:"TOP 5 다운로드하기",
-        error:"포스터를 만들 수 없습니다. 다시 시도해 주세요."
-    }
+en:{
+welcome:"Customize your experience.",language:"LANGUAGE / 언어",preference:"PREFERENCE / 취향",
+optional:"The title will automatically use YEONBIN. If you want to change it to your preferred unit name, enter it here.",
+example:"Ex: HYUNGAZ, NICKJUDYZ, SOOBJUN, ETC.",placeholder:"YEONBIN",start:"LET'S GO!",
+back:"Back",subtitle:"Choose your favorite moment for each month.",progress:"YOUR PROGRESS",
+gallery:"Choose your favorite picture.",upload:"+ Upload your own picture",uploadNote:"Choose a picture from your device.",
+empty:"No preloaded pictures yet.<br>Upload your own picture below!",change:"CHANGE PICTURE",add:"ADD PICTURE",
+generate:"GENERATE MY WRAPPED",incomplete:"Complete all 12 months to generate your Wrapped!",
+complete:"All 12 months completed!",stage3Title:"YOUR 2026 WRAPPED",stage3Description:"Your year in pictures.",
+stage3Download:"DOWNLOAD MY WRAPPED",stage3Note:"Your 12 favorite moments in one picture.",
+questionHeading:"ONE MORE THING...",questionText:"Do you want to know your Top 5 Moments?",
+questionNote:"NOTE: It will use your chosen 12 moments.",yes:"YES!",no:"NO",
+stage4Title:"THIS OR THAT?",stage4Subtitle:"Let's find your Top 5 moments of 2026!",
+sorted:"SORTED",tap:"Tap the moment you like more!",sortingComplete:"SORTING COMPLETE!",
+ready:"Your Top 5 moments are ready!",viewTop5:"VIEW MY TOP 5",
+top5Heading:"MY TOP 5 MOMENTS",stage5Description:"Customize your Top 5 moment names and origins.",
+momentName:"Moment name",momentOrigin:"Origin",namePlaceholder:"Enter moment name",
+originPlaceholder:"Enter origin",generateTop5:"GENERATE MY TOP 5 POSTER",
+stage5Note:"Your Top 5 moments will appear in your final poster.",
+resultTitle:"YOUR TOP 5!",downloadTop5:"DOWNLOAD MY TOP 5",
+error:"Unable to generate your poster. Please try again."
+},
+ko:{
+welcome:"나만의 경험을 만들어 보세요.",language:"언어 / LANGUAGE",preference:"취향 / PREFERENCE",
+optional:"기본 제목은 YEONBIN으로 표시돼요. 원하는 유닛 이름으로 변경하고 싶다면 여기에 입력하세요.",
+example:"예: 닉주디즈, 형아즈, 숩준, 연숩",placeholder:"YEONBIN",start:"시작하기!",
+back:"뒤로",subtitle:"매달 가장 좋아하는 순간을 선택하세요.",progress:"선택 진행 상황",
+gallery:"가장 좋아하는 사진을 선택하세요.",upload:"+ 내 사진 업로드하기",uploadNote:"기기에서 사진을 선택하세요.",
+empty:"아직 등록된 사진이 없어요.<br>아래에서 직접 사진을 업로드하세요!",change:"사진 변경하기",add:"사진 추가하기",
+generate:"나의 랩 만들기",incomplete:"12개월을 모두 선택하면 나만의 랩을 만들 수 있어요!",
+complete:"12개월 선택 완료!",stage3Title:"나의 2026 랩",stage3Description:"사진으로 돌아보는 나의 한 해.",
+stage3Download:"랩 다운로드하기",stage3Note:"내가 선택한 12개의 순간.",
+questionHeading:"한 가지 더!",questionText:"나의 TOP 5 순간을 확인해 볼까요?",
+questionNote:"참고: 선택한 12개의 순간을 사용합니다.",yes:"네!",no:"아니요",
+stage4Title:"THIS OR THAT?",stage4Subtitle:"2026년 최고의 순간을 찾아보세요!",
+sorted:"정렬 완료",tap:"더 좋아하는 순간을 선택하세요!",sortingComplete:"정렬 완료!",
+ready:"나의 TOP 5 순간이 준비됐어요!",viewTop5:"TOP 5 보기",
+top5Heading:"MY TOP 5 MOMENTS",stage5Description:"TOP 5 순간의 이름과 출처를 수정하세요.",
+momentName:"순간 이름",momentOrigin:"출처",namePlaceholder:"순간 이름 입력",
+originPlaceholder:"출처 입력",generateTop5:"TOP 5 포스터 만들기",
+stage5Note:"선택한 TOP 5 순간이 포스터에 표시됩니다.",
+resultTitle:"나의 TOP 5!",downloadTop5:"TOP 5 다운로드하기",
+error:"포스터를 만들 수 없습니다. 다시 시도해 주세요."
+}
 };
 
 /* USER DATA */
 
-let selectedLanguage = "en";
-let selectedShip = "rabbit";
-let activeMonth = null;
-
-const selectedImages = Array(12).fill(null);
-const uploadedImages = {};
-
-let stage3ImageURL = null;
-let stage5ImageURL = null;
-let top5Indices = [];
+let selectedLanguage="en";
+let selectedShip="rabbit";
+let activeMonth=null;
+const selectedImages=Array(12).fill(null);
+const uploadedImages={};
+let stage3ImageURL=null;
+let stage5ImageURL=null;
+let top5Indices=[];
 
 /* STAGE 1 */
 
 function chooseLanguage(language) {
-    selectedLanguage = language;
-
-    document.getElementById("englishBtn").classList.toggle("selected",language==="en");
-    document.getElementById("koreanBtn").classList.toggle("selected",language==="ko");
-
-    updateWelcome();
+selectedLanguage=language;
+document.getElementById("englishBtn").classList.toggle("selected",language==="en");
+document.getElementById("koreanBtn").classList.toggle("selected",language==="ko");
+updateWelcome();
 }
 
 function chooseShip(ship) {
-    selectedShip = ship;
-
-    document.getElementById("rabbitBtn").classList.toggle("selected",ship==="rabbit");
-    document.getElementById("foxBtn").classList.toggle("selected",ship==="fox");
+selectedShip=ship;
+document.getElementById("rabbitBtn").classList.toggle("selected",ship==="rabbit");
+document.getElementById("foxBtn").classList.toggle("selected",ship==="fox");
 }
 
 function updateWelcome() {
-    const t = translations[selectedLanguage];
-
-    document.getElementById("welcomeSubtitle").textContent = t.welcome;
-    document.getElementById("languageHeading").textContent = t.language;
-    document.getElementById("preferenceHeading").textContent = t.preference;
-
-    document.getElementById("optionalLabel").innerHTML =
-        "<strong>" + (selectedLanguage==="en" ? "Optional:" : "선택 사항:") +
-        "</strong> <span>" + t.optional + "</span>";
-
-    document.getElementById("unitExample").textContent = t.example;
-    document.getElementById("unitName").placeholder = t.placeholder;
-    document.getElementById("startBtn").textContent = t.start;
+const t=translations[selectedLanguage];
+document.getElementById("welcomeSubtitle").textContent=t.welcome;
+document.getElementById("languageHeading").textContent=t.language;
+document.getElementById("preferenceHeading").textContent=t.preference;
+document.getElementById("optionalLabel").innerHTML="<strong>"+(selectedLanguage==="en"?"Optional:":"선택 사항:")+"</strong> <span>"+t.optional+"</span>";
+document.getElementById("unitExample").textContent=t.example;
+document.getElementById("unitName").placeholder=t.placeholder;
+document.getElementById("startBtn").textContent=t.start;
 }
 
 function getUnitName() {
-    return document.getElementById("unitName").value.trim().toUpperCase() || "YEONBIN";
+return document.getElementById("unitName").value.trim().toUpperCase()||"YEONBIN";
 }
 
 function getWrappedTitle() {
-    const emoji = selectedShip==="rabbit" ? "🐰🦊" : "🦊🐰";
-    return getUnitName() + " 2026 WRAPPED " + emoji;
+const emoji=selectedShip==="rabbit"?"🐰🦊":"🦊🐰";
+return getUnitName()+" 2026 WRAPPED "+emoji;
 }
 
 function startWrapped() {
-    showStage("stage2");
-    document.documentElement.lang = selectedLanguage;
-    updateStage2();
-    renderMonths();
+showStage("stage2");
+document.documentElement.lang=selectedLanguage;
+updateStage2();
+renderMonths();
 }
 
 /* NAVIGATION */
 
 function showStage(id) {
-    ["stage1","stage2","stage3","stage4","stage5"].forEach(stage => {
-        document.getElementById(stage).classList.toggle("hidden",stage!==id);
-    });
-
-    window.scrollTo(0,0);
+["stage1","stage2","stage3","stage4","stage5"].forEach(stage=>{
+document.getElementById(stage).classList.toggle("hidden",stage!==id);
+});
+window.scrollTo(0,0);
 }
 
 function goBack(stageNumber) {
-    if(stageNumber===1) showStage("stage1");
-    if(stageNumber===2) showStage("stage2");
-    if(stageNumber===3) showStage("stage3");
-    if(stageNumber===4) showStage("stage4");
+if(stageNumber===1) showStage("stage1");
+if(stageNumber===2) showStage("stage2");
+if(stageNumber===3) showStage("stage3");
+if(stageNumber===4) showStage("stage4");
 }
 
 function updateStage2() {
-    const t = translations[selectedLanguage];
-
-    document.getElementById("backText").textContent = t.back;
-    document.getElementById("wrappedTitle").textContent = getWrappedTitle();
-    document.getElementById("stageSubtitle").textContent = t.subtitle;
-    document.getElementById("progressLabel").textContent = t.progress;
-    document.getElementById("galleryDescription").textContent = t.gallery;
-    document.getElementById("uploadText").textContent = t.upload;
-    document.getElementById("uploadNote").textContent = t.uploadNote;
-    document.getElementById("generateBtn").textContent = t.generate;
-    document.getElementById("generateNote").textContent = t.incomplete;
+const t=translations[selectedLanguage];
+document.getElementById("backText").textContent=t.back;
+document.getElementById("wrappedTitle").textContent=getWrappedTitle();
+document.getElementById("stageSubtitle").textContent=t.subtitle;
+document.getElementById("progressLabel").textContent=t.progress;
+document.getElementById("galleryDescription").textContent=t.gallery;
+document.getElementById("uploadText").textContent=t.upload;
+document.getElementById("uploadNote").textContent=t.uploadNote;
+document.getElementById("generateBtn").textContent=t.generate;
+document.getElementById("generateNote").textContent=t.incomplete;
 }
 
 /* STAGE 2 */
 
 function renderMonths() {
-    const grid = document.getElementById("monthGrid");
-    const t = translations[selectedLanguage];
+const grid=document.getElementById("monthGrid");
+const t=translations[selectedLanguage];
+grid.innerHTML="";
 
-    grid.innerHTML = "";
+months.forEach((month,index)=>{
+const item=document.createElement("div");
+item.className="month-item";
+const card=document.createElement("button");
+card.className="month-card";
 
-    months.forEach((month,index) => {
-        const item = document.createElement("div");
-        item.className = "month-item";
+if(selectedImages[index]) {
+card.classList.add("filled");
+const image=document.createElement("img");
+image.src=selectedImages[index].src;
+image.alt=month.en;
+card.appendChild(image);
+} else {
+const plus=document.createElement("span");
+plus.className="plus";
+plus.textContent="+";
+card.appendChild(plus);
+}
 
-        const card = document.createElement("button");
-        card.className = "month-card";
+card.onclick=()=>openGallery(index);
 
-        if(selectedImages[index]) {
-            card.classList.add("filled");
+const label=document.createElement("div");
+label.className="month-label";
+label.textContent=month[selectedLanguage];
 
-            const image = document.createElement("img");
-            image.src = selectedImages[index].src;
-            image.alt = month.en;
-            card.appendChild(image);
-        } else {
-            const plus = document.createElement("span");
-            plus.className = "plus";
-            plus.textContent = "+";
-            card.appendChild(plus);
-        }
+const change=document.createElement("div");
+change.className="change-label";
+change.textContent=selectedImages[index]?t.change:t.add;
 
-        card.onclick = () => openGallery(index);
-
-        const label = document.createElement("div");
-        label.className = "month-label";
-        label.textContent = month[selectedLanguage];
-
-        const change = document.createElement("div");
-        change.className = "change-label";
-        change.textContent = selectedImages[index] ? t.change : t.add;
-
-        item.appendChild(card);
-        item.appendChild(label);
-        item.appendChild(change);
-        grid.appendChild(item);
-    });
-
-    updateProgress();
+item.appendChild(card);
+item.appendChild(label);
+item.appendChild(change);
+grid.appendChild(item);
+});
+updateProgress();
 }
 
 function updateProgress() {
-    const count = selectedImages.filter(Boolean).length;
-    const t = translations[selectedLanguage];
-
-    document.getElementById("progressCount").textContent = count + " / 12";
-    document.getElementById("progressFill").style.width = (count/12*100)+"%";
-    document.getElementById("generateBtn").disabled = count!==12;
-    document.getElementById("generateNote").textContent = count===12 ? t.complete : t.incomplete;
+const count=selectedImages.filter(Boolean).length;
+const t=translations[selectedLanguage];
+document.getElementById("progressCount").textContent=count+" / 12";
+document.getElementById("progressFill").style.width=(count/12*100)+"%";
+document.getElementById("generateBtn").disabled=count!==12;
+document.getElementById("generateNote").textContent=count===12?t.complete:t.incomplete;
 }
 
 /* GALLERY */
 
 function openGallery(index) {
-    activeMonth = index;
-
-    const t = translations[selectedLanguage];
-
-    document.getElementById("galleryTitle").textContent = months[index][selectedLanguage];
-    document.getElementById("galleryDescription").textContent = t.gallery;
-    document.getElementById("imageUpload").value = "";
-
-    renderGallery();
-    document.getElementById("galleryModal").classList.remove("hidden");
+activeMonth=index;
+const t=translations[selectedLanguage];
+document.getElementById("galleryTitle").textContent=months[index][selectedLanguage];
+document.getElementById("galleryDescription").textContent=t.gallery;
+document.getElementById("imageUpload").value="";
+renderGallery();
+document.getElementById("galleryModal").classList.remove("hidden");
 }
 
 function closeGallery() {
-    document.getElementById("galleryModal").classList.add("hidden");
-    activeMonth = null;
+document.getElementById("galleryModal").classList.add("hidden");
+activeMonth=null;
 }
 
 function renderGallery() {
-    const grid = document.getElementById("galleryGrid");
-    const folder = months[activeMonth].folder;
-    const t = translations[selectedLanguage];
+const grid=document.getElementById("galleryGrid");
+const folder=months[activeMonth].folder;
+const t=translations[selectedLanguage];
+grid.innerHTML="";
 
-    grid.innerHTML = "";
+const images=[...galleryImages[folder],...(uploadedImages[folder]||[])];
 
-    const images = [
-        ...galleryImages[folder],
-        ...(uploadedImages[folder] || [])
-    ];
+if(images.length===0) {
+const empty=document.createElement("div");
+empty.className="empty-gallery";
+empty.innerHTML=t.empty;
+grid.appendChild(empty);
+}
 
-    if(images.length===0) {
-        const empty = document.createElement("div");
-        empty.className = "empty-gallery";
-        empty.innerHTML = t.empty;
-        grid.appendChild(empty);
-    }
-
-    images.forEach(image => {
-        const option = document.createElement("button");
-        option.className = "gallery-option";
-
-        const img = document.createElement("img");
-        img.src = image.src;
-        img.alt = image.name || "Moment";
-
-        option.appendChild(img);
-        option.onclick = () => selectImage(image);
-        grid.appendChild(option);
-    });
+images.forEach(image=>{
+const option=document.createElement("button");
+option.className="gallery-option";
+const img=document.createElement("img");
+img.src=image.src;
+img.alt=image.name||"Moment";
+option.appendChild(img);
+option.onclick=()=>selectImage(image);
+grid.appendChild(option);
+});
 }
 
 function selectImage(image) {
-    selectedImages[activeMonth] = image;
-    closeGallery();
-    renderMonths();
+selectedImages[activeMonth]=image;
+closeGallery();
+renderMonths();
 }
 
 function handleUpload(event) {
-    const file = event.target.files[0];
+const file=event.target.files[0];
+if(activeMonth===null||!file) return;
+if(!file.type.startsWith("image/")) {
+alert("Please select an image.");
+return;
+}
 
-    if(activeMonth===null || !file) return;
+const folder=months[activeMonth].folder;
+const reader=new FileReader();
 
-    if(!file.type.startsWith("image/")) {
-        alert("Please select an image.");
-        return;
-    }
+reader.onload=function(e) {
+const image={src:e.target.result,name:"",origin:"",uploaded:true,fileName:file.name};
+if(!uploadedImages[folder]) uploadedImages[folder]=[];
+uploadedImages[folder].push(image);
+selectImage(image);
+};
 
-    const folder = months[activeMonth].folder;
-    const reader = new FileReader();
-
-    reader.onload = function(e) {
-        const image = {
-            src:e.target.result,
-            name:"",
-            origin:"",
-            uploaded:true,
-            fileName:file.name
-        };
-
-        if(!uploadedImages[folder]) uploadedImages[folder] = [];
-
-        uploadedImages[folder].push(image);
-        selectImage(image);
-    };
-
-    reader.readAsDataURL(file);
-    event.target.value = "";
+reader.readAsDataURL(file);
+event.target.value="";
 }
 
 /* IMAGE UTILITIES */
 
 function loadImage(src) {
-    return new Promise((resolve,reject) => {
-        const image = new Image();
-        image.onload = () => resolve(image);
-        image.onerror = () => reject(new Error("Image could not be loaded: " + src));
-        image.src = src;
-    });
+return new Promise((resolve,reject)=>{
+const image=new Image();
+image.onload=()=>resolve(image);
+image.onerror=()=>reject(new Error("Image could not be loaded: "+src));
+image.src=src;
+});
 }
 
 function drawCrop(ctx,image,x,y,width,height) {
-    const imageRatio = image.width/image.height;
-    const boxRatio = width/height;
+const imageRatio=image.width/image.height;
+const boxRatio=width/height;
+let sx=0,sy=0,sw=image.width,sh=image.height;
 
-    let sx=0, sy=0, sw=image.width, sh=image.height;
-
-    if(imageRatio>boxRatio) {
-        sw=image.height*boxRatio;
-        sx=(image.width-sw)/2;
-    } else {
-        sh=image.width/boxRatio;
-        sy=(image.height-sh)/2;
-    }
-
-    ctx.drawImage(image,sx,sy,sw,sh,x,y,width,height);
+if(imageRatio>boxRatio) {
+sw=image.height*boxRatio;
+sx=(image.width-sw)/2;
+} else {
+sh=image.width/boxRatio;
+sy=(image.height-sh)/2;
+}
+ctx.drawImage(image,sx,sy,sw,sh,x,y,width,height);
 }
 
 /* STAGE 3 */
 
 async function generateStage3() {
-    if(selectedImages.some(image => !image)) return;
+if(selectedImages.some(image=>!image)) return;
+const button=document.getElementById("generateBtn");
+button.disabled=true;
 
-    const button = document.getElementById("generateBtn");
-    button.disabled = true;
+try {
+await document.fonts.ready;
+const canvas=document.createElement("canvas");
+const ctx=canvas.getContext("2d");
+canvas.width=1800;
+canvas.height=3000;
 
-    try {
-        await document.fonts.ready;
+ctx.fillStyle="#f5f2ed";
+ctx.fillRect(0,0,1800,3000);
+ctx.fillStyle="#222";
+ctx.textAlign="center";
+ctx.textBaseline="middle";
 
-        const canvas = document.createElement("canvas");
-        const ctx = canvas.getContext("2d");
+let titleSize=90;
+if(getWrappedTitle().length>25) titleSize=72;
+if(getWrappedTitle().length>35) titleSize=58;
 
-        canvas.width = 1800;
-        canvas.height = 3000;
+ctx.font=titleSize+"px Anton";
+ctx.fillText(getWrappedTitle(),900,145,1650);
+ctx.font="90px Anton";
+ctx.fillText(selectedLanguage==="en"?"WHAT A YEAR!":"정말 멋진 한 해!",900,270);
 
-        ctx.fillStyle = "#f5f2ed";
-        ctx.fillRect(0,0,1800,3000);
+const cellWidth=500,cellHeight=500,gapX=38,marginX=105,startY=380,rowSpacing=610;
 
-        ctx.fillStyle = "#222";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
+for(let i=0;i<12;i++) {
+const row=Math.floor(i/3);
+const column=i%3;
+const x=marginX+column*(cellWidth+gapX);
+const y=startY+row*rowSpacing;
+const image=await loadImage(selectedImages[i].src);
+drawCrop(ctx,image,x,y,cellWidth,cellHeight);
+ctx.fillStyle="#222";
+ctx.textAlign="center";
+ctx.font="30px Anton";
+ctx.fillText(months[i][selectedLanguage],x+cellWidth/2,y+cellHeight+35);
+}
 
-        let titleSize = 90;
-        if(getWrappedTitle().length>25) titleSize=72;
-        if(getWrappedTitle().length>35) titleSize=58;
+ctx.fillStyle="#888";
+ctx.font="25px DM Sans";
+ctx.fillText("made by @hourlyeonbin",900,2890);
 
-        ctx.font = titleSize+"px Anton";
-        ctx.fillText(getWrappedTitle(),900,145,1650);
+stage3ImageURL=canvas.toDataURL("image/png");
+document.getElementById("stage3Preview").src=stage3ImageURL;
 
-        ctx.font = "90px Anton";
-        ctx.fillText(selectedLanguage==="en" ? "WHAT A YEAR!" : "정말 멋진 한 해!",900,270);
+const t=translations[selectedLanguage];
+document.getElementById("stage3Title").textContent=t.stage3Title;
+document.getElementById("stage3Description").textContent=t.stage3Description;
+document.getElementById("stage3Download").textContent=t.stage3Download;
+document.getElementById("stage3Note").textContent=t.stage3Note;
+document.getElementById("stage3Back").textContent=t.back;
+showStage("stage3");
 
-        const cellWidth=500;
-        const cellHeight=500;
-        const gapX=38;
-        const marginX=105;
-        const startY=380;
-        const rowSpacing=610;
-
-        for(let i=0;i<12;i++) {
-            const row=Math.floor(i/3);
-            const column=i%3;
-            const x=marginX+column*(cellWidth+gapX);
-            const y=startY+row*rowSpacing;
-
-            const image=await loadImage(selectedImages[i].src);
-            drawCrop(ctx,image,x,y,cellWidth,cellHeight);
-
-            ctx.fillStyle="#222";
-            ctx.textAlign="center";
-            ctx.font="30px Anton";
-            ctx.fillText(months[i][selectedLanguage],x+cellWidth/2,y+cellHeight+35);
-        }
-
-        ctx.fillStyle="#888";
-        ctx.font="25px DM Sans";
-        ctx.fillText("made by @hourlyeonbin",900,2890);
-
-        stage3ImageURL=canvas.toDataURL("image/png");
-        document.getElementById("stage3Preview").src=stage3ImageURL;
-
-        const t=translations[selectedLanguage];
-
-        document.getElementById("stage3Title").textContent=t.stage3Title;
-        document.getElementById("stage3Description").textContent=t.stage3Description;
-        document.getElementById("stage3Download").textContent=t.stage3Download;
-        document.getElementById("stage3Note").textContent=t.stage3Note;
-        document.getElementById("stage3Back").textContent=t.back;
-
-        showStage("stage3");
-
-    } catch(error) {
-        console.error(error);
-        alert("Unable to generate your Wrapped. Check that your image files are uploaded correctly.");
-    } finally {
-        button.disabled=false;
-    }
+} catch(error) {
+console.error(error);
+alert("Unable to generate your Wrapped. Check that your image files are uploaded correctly.");
+} finally {
+button.disabled=false;
+}
 }
 
 /* DOWNLOAD STAGE 3 */
 
 function downloadStage3() {
-    if(!stage3ImageURL) return;
+if(!stage3ImageURL) return;
+const link=document.createElement("a");
+link.href=stage3ImageURL;
+link.download=getUnitName()+"_2026_WRAPPED.png";
+document.body.appendChild(link);
+link.click();
+link.remove();
 
-    const link=document.createElement("a");
-    link.href=stage3ImageURL;
-    link.download=getUnitName()+"_2026_WRAPPED.png";
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    const t=translations[selectedLanguage];
-
-    document.getElementById("questionHeading").textContent=t.questionHeading;
-    document.getElementById("questionText").textContent=t.questionText;
-    document.getElementById("questionNote").textContent=t.questionNote;
-    document.getElementById("yesButton").textContent=t.yes;
-    document.getElementById("noButton").textContent=t.no;
-
-    document.getElementById("top5Question").classList.remove("hidden");
+const t=translations[selectedLanguage];
+document.getElementById("questionHeading").textContent=t.questionHeading;
+document.getElementById("questionText").textContent=t.questionText;
+document.getElementById("questionNote").textContent=t.questionNote;
+document.getElementById("yesButton").textContent=t.yes;
+document.getElementById("noButton").textContent=t.no;
+document.getElementById("top5Question").classList.remove("hidden");
 }
 
 function answerTop5(answer) {
-    document.getElementById("top5Question").classList.add("hidden");
-
-    if(answer) {
-        startSorting();
-        showStage("stage4");
-    } else {
-        showStage("stage3");
-    }
+document.getElementById("top5Question").classList.add("hidden");
+if(answer) {
+startSorting();
+showStage("stage4");
+} else {
+showStage("stage3");
+}
 }
 
 /* STAGE 4: MERGE SORT */
@@ -1396,379 +825,329 @@ let nextRuns=[];
 let currentLeft=[];
 let currentRight=[];
 let mergedRun=[];
-
 let leftPosition=0;
 let rightPosition=0;
 let runPosition=0;
-
 let totalComparisons=30;
 let currentComparison=0;
 let sortFinished=false;
 
 function startSorting() {
-    sortRuns=selectedImages.map((image,index) => [index]);
-    nextRuns=[];
+sortRuns=selectedImages.map((image,index)=>[index]);
+nextRuns=[];
+currentLeft=[];
+currentRight=[];
+mergedRun=[];
+leftPosition=0;
+rightPosition=0;
+runPosition=0;
+totalComparisons=30;
+currentComparison=0;
+sortFinished=false;
 
-    currentLeft=[];
-    currentRight=[];
-    mergedRun=[];
-
-    leftPosition=0;
-    rightPosition=0;
-    runPosition=0;
-
-    totalComparisons=30;
-    currentComparison=0;
-    sortFinished=false;
-
-    const t=translations[selectedLanguage];
-
-    document.getElementById("stage4Title").textContent=t.stage4Title;
-    document.getElementById("stage4Subtitle").textContent=t.stage4Subtitle;
-    document.getElementById("stage4Back").textContent=t.back;
-
-    document.getElementById("battleArea").classList.remove("hidden");
-    document.getElementById("sortingComplete").classList.add("hidden");
-
-    beginNextMerge();
+const t=translations[selectedLanguage];
+document.getElementById("stage4Title").textContent=t.stage4Title;
+document.getElementById("stage4Subtitle").textContent=t.stage4Subtitle;
+document.getElementById("stage4Back").textContent=t.back;
+document.getElementById("battleArea").classList.remove("hidden");
+document.getElementById("sortingComplete").classList.add("hidden");
+beginNextMerge();
 }
 
 function beginNextMerge() {
-    if(runPosition>=sortRuns.length) {
-        if(nextRuns.length===1) {
-            sortRuns=nextRuns;
-            finishSorting();
-            return;
-        }
+if(runPosition>=sortRuns.length) {
+if(nextRuns.length===1) {
+sortRuns=nextRuns;
+finishSorting();
+return;
+}
+sortRuns=nextRuns;
+nextRuns=[];
+runPosition=0;
+}
 
-        sortRuns=nextRuns;
-        nextRuns=[];
-        runPosition=0;
-    }
+if(sortRuns.length===1) {
+finishSorting();
+return;
+}
 
-    if(sortRuns.length===1) {
-        finishSorting();
-        return;
-    }
+if(runPosition+1>=sortRuns.length) {
+nextRuns.push(sortRuns[runPosition]);
+runPosition++;
+beginNextMerge();
+return;
+}
 
-    if(runPosition+1>=sortRuns.length) {
-        nextRuns.push(sortRuns[runPosition]);
-        runPosition++;
-        beginNextMerge();
-        return;
-    }
-
-    currentLeft=sortRuns[runPosition];
-    currentRight=sortRuns[runPosition+1];
-
-    mergedRun=[];
-    leftPosition=0;
-    rightPosition=0;
-
-    showBattle();
+currentLeft=sortRuns[runPosition];
+currentRight=sortRuns[runPosition+1];
+mergedRun=[];
+leftPosition=0;
+rightPosition=0;
+showBattle();
 }
 
 function showBattle() {
-    if(leftPosition>=currentLeft.length || rightPosition>=currentRight.length) {
-        if(leftPosition<currentLeft.length) {
-            mergedRun.push(...currentLeft.slice(leftPosition));
-            leftPosition=currentLeft.length;
-        }
+if(leftPosition>=currentLeft.length||rightPosition>=currentRight.length) {
+if(leftPosition<currentLeft.length) {
+mergedRun.push(...currentLeft.slice(leftPosition));
+leftPosition=currentLeft.length;
+}
+if(rightPosition<currentRight.length) {
+mergedRun.push(...currentRight.slice(rightPosition));
+rightPosition=currentRight.length;
+}
+nextRuns.push(mergedRun);
+runPosition+=2;
+beginNextMerge();
+return;
+}
 
-        if(rightPosition<currentRight.length) {
-            mergedRun.push(...currentRight.slice(rightPosition));
-            rightPosition=currentRight.length;
-        }
+const leftIndex=currentLeft[leftPosition];
+const rightIndex=currentRight[rightPosition];
+const leftItem=selectedImages[leftIndex];
+const rightItem=selectedImages[rightIndex];
 
-        nextRuns.push(mergedRun);
-        runPosition+=2;
-        beginNextMerge();
-        return;
-    }
+document.getElementById("leftImage").src=leftItem.src;
+document.getElementById("rightImage").src=rightItem.src;
+document.getElementById("leftName").textContent=getMomentName(leftItem,leftIndex);
+document.getElementById("rightName").textContent=getMomentName(rightItem,rightIndex);
+document.getElementById("leftOrigin").textContent=getMomentOrigin(leftItem,leftIndex);
+document.getElementById("rightOrigin").textContent=getMomentOrigin(rightItem,rightIndex);
 
-    const leftIndex=currentLeft[leftPosition];
-    const rightIndex=currentRight[rightPosition];
-
-    const leftItem=selectedImages[leftIndex];
-    const rightItem=selectedImages[rightIndex];
-
-    document.getElementById("leftImage").src=leftItem.src;
-    document.getElementById("rightImage").src=rightItem.src;
-
-    document.getElementById("leftName").textContent=getMomentName(leftItem,leftIndex);
-    document.getElementById("rightName").textContent=getMomentName(rightItem,rightIndex);
-
-    document.getElementById("leftOrigin").textContent=getMomentOrigin(leftItem,leftIndex);
-    document.getElementById("rightOrigin").textContent=getMomentOrigin(rightItem,rightIndex);
-
-    document.getElementById("battleNumber").textContent="BATTLE #"+(currentComparison+1);
-
-    const percent=Math.min(99,Math.round(currentComparison/totalComparisons*100));
-
-    document.getElementById("battleProgressText").textContent=percent+"% "+translations[selectedLanguage].sorted;
-    document.getElementById("battleProgressFill").style.width=percent+"%";
-    document.getElementById("sortingMessage").textContent=translations[selectedLanguage].tap;
+document.getElementById("battleNumber").textContent="BATTLE #"+(currentComparison+1);
+const percent=Math.min(99,Math.round(currentComparison/totalComparisons*100));
+document.getElementById("battleProgressText").textContent=percent+"% "+translations[selectedLanguage].sorted;
+document.getElementById("battleProgressFill").style.width=percent+"%";
+document.getElementById("sortingMessage").textContent=translations[selectedLanguage].tap;
 }
 
 function getMomentName(image,index) {
-    return image.name ||
-        (selectedLanguage==="en" ? "Your "+months[index].en.toLowerCase()+" moment" : months[index].ko+"의 순간");
+return image.name||(selectedLanguage==="en"?"Your "+months[index].en.toLowerCase()+" moment":months[index].ko+"의 순간");
 }
 
 function getMomentOrigin(image,index) {
-    return image.origin || months[index][selectedLanguage];
+return image.origin||months[index][selectedLanguage];
 }
 
 function chooseBattle(choice) {
-    if(sortFinished) return;
-
-    if(choice==="left") {
-        mergedRun.push(currentLeft[leftPosition]);
-        leftPosition++;
-    } else {
-        mergedRun.push(currentRight[rightPosition]);
-        rightPosition++;
-    }
-
-    currentComparison++;
-    showBattle();
+if(sortFinished) return;
+if(choice==="left") {
+mergedRun.push(currentLeft[leftPosition]);
+leftPosition++;
+} else {
+mergedRun.push(currentRight[rightPosition]);
+rightPosition++;
+}
+currentComparison++;
+showBattle();
 }
 
 function finishSorting() {
-    sortFinished=true;
+sortFinished=true;
+top5Indices=sortRuns[0].slice(0,5);
+document.getElementById("battleArea").classList.add("hidden");
+document.getElementById("sortingComplete").classList.remove("hidden");
 
-    top5Indices=sortRuns[0].slice(0,5);
-
-    document.getElementById("battleArea").classList.add("hidden");
-    document.getElementById("sortingComplete").classList.remove("hidden");
-
-    const t=translations[selectedLanguage];
-
-    document.getElementById("sortingCompleteTitle").textContent=t.sortingComplete;
-    document.getElementById("sortingCompleteText").textContent=t.ready;
-    document.getElementById("viewTop5Button").textContent=t.viewTop5;
-
-    document.getElementById("battleProgressText").textContent="100% "+t.sorted;
-    document.getElementById("battleProgressFill").style.width="100%";
+const t=translations[selectedLanguage];
+document.getElementById("sortingCompleteTitle").textContent=t.sortingComplete;
+document.getElementById("sortingCompleteText").textContent=t.ready;
+document.getElementById("viewTop5Button").textContent=t.viewTop5;
+document.getElementById("battleProgressText").textContent="100% "+t.sorted;
+document.getElementById("battleProgressFill").style.width="100%";
 }
 
 /* STAGE 5: TOP 5 EDITOR */
 
 function openStage5() {
-    showStage("stage5");
-
-    const t=translations[selectedLanguage];
-
-    document.getElementById("top5Heading").textContent=t.top5Heading;
-    document.getElementById("stage5Description").textContent=t.stage5Description;
-    document.getElementById("stage5Back").textContent=t.back;
-    document.getElementById("generateTop5Button").textContent=t.generateTop5;
-    document.getElementById("stage5Note").textContent=t.stage5Note;
-
-    renderTop5Editor();
+showStage("stage5");
+const t=translations[selectedLanguage];
+document.getElementById("top5Heading").textContent=t.top5Heading;
+document.getElementById("stage5Description").textContent=t.stage5Description;
+document.getElementById("stage5Back").textContent=t.back;
+document.getElementById("generateTop5Button").textContent=t.generateTop5;
+document.getElementById("stage5Note").textContent=t.stage5Note;
+renderTop5Editor();
 }
 
 function renderTop5Editor() {
-    const editor=document.getElementById("top5Editor");
-    const t=translations[selectedLanguage];
+const editor=document.getElementById("top5Editor");
+const t=translations[selectedLanguage];
+editor.innerHTML="";
 
-    editor.innerHTML="";
+top5Indices.forEach((originalIndex,rank)=>{
+const image=selectedImages[originalIndex];
+const row=document.createElement("div");
+row.className="top5-edit-row";
 
-    top5Indices.forEach((originalIndex,rank) => {
-        const image=selectedImages[originalIndex];
+const number=document.createElement("div");
+number.className="top5-rank";
+number.textContent=rank+1;
 
-        const row=document.createElement("div");
-        row.className="top5-edit-row";
+const img=document.createElement("img");
+img.src=image.src;
+img.alt="Top "+(rank+1);
 
-        const number=document.createElement("div");
-        number.className="top5-rank";
-        number.textContent=rank+1;
+const fields=document.createElement("div");
+fields.className="top5-fields";
 
-        const img=document.createElement("img");
-        img.src=image.src;
-        img.alt="Top "+(rank+1);
+const nameLabel=document.createElement("label");
+nameLabel.textContent=t.momentName;
+const nameInput=document.createElement("input");
+nameInput.type="text";
+nameInput.placeholder=t.namePlaceholder;
+nameInput.value=image.name||"";
+nameInput.maxLength=90;
+nameInput.id="top5Name"+rank;
 
-        const fields=document.createElement("div");
-        fields.className="top5-fields";
+const originLabel=document.createElement("label");
+originLabel.textContent=t.momentOrigin;
+const originInput=document.createElement("input");
+originInput.type="text";
+originInput.placeholder=t.originPlaceholder;
+originInput.value=image.origin||"";
+originInput.maxLength=70;
+originInput.id="top5Origin"+rank;
 
-        const nameLabel=document.createElement("label");
-        nameLabel.textContent=t.momentName;
-
-        const nameInput=document.createElement("input");
-        nameInput.type="text";
-        nameInput.placeholder=t.namePlaceholder;
-        nameInput.value=image.name || "";
-        nameInput.maxLength=90;
-        nameInput.id="top5Name"+rank;
-
-        const originLabel=document.createElement("label");
-        originLabel.textContent=t.momentOrigin;
-
-        const originInput=document.createElement("input");
-        originInput.type="text";
-        originInput.placeholder=t.originPlaceholder;
-        originInput.value=image.origin || "";
-        originInput.maxLength=70;
-        originInput.id="top5Origin"+rank;
-
-        fields.appendChild(nameLabel);
-        fields.appendChild(nameInput);
-        fields.appendChild(originLabel);
-        fields.appendChild(originInput);
-
-        row.appendChild(number);
-        row.appendChild(img);
-        row.appendChild(fields);
-
-        editor.appendChild(row);
-    });
+fields.appendChild(nameLabel);
+fields.appendChild(nameInput);
+fields.appendChild(originLabel);
+fields.appendChild(originInput);
+row.appendChild(number);
+row.appendChild(img);
+row.appendChild(fields);
+editor.appendChild(row);
+});
 }
 
 /* STAGE 5: GENERATE POSTER */
 
 function drawWrappedText(ctx,text,x,y,maxWidth,lineHeight,maxLines) {
-    const words=text.split(/\s+/);
-    let line="";
-    let lines=[];
+const words=text.split(/\s+/);
+let line="";
+let lines=[];
 
-    for(let i=0;i<words.length;i++) {
-        const test=line ? line+" "+words[i] : words[i];
+for(let i=0;i<words.length;i++) {
+const test=line?line+" "+words[i]:words[i];
+if(ctx.measureText(test).width>maxWidth&&line) {
+lines.push(line);
+line=words[i];
+} else {
+line=test;
+}
+}
+if(line) lines.push(line);
 
-        if(ctx.measureText(test).width>maxWidth && line) {
-            lines.push(line);
-            line=words[i];
-        } else {
-            line=test;
-        }
-    }
+if(lines.length>maxLines) {
+lines=lines.slice(0,maxLines);
+let last=lines[maxLines-1];
+while(ctx.measureText(last+"...").width>maxWidth&&last.length>1) {
+last=last.slice(0,-1);
+}
+lines[maxLines-1]=last+"...";
+}
 
-    if(line) lines.push(line);
-
-    if(lines.length>maxLines) {
-        lines=lines.slice(0,maxLines);
-        let last=lines[maxLines-1];
-
-        while(ctx.measureText(last+"...").width>maxWidth && last.length>1) {
-            last=last.slice(0,-1);
-        }
-
-        lines[maxLines-1]=last+"...";
-    }
-
-    lines.forEach((line,index) => {
-        ctx.fillText(line,x,y+index*lineHeight,maxWidth);
-    });
+lines.forEach((line,index)=>{
+ctx.fillText(line,x,y+index*lineHeight,maxWidth);
+});
 }
 
 async function generateStage5() {
-    const button=document.getElementById("generateTop5Button");
-    button.disabled=true;
+const button=document.getElementById("generateTop5Button");
+button.disabled=true;
 
-    try {
-        await document.fonts.ready;
+try {
+await document.fonts.ready;
+const canvas=document.createElement("canvas");
+const ctx=canvas.getContext("2d");
+canvas.width=1200;
+canvas.height=1800;
 
-        const canvas=document.createElement("canvas");
-        const ctx=canvas.getContext("2d");
+ctx.fillStyle="#171717";
+ctx.fillRect(0,0,1200,1800);
+const pink="#FA8D9B";
 
-        canvas.width=1200;
-        canvas.height=1800;
+ctx.fillStyle=pink;
+ctx.textAlign="center";
+ctx.textBaseline="middle";
+ctx.font="bold 95px DM Sans";
+ctx.fillText("WHAT A YEAR!",600,155);
+ctx.font="bold 65px DM Sans";
+ctx.fillText("MY TOP 5 MOMENTS",600,255);
 
-        ctx.fillStyle="#171717";
-        ctx.fillRect(0,0,1200,1800);
+const imageX=155;
+const imageSize=190;
+const rankX=95;
+const textX=390;
+const startY=370;
+const rowGap=275;
 
-        const pink="#FA8D9B";
+for(let i=0;i<5;i++) {
+const originalIndex=top5Indices[i];
+const image=selectedImages[originalIndex];
+const y=startY+i*rowGap;
 
-        ctx.fillStyle=pink;
-        ctx.textAlign="center";
-        ctx.textBaseline="middle";
-        ctx.font="bold 95px DM Sans";
-        ctx.fillText("WHAT A YEAR!",600,155);
+const nameInput=document.getElementById("top5Name"+i);
+const originInput=document.getElementById("top5Origin"+i);
+const name=nameInput.value.trim()||getMomentName(image,originalIndex);
+const origin=originInput.value.trim()||getMomentOrigin(image,originalIndex);
 
-        ctx.font="bold 65px DM Sans";
-        ctx.fillText("MY TOP 5 MOMENTS",600,255);
+image.name=name;
+image.origin=origin;
 
-        const imageX=155;
-        const imageSize=190;
-        const rankX=95;
-        const textX=390;
-        const startY=370;
-        const rowGap=275;
+const loaded=await loadImage(image.src);
+drawCrop(ctx,loaded,imageX,y,imageSize,imageSize);
 
-        for(let i=0;i<5;i++) {
-            const originalIndex=top5Indices[i];
-            const image=selectedImages[originalIndex];
-            const y=startY+i*rowGap;
+ctx.fillStyle=pink;
+ctx.textAlign="center";
+ctx.font="bold 65px DM Sans";
+ctx.fillText(String(i+1),rankX,y+imageSize/2);
 
-            const nameInput=document.getElementById("top5Name"+i);
-            const originInput=document.getElementById("top5Origin"+i);
+ctx.textAlign="left";
+let fontSize=43;
+if(name.length>18) fontSize=34;
+if(name.length>28) fontSize=28;
+ctx.font="bold "+fontSize+"px DM Sans";
+drawWrappedText(ctx,name,textX,y+65,670,fontSize+10,2);
 
-            const name=nameInput.value.trim() || getMomentName(image,originalIndex);
-            const origin=originInput.value.trim() || getMomentOrigin(image,originalIndex);
+ctx.font="28px DM Sans";
+ctx.fillText(origin,textX,y+155,670);
+}
 
-            image.name=name;
-            image.origin=origin;
+ctx.fillStyle=pink;
+ctx.textAlign="center";
+ctx.font="bold 35px DM Sans";
+ctx.fillText(getUnitName()+" 2026 WRAPPED",600,1740,1050);
+ctx.font="25px DM Sans";
+ctx.fillText("made by @hourlyeonbin",600,1780);
 
-            const loaded=await loadImage(image.src);
-            drawCrop(ctx,loaded,imageX,y,imageSize,imageSize);
+stage5ImageURL=canvas.toDataURL("image/png");
+document.getElementById("stage5Preview").src=stage5ImageURL;
+document.getElementById("resultModalTitle").textContent=translations[selectedLanguage].resultTitle;
+document.getElementById("stage5DownloadButton").textContent=translations[selectedLanguage].downloadTop5;
+document.getElementById("stage5ResultModal").classList.remove("hidden");
 
-            ctx.fillStyle=pink;
-            ctx.textAlign="center";
-            ctx.font="bold 65px DM Sans";
-            ctx.fillText(String(i+1),rankX,y+imageSize/2);
-
-            ctx.textAlign="left";
-
-            let fontSize=43;
-            if(name.length>18) fontSize=34;
-            if(name.length>28) fontSize=28;
-
-            ctx.font="bold "+fontSize+"px DM Sans";
-            drawWrappedText(ctx,name,textX,y+65,670,fontSize+10,2);
-
-            ctx.font="28px DM Sans";
-            ctx.fillText(origin,textX,y+155,670);
-        }
-
-        ctx.fillStyle=pink;
-        ctx.textAlign="center";
-        ctx.font="bold 35px DM Sans";
-        ctx.fillText(getUnitName()+" 2026 WRAPPED",600,1740,1050);
-
-        ctx.font="25px DM Sans";
-        ctx.fillText("made by @hourlyeonbin",600,1780);
-
-        stage5ImageURL=canvas.toDataURL("image/png");
-
-        document.getElementById("stage5Preview").src=stage5ImageURL;
-        document.getElementById("resultModalTitle").textContent=translations[selectedLanguage].resultTitle;
-        document.getElementById("stage5DownloadButton").textContent=translations[selectedLanguage].downloadTop5;
-
-        document.getElementById("stage5ResultModal").classList.remove("hidden");
-
-    } catch(error) {
-        console.error(error);
-        alert(translations[selectedLanguage].error);
-    } finally {
-        button.disabled=false;
-    }
+} catch(error) {
+console.error(error);
+alert(translations[selectedLanguage].error);
+} finally {
+button.disabled=false;
+}
 }
 
 /* DOWNLOAD STAGE 5 */
 
 function downloadStage5() {
-    if(!stage5ImageURL) return;
-
-    const link=document.createElement("a");
-    link.href=stage5ImageURL;
-    link.download=getUnitName()+"_2026_TOP_5_MOMENTS.png";
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+if(!stage5ImageURL) return;
+const link=document.createElement("a");
+link.href=stage5ImageURL;
+link.download=getUnitName()+"_2026_TOP_5_MOMENTS.png";
+document.body.appendChild(link);
+link.click();
+link.remove();
 }
 
 function closeStage5Result() {
-    document.getElementById("stage5ResultModal").classList.add("hidden");
+document.getElementById("stage5ResultModal").classList.add("hidden");
 }
 
 /* INITIALIZE */
@@ -1776,6 +1155,5 @@ function closeStage5Result() {
 updateWelcome();
 
 </script>
-
 </body>
 </html>
