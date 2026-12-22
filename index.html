@@ -7,11 +7,18 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 
 <style>
-* { box-sizing: border-box; }
-body { margin:0; background:#f5f2ed; color:#222; font-family:"DM Sans","Noto Sans KR",sans-serif; }
+* { box-sizing:border-box; }
+
+body {
+margin:0;
+background:#f5f2ed;
+color:#222;
+font-family:"DM Sans","Noto Sans KR",sans-serif;
+}
+
 button,input { font:inherit; }
 button { cursor:pointer; }
 .hidden { display:none !important; }
@@ -19,7 +26,7 @@ button { cursor:pointer; }
 .container { width:100%; max-width:760px; margin:auto; }
 h1,h2,h3,p { overflow-wrap:anywhere; }
 
-/* STAGE 1 VIDEO BACKGROUND */
+/* STAGE 1 */
 
 #stage1 {
 position:relative;
@@ -28,7 +35,7 @@ overflow:hidden;
 display:flex;
 align-items:center;
 justify-content:center;
-background:#171717;
+background:#121212;
 }
 
 .stage1-video {
@@ -44,7 +51,7 @@ z-index:0;
 .stage1-overlay {
 position:absolute;
 inset:0;
-background:rgba(0,0,0,.38);
+background:rgba(0,0,0,.48);
 z-index:1;
 }
 
@@ -53,145 +60,617 @@ position:relative;
 z-index:2;
 }
 
-#stage1 .welcome {
+.welcome {
+min-height:85vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+/* NEW STAGE 1 HEADING */
+
+.welcome h1 {
+font-family:"DM Sans",sans-serif;
+font-weight:900;
+font-size:clamp(34px,8vw,59px);
+line-height:1.08;
+letter-spacing:-2px;
+margin:0 0 12px;
+color:#1DB954;
+text-shadow:0 3px 18px rgba(0,0,0,.35);
+}
+
+.welcome h1 .heading-first {
+display:block;
+font-style:normal;
+}
+
+.welcome h1 .heading-second {
+display:block;
+font-style:italic;
+font-weight:900;
+letter-spacing:-2.5px;
+}
+
+.subtitle {
+color:rgba(255,255,255,.85);
+font-size:13px;
+margin-bottom:32px;
+}
+
+/* SMALLER OPTION BUTTONS */
+
+.choice-section {
+width:100%;
+margin-bottom:23px;
+}
+
+.choice-section h2 {
+font-family:"DM Sans",sans-serif;
+font-size:13px;
+font-weight:800;
+letter-spacing:1.5px;
+margin-bottom:12px;
+color:#1DB954;
+}
+
+.choice-buttons {
+display:flex;
+justify-content:center;
+align-items:center;
+gap:10px;
+}
+
+.choice-btn {
+flex:0 1 125px;
+width:125px;
+max-width:125px;
+min-height:43px;
+padding:8px 12px;
+border:1.5px solid rgba(255,255,255,.55);
+border-radius:10px;
+background:rgba(20,20,20,.78);
 color:white;
+font-size:12px;
+font-weight:700;
+transition:background .2s,border-color .2s,transform .2s;
 }
 
-#stage1 .subtitle,
-#stage1 .unit-example {
-color:rgba(255,255,255,.8);
+.choice-btn.selected {
+border-color:#1DB954;
+background:#1DB954;
+color:#101010;
 }
 
-#stage1 .choice-section h2 {
+.choice-btn:active {
+transform:scale(.97);
+}
+
+.ship-btn {
+font-size:23px;
+min-height:46px;
+}
+
+.optional-label {
+max-width:390px;
+margin:20px auto 12px;
+font-size:12px;
+line-height:1.6;
+text-align:center;
+color:rgba(255,255,255,.9);
+}
+
+.unit-title-line {
+display:flex;
+justify-content:center;
+align-items:baseline;
+gap:7px;
+width:100%;
+}
+
+.unit-input {
+width:38%;
+min-width:0;
+max-width:150px;
+border:none;
+border-bottom:2px solid #1DB954;
+border-radius:0;
+background:transparent;
+outline:none;
+text-align:center;
+font-family:"Anton",sans-serif;
+font-size:clamp(19px,4.5vw,27px);
 color:white;
+text-transform:uppercase;
+padding:4px 2px;
 }
 
-#stage1 .choice-btn {
-border-color:rgba(255,255,255,.6);
-background:rgba(255,255,255,.85);
-color:#222;
+.unit-input::placeholder {
+color:rgba(255,255,255,.65);
+opacity:1;
 }
 
-#stage1 .choice-btn.selected {
-border-color:white;
+.unit-suffix {
+font-family:"Anton",sans-serif;
+font-size:clamp(19px,4.5vw,27px);
+white-space:nowrap;
+color:#1DB954;
+}
+
+.unit-example {
+font-size:10px;
+color:rgba(255,255,255,.75);
+margin-top:8px;
+}
+
+.start-btn {
+width:auto;
+min-width:150px;
+max-width:220px;
+padding:12px 28px;
+border:0;
+border-radius:30px;
+background:#1DB954;
+color:#101010;
+font-size:13px;
+font-weight:900;
+letter-spacing:1px;
+margin-top:22px;
+transition:transform .2s,background .2s;
+}
+
+.start-btn:hover {
+background:#1ed760;
+transform:scale(1.04);
+}
+
+/* OTHER STAGES */
+
+.primary-btn {
+width:100%;
+max-width:430px;
+padding:16px;
+border:none;
+border-radius:12px;
+background:#222;
+color:white;
+font-weight:bold;
+letter-spacing:1px;
+margin-top:25px;
+}
+
+.header {
+text-align:center;
+margin-bottom:25px;
+}
+
+.header h1 {
+font-family:"Anton",sans-serif;
+font-size:clamp(28px,6vw,47px);
+font-weight:normal;
+margin:8px 0;
+}
+
+.header p {
+font-size:13px;
+color:#777;
+}
+
+.back-btn {
+border:none;
+background:transparent;
+color:#555;
+padding:8px;
+margin-bottom:15px;
+}
+
+.progress-area { margin:20px 0 28px; }
+
+.progress-text {
+display:flex;
+justify-content:space-between;
+font-size:12px;
+color:#777;
+margin-bottom:8px;
+}
+
+.progress-track,.battle-progress {
+height:7px;
+background:#e2ded8;
+border-radius:20px;
+overflow:hidden;
+}
+
+.progress-fill,.battle-progress-fill {
+height:100%;
+width:0%;
+background:#222;
+transition:width .3s;
+}
+
+.month-grid {
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:15px;
+}
+
+.month-item { min-width:0; }
+
+.month-card {
+position:relative;
+width:100%;
+aspect-ratio:1;
+overflow:hidden;
+border:2px dashed #bcb7af;
+border-radius:9px;
+background:#ebe7e0;
+padding:0;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.month-card.filled { border:2px solid #222; }
+
+.month-card img {
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.plus { font-size:38px; color:#777; }
+
+.month-label {
+text-align:center;
+font-family:"Anton",sans-serif;
+font-size:15px;
+letter-spacing:1px;
+margin-top:9px;
+}
+
+.change-label {
+text-align:center;
+color:#888;
+font-size:10px;
+margin-top:4px;
+}
+
+.generate-note,.small-note {
+text-align:center;
+font-size:11px;
+color:#888;
+margin-top:10px;
+}
+
+button:disabled { opacity:.4; cursor:not-allowed; }
+
+.creator-credit {
+text-align:center;
+font-size:12px;
+color:#888;
+margin:35px 0 18px;
+}
+
+.modal {
+position:fixed;
+inset:0;
+z-index:20;
+background:rgba(0,0,0,.68);
+display:flex;
+justify-content:center;
+align-items:center;
+padding:15px;
+}
+
+.modal-content {
+background:white;
+width:100%;
+max-width:650px;
+max-height:90vh;
+overflow-y:auto;
+border-radius:16px;
+padding:22px;
+}
+
+.modal-top {
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+}
+
+.modal-top h2 {
+font-family:"Anton",sans-serif;
+font-weight:normal;
+font-size:24px;
+margin:0;
+}
+
+.close-btn {
+border:none;
+background:#eee;
+border-radius:50%;
+width:36px;
+height:36px;
+font-size:20px;
+flex-shrink:0;
+}
+
+.modal-description {
+font-size:13px;
+color:#777;
+margin:12px 0 20px;
+}
+
+.gallery-grid {
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:10px;
+}
+
+.gallery-option {
+border:3px solid transparent;
+padding:0;
+border-radius:9px;
+overflow:hidden;
+aspect-ratio:1;
+}
+
+.gallery-option img {
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.gallery-option:focus { border-color:#222; }
+
+.empty-gallery {
+grid-column:1/-1;
+text-align:center;
+padding:25px 10px;
+background:#f5f2ed;
+border-radius:10px;
+color:#777;
+font-size:13px;
+line-height:1.7;
+}
+
+.upload-btn {
+display:block;
+text-align:center;
+background:#222;
+color:white;
+padding:15px;
+border-radius:10px;
+font-weight:bold;
+margin-top:18px;
+}
+
+.upload-btn input { display:none; }
+
+.poster-preview {
+display:block;
+width:100%;
+height:auto;
+border-radius:8px;
+margin-top:20px;
+border:1px solid #ddd;
+}
+
+.download-btn {
+display:block;
+width:100%;
+padding:16px;
+border:none;
+border-radius:10px;
+background:#222;
+color:white;
+font-weight:bold;
+margin-top:16px;
+}
+
+.question-content {
+max-width:430px;
+text-align:center;
+padding:30px 24px;
+}
+
+.question-content h2 {
+font-family:"Anton",sans-serif;
+font-weight:normal;
+font-size:28px;
+margin:5px 0 15px;
+}
+
+.question-content p {
+font-size:13px;
+line-height:1.6;
+color:#777;
+}
+
+.question-buttons {
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:25px;
+}
+
+.question-buttons button {
+padding:15px;
+border:none;
+border-radius:10px;
+font-weight:bold;
 background:#222;
 color:white;
 }
 
-#stage1 .optional-label {
-color:white;
+.battle-info {
+text-align:center;
+margin:15px 0 25px;
 }
 
-#stage1 .unit-input {
-color:white;
-border-bottom-color:white;
+.battle-info h2 {
+font-family:"Anton",sans-serif;
+font-weight:normal;
+font-size:25px;
+margin:0;
 }
 
-#stage1 .unit-input::placeholder {
-color:rgba(255,255,255,.75);
+.battle-info p {
+font-size:12px;
+color:#777;
 }
 
-#stage1 .unit-suffix {
-color:white;
+.battle-grid {
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:13px;
+align-items:start;
 }
 
-#stage1 .start-btn {
+.battle-choice {
+min-width:0;
+border:3px solid transparent;
+border-radius:12px;
 background:white;
+padding:9px;
 color:#222;
 }
 
-.welcome { min-height:85vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
-.welcome h1 { font-family:"Anton",sans-serif; font-weight:normal; font-size:clamp(38px,8vw,65px); margin:0 0 10px; }
-.subtitle { color:#777; font-size:14px; margin-bottom:38px; }
-.choice-section { width:100%; margin-bottom:28px; }
-.choice-section h2 { font-family:"Anton",sans-serif; font-size:19px; font-weight:normal; letter-spacing:1px; margin-bottom:15px; }
-.choice-buttons { display:flex; justify-content:center; gap:12px; }
-.choice-btn { flex:1; max-width:210px; min-height:62px; border:2px solid #dedad4; border-radius:12px; background:white; font-weight:bold; }
-.choice-btn.selected { border-color:#222; background:#222; color:white; }
-.ship-btn { font-size:28px; }
-.optional-label { font-size:13px; text-align:left; line-height:1.6; margin:22px 0 13px; }
-.unit-title-line { display:flex; justify-content:center; align-items:baseline; gap:7px; width:100%; }
-.unit-input { width:42%; min-width:0; max-width:180px; border:none; border-bottom:2px solid #222; border-radius:0; background:transparent; outline:none; text-align:center; font-family:"Anton",sans-serif; font-size:clamp(20px,5vw,30px); color:#222; text-transform:uppercase; padding:4px 2px; }
-.unit-input::placeholder { color:#888; opacity:1; }
-.unit-suffix { font-family:"Anton",sans-serif; font-size:clamp(20px,5vw,30px); white-space:nowrap; }
-.unit-example { font-size:11px; color:#888; margin-top:9px; }
-.start-btn,.primary-btn { width:100%; max-width:430px; padding:16px; border:none; border-radius:12px; background:#222; color:white; font-weight:bold; letter-spacing:1px; margin-top:25px; }
-
-.header { text-align:center; margin-bottom:25px; }
-.header h1 { font-family:"Anton",sans-serif; font-size:clamp(28px,6vw,47px); font-weight:normal; margin:8px 0; }
-.header p { font-size:13px; color:#777; }
-.back-btn { border:none; background:transparent; color:#555; padding:8px; margin-bottom:15px; }
-
-.progress-area { margin:20px 0 28px; }
-.progress-text { display:flex; justify-content:space-between; font-size:12px; color:#777; margin-bottom:8px; }
-.progress-track,.battle-progress { height:7px; background:#e2ded8; border-radius:20px; overflow:hidden; }
-.progress-fill,.battle-progress-fill { height:100%; width:0%; background:#222; transition:width .3s; }
-.month-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
-.month-item { min-width:0; }
-.month-card { position:relative; width:100%; aspect-ratio:1; overflow:hidden; border:2px dashed #bcb7af; border-radius:9px; background:#ebe7e0; padding:0; display:flex; justify-content:center; align-items:center; }
-.month-card.filled { border:2px solid #222; }
-.month-card img { width:100%; height:100%; object-fit:cover; }
-.plus { font-size:38px; color:#777; }
-.month-label { text-align:center; font-family:"Anton",sans-serif; font-size:15px; letter-spacing:1px; margin-top:9px; }
-.change-label { text-align:center; color:#888; font-size:10px; margin-top:4px; }
-.generate-note,.small-note { text-align:center; font-size:11px; color:#888; margin-top:10px; }
-button:disabled { opacity:.4; cursor:not-allowed; }
-.creator-credit { text-align:center; font-size:12px; color:#888; margin:35px 0 18px; }
-
-.modal { position:fixed; inset:0; z-index:20; background:rgba(0,0,0,.68); display:flex; justify-content:center; align-items:center; padding:15px; }
-.modal-content { background:white; width:100%; max-width:650px; max-height:90vh; overflow-y:auto; border-radius:16px; padding:22px; }
-.modal-top { display:flex; justify-content:space-between; align-items:center; gap:10px; }
-.modal-top h2 { font-family:"Anton",sans-serif; font-weight:normal; font-size:24px; margin:0; }
-.close-btn { border:none; background:#eee; border-radius:50%; width:36px; height:36px; font-size:20px; flex-shrink:0; }
-.modal-description { font-size:13px; color:#777; margin:12px 0 20px; }
-.gallery-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
-.gallery-option { border:3px solid transparent; padding:0; border-radius:9px; overflow:hidden; aspect-ratio:1; }
-.gallery-option img { width:100%; height:100%; object-fit:cover; }
-.gallery-option:focus { border-color:#222; }
-.empty-gallery { grid-column:1/-1; text-align:center; padding:25px 10px; background:#f5f2ed; border-radius:10px; color:#777; font-size:13px; line-height:1.7; }
-.upload-btn { display:block; text-align:center; background:#222; color:white; padding:15px; border-radius:10px; font-weight:bold; margin-top:18px; }
-.upload-btn input { display:none; }
-
-.poster-preview { display:block; width:100%; height:auto; border-radius:8px; margin-top:20px; border:1px solid #ddd; }
-.download-btn { display:block; width:100%; padding:16px; border:none; border-radius:10px; background:#222; color:white; font-weight:bold; margin-top:16px; }
-.question-content { max-width:430px; text-align:center; padding:30px 24px; }
-.question-content h2 { font-family:"Anton",sans-serif; font-weight:normal; font-size:28px; margin:5px 0 15px; }
-.question-content p { font-size:13px; line-height:1.6; color:#777; }
-.question-buttons { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:25px; }
-.question-buttons button { padding:15px; border:none; border-radius:10px; font-weight:bold; background:#222; color:white; }
-
-.battle-info { text-align:center; margin:15px 0 25px; }
-.battle-info h2 { font-family:"Anton",sans-serif; font-weight:normal; font-size:25px; margin:0; }
-.battle-info p { font-size:12px; color:#777; }
-.battle-grid { display:grid; grid-template-columns:1fr 1fr; gap:13px; align-items:start; }
-.battle-choice { min-width:0; border:3px solid transparent; border-radius:12px; background:white; padding:9px; color:#222; }
 .battle-choice:active { border-color:#222; }
-.battle-choice img { display:block; width:100%; aspect-ratio:1; object-fit:cover; border-radius:7px; }
-.battle-choice .moment-name { font-weight:800; font-size:13px; margin-top:10px; word-break:break-word; }
-.battle-choice .moment-origin { font-size:10px; color:#888; margin-top:5px; line-height:1.5; word-break:break-word; }
-.battle-choice .choice-word { display:block; font-family:"Anton",sans-serif; font-size:24px; letter-spacing:1px; margin-top:12px; }
-.sorting-message { text-align:center; font-size:12px; color:#777; margin-top:20px; }
+
+.battle-choice img {
+display:block;
+width:100%;
+aspect-ratio:1;
+object-fit:cover;
+border-radius:7px;
+}
+
+.battle-choice .moment-name {
+font-weight:800;
+font-size:13px;
+margin-top:10px;
+word-break:break-word;
+}
+
+.battle-choice .moment-origin {
+font-size:10px;
+color:#888;
+margin-top:5px;
+line-height:1.5;
+word-break:break-word;
+}
+
+.battle-choice .choice-word {
+display:block;
+font-family:"Anton",sans-serif;
+font-size:24px;
+letter-spacing:1px;
+margin-top:12px;
+}
+
+.sorting-message {
+text-align:center;
+font-size:12px;
+color:#777;
+margin-top:20px;
+}
 
 .stage5-container { max-width:650px; }
-.stage5-heading { text-align:center; margin:15px 0 25px; }
-.stage5-heading h1 { font-family:"Anton",sans-serif; font-weight:normal; font-size:clamp(35px,8vw,55px); margin:0; }
-.stage5-heading h2 { font-family:"Anton",sans-serif; font-weight:normal; font-size:clamp(25px,6vw,38px); margin:5px 0; }
-.top5-list { display:flex; flex-direction:column; gap:12px; margin-top:20px; }
-.top5-edit-row { display:grid; grid-template-columns:30px 85px minmax(0,1fr); gap:10px; align-items:center; background:white; padding:9px; border-radius:10px; }
-.top5-rank { font-family:"Anton",sans-serif; font-size:25px; text-align:center; }
-.top5-edit-row img { width:85px; height:85px; object-fit:cover; border-radius:5px; }
+
+.stage5-heading {
+text-align:center;
+margin:15px 0 25px;
+}
+
+.stage5-heading h1 {
+font-family:"Anton",sans-serif;
+font-weight:normal;
+font-size:clamp(35px,8vw,55px);
+margin:0;
+}
+
+.stage5-heading h2 {
+font-family:"Anton",sans-serif;
+font-weight:normal;
+font-size:clamp(25px,6vw,38px);
+margin:5px 0;
+}
+
+.top5-list {
+display:flex;
+flex-direction:column;
+gap:12px;
+margin-top:20px;
+}
+
+.top5-edit-row {
+display:grid;
+grid-template-columns:30px 85px minmax(0,1fr);
+gap:10px;
+align-items:center;
+background:white;
+padding:9px;
+border-radius:10px;
+}
+
+.top5-rank {
+font-family:"Anton",sans-serif;
+font-size:25px;
+text-align:center;
+}
+
+.top5-edit-row img {
+width:85px;
+height:85px;
+object-fit:cover;
+border-radius:5px;
+}
+
 .top5-fields { min-width:0; }
-.top5-fields label { display:block; font-size:10px; color:#777; margin:4px 0; }
-.top5-fields input { width:100%; border:none; border-bottom:1px solid #bbb; border-radius:0; padding:5px 2px; outline:none; background:transparent; font-size:13px; }
+
+.top5-fields label {
+display:block;
+font-size:10px;
+color:#777;
+margin:4px 0;
+}
+
+.top5-fields input {
+width:100%;
+border:none;
+border-bottom:1px solid #bbb;
+border-radius:0;
+padding:5px 2px;
+outline:none;
+background:transparent;
+font-size:13px;
+}
+
 .top5-fields input:focus { border-bottom:2px solid #222; }
-.stage5-credit { text-align:center; color:#888; font-size:12px; margin:25px 0; }
+
+.stage5-credit {
+text-align:center;
+color:#888;
+font-size:12px;
+margin:25px 0;
+}
 
 @media(max-width:420px) {
 .month-grid { gap:10px; }
 .month-label { font-size:12px; }
 .gallery-grid { gap:7px; }
-.top5-edit-row { grid-template-columns:25px 72px minmax(0,1fr); gap:7px; }
-.top5-edit-row img { width:72px; height:72px; }
+.top5-edit-row {
+grid-template-columns:25px 72px minmax(0,1fr);
+gap:7px;
+}
+.top5-edit-row img {
+width:72px;
+height:72px;
+}
 }
 </style>
 </head>
@@ -206,7 +685,12 @@ button:disabled { opacity:.4; cursor:not-allowed; }
 <div class="stage1-overlay"></div>
 
 <div class="container welcome">
-<h1>WELCOME!</h1>
+
+<h1>
+<span class="heading-first">Welcome to your</span>
+<span class="heading-second">2026 Wrapped!</span>
+</h1>
+
 <p class="subtitle" id="welcomeSubtitle">Customize your experience.</p>
 
 <div class="choice-section">
@@ -224,7 +708,10 @@ button:disabled { opacity:.4; cursor:not-allowed; }
 <button class="choice-btn ship-btn" id="foxBtn" onclick="chooseShip('fox')">🦊🐰</button>
 </div>
 
-<p class="optional-label" id="optionalLabel"><strong>Optional:</strong> <span>The title will automatically use YEONBIN. If you want to change it to your preferred unit name, enter it here.</span></p>
+<p class="optional-label" id="optionalLabel">
+<strong>Optional:</strong>
+<span>The title will automatically use YEONBIN. If you want to change it to your preferred unit name, enter it here.</span>
+</p>
 
 <div class="unit-title-line">
 <input type="text" id="unitName" class="unit-input" placeholder="YEONBIN" maxlength="25" autocomplete="off">
@@ -371,8 +858,6 @@ button:disabled { opacity:.4; cursor:not-allowed; }
 </div>
 
 <script>
-/* MONTHS */
-
 const months = [
 {en:"JANUARY",ko:"1월",folder:"january"},
 {en:"FEBRUARY",ko:"2월",folder:"february"},
@@ -388,7 +873,7 @@ const months = [
 {en:"DECEMBER",ko:"12월",folder:"december"}
 ];
 
-/* PRELOADED GALLERY PICTURES */
+/* IMAGE DATA — KEPT AS PROVIDED */
 
 const galleryImages = {
 january:[
@@ -399,7 +884,6 @@ january:[
 {src:"images/january/meanttobe.jpg",name:"meant to be tiktok",origin:"260131 TikTok"},
 {src:"images/january/dunkin.jpg",name:"the eyes",origin:"Dunkin Commercial"}
 ],
-
 february:[
 {src:"images/february/lollipop.jpg",name:"soobin using yeonjun's lollipop",origin:"TO DO Ep. 168"},
 {src:"images/february/moacon1.jpg",name:"hwangmeong",origin:"260227 MOACON"},
@@ -407,7 +891,6 @@ february:[
 {src:"images/february/photogray2.jpg",name:"best day of our lives",origin:"260225"},
 {src:"images/february/pgnickjudy.jpg",name:"nick and judy",origin:"260225"}
 ],
-
 march:[
 {src:"images/march/moacon2.jpg",name:"at the same cart",origin:"260301 MOACON"},
 {src:"images/march/dontleave.jpg",name:"Don't Leave Cover",origin:"260301 MOACON"},
@@ -418,7 +901,6 @@ march:[
 {src:"images/march/launch1.jpg",name:"page.soobin hardlaunch",origin:"260304"},
 {src:"images/march/launch2.jpg",name:"page.soobin hardlunch",origin:"260304"}
 ],
-
 april:[
 {src:"images/april/anxiety.jpg",name:"7TH YEAR: Anxiety Concept Photo",origin:"260401"},
 {src:"images/april/anxiety1.jpg",name:"Instagram Update",origin:"260408"},
@@ -430,7 +912,6 @@ april:[
 {src:"images/april/thekillamushow.jpg",name:"The Killa at Inkigayo",origin:"260426"},
 {src:"images/april/bump.jpg",name:"bumping each other",origin:"260426 Inkigayo"}
 ],
-
 may:[
 {src:"images/may/PE1.jpg",name:"first time feeding yoojun",origin:"260501 Parenting Diary Ep. 1"},
 {src:"images/may/chest.jpg",name:"touching soobin's chest",origin:"260505"},
@@ -447,7 +928,6 @@ may:[
 {src:"images/may/haruharu.jpg",name:"Haru Haru skit",origin:"260524 MOACON Liveviewing"},
 {src:"images/may/setlog.jpg",name:"Workout at Setlog",origin:"260526"}
 ],
-
 june:[
 {src:"images/june/PE7.jpg",name:"Parenting Diary Ep.?",origin:"260605"},
 {src:"images/june/cccselca.jpg",name:"ChoiChoiChoi selca",origin:"260609"},
@@ -456,7 +936,6 @@ june:[
 {src:"images/june/PE8.jpg",name:"Parenting Diary Ep.?",origin:"260619"},
 {src:"images/june/force.jpg",name:"this moment at force",origin:"26063"}
 ],
-
 july:[
 {src:"images/july/carry.jpg",name:"yeonjun carrying soobin",origin:"260723"},
 {src:"images/july/kcon.jpg",name:"kcon video",origin:"260724"},
@@ -469,7 +948,6 @@ july:[
 {src:"images/july/story.jpg",name:"yawnzzn story",origin:"260707"},
 {src:"images/july/jacket.jpg",name:"soobin giving yeonjun his jacket",origin:"260703 Parenting Diary?"}
 ],
-
 august:[
 {src:"images/august/unicef.jpg",name:"unicef shoot",origin:"260801"},
 {src:"images/august/summer.jpg",name:"summer vlog?",origin:"260805"},
@@ -478,20 +956,17 @@ august:[
 {src:"images/august/setsuna2.jpg",name:"IG Update",origin:"260819"},
 {src:"images/august/setsuna3.jpg",name:"IG Update",origin:"260819"}
 ],
-
 september:[
 {src:"images/sept/whokiss.jpg",name:"Fansign?",origin:"260924"},
 {src:"images/sept/todoeat.jpg",name:"To Do Ep.?",origin:"260921"},
 {src:"images/sept/tododate.jpg",name:"To Do Ep.?",origin:"260914"},
 {src:"images/sept/tododate2.jpg",name:"To Do Ep.?",origin:"260914"}
 ],
-
 october:[
 {src:"images/oct/festa.jpg",name:"D'Festa",origin:"261031"},
 {src:"images/oct/heated.jpg",name:"???",origin:"261028"},
 {src:"images/oct/comeback.jpg",name:"comeback tiktok",origin:"261009"}
 ],
-
 november:[
 {src:"images/nov/sanc.jpg",name:"TXT in Magic Land",origin:"261131"},
 {src:"images/nov/sweetdreams.jpg",name:"Sweet Dreams MV",origin:"261130"},
@@ -512,7 +987,6 @@ november:[
 {src:"images/nov/thekilla.jpg",name:"Steal the Wind",origin:"261113"},
 {src:"images/nov/bonk.jpg",name:"Instagram Update",origin:"261101"}
 ],
-
 december:[
 {src:"images/dec/SY1.jpg",name:"Sugarcoated Youth",origin:"261202"},
 {src:"images/dec/SY2.jpg",name:"Sugarcoated Yourh",origin:"261202"},
@@ -574,8 +1048,6 @@ resultTitle:"나의 TOP 5!",downloadTop5:"TOP 5 다운로드하기",
 error:"포스터를 만들 수 없습니다. 다시 시도해 주세요."
 }
 };
-
-/* USER DATA */
 
 let selectedLanguage="en";
 let selectedShip="rabbit";
@@ -1237,10 +1709,7 @@ function closeStage5Result() {
 document.getElementById("stage5ResultModal").classList.add("hidden");
 }
 
-/* INITIALIZE */
-
 updateWelcome();
-
 </script>
 </body>
 </html>
