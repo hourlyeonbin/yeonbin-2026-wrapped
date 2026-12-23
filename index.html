@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1936,7 +1935,7 @@ lines[maxLines-1]=last+"...";
 }
 
 lines.forEach((line,index)=>{
-ctx.fillText(line,x,y+index*lineHeight,maxWidth);
+ctx.fillText(line,x,y+index*lineHeight);
 });
 }
 
@@ -1975,6 +1974,7 @@ let titleSize=70;
 ctx.font="900 "+titleSize+"px 'DM Sans','Noto Sans KR',sans-serif";
 
 const titleWidth=ctx.measureText(posterTitle).width;
+
 if(titleWidth>1080) {
 titleSize=titleSize*(1080/titleWidth);
 }
@@ -1983,17 +1983,19 @@ ctx.font="900 "+titleSize+"px 'DM Sans','Noto Sans KR',sans-serif";
 ctx.fillText(posterTitle,600,135);
 
 /* TOP 5 PHOTO LAYOUT
-   The images overlap and decrease in size from #1 to #5. */
+   Same left alignment, decreasing photo sizes,
+   no overlap, no rotation, and no white borders. */
 
-const layouts=[
-{x:65,centerY:440,size:350,angle:-0.035},
-{x:105,centerY:690,size:290,angle:0.035},
-{x:145,centerY:910,size:240,angle:-0.03},
-{x:175,centerY:1100,size:195,angle:0.04},
-{x:200,centerY:1255,size:155,angle:-0.02}
-];
+const photoX=155;
+const rankX=75;
+const photoGap=18;
+const startY=300;
+
+const photoSizes=[260,220,185,155,130];
 
 const moments=[];
+
+/* LOAD THE FIVE SELECTED MOMENTS */
 
 for(let i=0;i<5;i++) {
 const originalIndex=top5Indices[i];
@@ -2013,55 +2015,58 @@ image:await loadImage(image.src),
 name:name,
 origin:origin,
 rank:i+1,
-layout:layouts[i]
+size:photoSizes[i]
 });
 }
 
-/* DRAW PHOTOS FROM SMALLEST TO LARGEST SO #1 SITS ON TOP */
+/* CALCULATE EACH PHOTO POSITION
+   The next photo begins only after the previous photo ends. */
 
-for(let i=4;i>=0;i--) {
-const item=moments[i];
-const layout=item.layout;
-const size=layout.size;
-const centerX=layout.x+size/2;
-const centerY=layout.centerY;
+let currentY=startY;
 
-ctx.save();
-ctx.translate(centerX,centerY);
-ctx.rotate(layout.angle);
+moments.forEach(item=>{
+item.y=currentY;
+item.centerY=currentY+item.size/2;
+currentY+=item.size+photoGap;
+});
 
-ctx.shadowColor="rgba(0,0,0,.65)";
-ctx.shadowBlur=22;
-ctx.shadowOffsetX=5;
-ctx.shadowOffsetY=9;
-
-ctx.fillStyle="#ffffff";
-ctx.fillRect(-size/2-5,-size/2-5,size+10,size+10);
-
-ctx.shadowColor="transparent";
-drawCrop(ctx,item.image,-size/2,-size/2,size,size);
-
-ctx.restore();
-}
-
-/* DRAW RANKS AND TEXT AFTER PHOTOS */
+/* DRAW THE PHOTOS */
 
 for(let i=0;i<5;i++) {
 const item=moments[i];
-const layout=item.layout;
-const size=layout.size;
-const textX=layout.x+size+38;
+
+drawCrop(
+ctx,
+item.image,
+photoX,
+item.y,
+item.size,
+item.size
+);
+}
+
+/* DRAW RANK NUMBERS, MOMENT NAMES, AND ORIGINS */
+
+for(let i=0;i<5;i++) {
+const item=moments[i];
+
+const textX=photoX+item.size+30;
 const textWidth=1200-textX-55;
-const centerY=layout.centerY;
+const centerY=item.centerY;
 
 ctx.fillStyle=pink;
 ctx.textAlign="left";
 ctx.textBaseline="middle";
 
+/* RANK NUMBER */
+
 ctx.font="900 25px 'DM Sans','Noto Sans KR',sans-serif";
-ctx.fillText("#"+item.rank,textX,centerY-58);
+ctx.fillText("#"+item.rank,rankX,centerY-42);
+
+/* MOMENT NAME */
 
 let fontSize=43;
+
 if(item.name.length>18) fontSize=36;
 if(item.name.length>28) fontSize=30;
 if(item.name.length>42) fontSize=25;
@@ -2072,17 +2077,24 @@ drawWrappedText(
 ctx,
 item.name,
 textX,
-centerY-8,
+centerY-5,
 textWidth,
 fontSize+9,
 2
 );
 
+/* ORIGIN */
+
 ctx.fillStyle="rgba(255,255,255,.88)";
 ctx.font="500 23px 'DM Sans','Noto Sans KR',sans-serif";
 ctx.textAlign="left";
 
-ctx.fillText(item.origin,textX,centerY+75,textWidth);
+ctx.fillText(
+item.origin,
+textX,
+centerY+65,
+textWidth
+);
 }
 
 /* FOOTER */
@@ -2103,6 +2115,8 @@ ctx.fillText("MY 2026 WRAPPED",1125,1685);
 ctx.textAlign="center";
 ctx.font="700 20px 'DM Sans','Noto Sans KR',sans-serif";
 ctx.fillText("made by the @hourlyeonbin team",600,1760);
+
+/* SHOW GENERATED POSTER */
 
 stage5ImageURL=canvas.toDataURL("image/png");
 
