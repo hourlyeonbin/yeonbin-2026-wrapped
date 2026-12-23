@@ -22,8 +22,23 @@ font-family:"DM Sans","Noto Sans KR",sans-serif;
 button,input { font:inherit; }
 button { cursor:pointer; }
 .hidden { display:none !important; }
-.page { min-height:100vh; padding:30px 18px; position:relative; overflow:hidden; }
-.container { width:100%; max-width:760px; margin:auto; position:relative; z-index:2; }
+
+.page {
+min-height:100vh;
+padding:30px 18px;
+position:relative;
+overflow:hidden;
+background:#121212;
+}
+
+.container {
+width:100%;
+max-width:760px;
+margin:auto;
+position:relative;
+z-index:2;
+}
+
 h1,h2,h3,p { overflow-wrap:anywhere; }
 
 .stage-video {
@@ -33,6 +48,7 @@ width:100%;
 height:100%;
 object-fit:cover;
 z-index:0;
+pointer-events:none;
 }
 
 .stage-overlay {
@@ -80,6 +96,7 @@ text-shadow:0 3px 18px rgba(0,0,0,.35);
 }
 
 .welcome h1 .heading-first { display:block; font-style:normal; }
+
 .welcome h1 .heading-second {
 display:block;
 font-style:italic;
@@ -250,6 +267,7 @@ border:none;
 border-radius:12px;
 background:#222;
 color:white;
+font-family:"DM Sans","Noto Sans KR",sans-serif;
 font-weight:900;
 letter-spacing:1px;
 margin:25px auto 0;
@@ -467,7 +485,7 @@ border:none;
 border-radius:10px;
 background:#222;
 color:white;
-font-weight:bold;
+font-weight:900;
 margin-top:16px;
 }
 
@@ -501,7 +519,8 @@ margin-top:25px;
 padding:15px;
 border:none;
 border-radius:10px;
-font-weight:bold;
+font-family:"DM Sans","Noto Sans KR",sans-serif;
+font-weight:900;
 background:#222;
 color:white;
 }
@@ -643,6 +662,7 @@ border-radius:0;
 padding:5px 2px;
 outline:none;
 background:transparent;
+font-family:"DM Sans","Noto Sans KR",sans-serif;
 font-size:13px;
 }
 
@@ -653,6 +673,77 @@ text-align:center;
 color:#888;
 font-size:12px;
 margin:25px 0;
+}
+
+#stage3,#stage4,#stage5 {
+color:white;
+}
+
+#stage3 .stage-overlay,
+#stage4 .stage-overlay,
+#stage5 .stage-overlay {
+background:rgba(0,0,0,.62);
+}
+
+#stage3 .back-btn,
+#stage4 .back-btn,
+#stage5 .back-btn {
+color:rgba(255,255,255,.85);
+}
+
+#stage3 .header h1,
+#stage4 .header h1,
+#stage5 .stage5-heading h1,
+#stage5 .stage5-heading h2 {
+color:#FA8D9B;
+}
+
+#stage3 .header p,
+#stage4 .header p {
+color:rgba(255,255,255,.85);
+}
+
+#stage3 .small-note,
+#stage4 .creator-credit,
+#stage5 .small-note,
+#stage5 .creator-credit {
+color:rgba(255,255,255,.75);
+}
+
+#stage3 .download-btn {
+background:#FA8D9B;
+color:#171717;
+font-family:"DM Sans","Noto Sans KR",sans-serif;
+font-weight:900;
+}
+
+#stage4 .battle-info h2,
+#stage4 .battle-info p,
+#stage4 .sorting-message {
+color:white;
+}
+
+#stage4 .battle-progress {
+background:rgba(255,255,255,.25);
+}
+
+#stage4 .battle-progress-fill {
+background:#FA8D9B;
+}
+
+#stage4 #sortingCompleteTitle,
+#stage4 #sortingCompleteText {
+color:white !important;
+}
+
+#stage4 .primary-btn,
+#stage5 .primary-btn {
+background:#FA8D9B;
+color:#171717;
+}
+
+#stage5 #stage5Description {
+color:rgba(255,255,255,.85) !important;
 }
 
 @media(max-width:420px) {
@@ -705,7 +796,7 @@ The default title is YEONBIN. For your preferred unit name variant, enter it bel
 
 <div class="unit-title-line">
 <input type="text" id="unitName" class="unit-input" placeholder="YEONBIN" maxlength="25" autocomplete="off">
-<span class="unit-suffix">2026 WRAPPED</span>
+<span class="unit-suffix" id="unitSuffix">2026 WRAPPED</span>
 </div>
 <p class="unit-example" id="unitExample">E.g. HYUNGAZ, NICKJUDYZ, SOOBJUN, ETC.</p>
 </div>
@@ -767,7 +858,7 @@ The default title is YEONBIN. For your preferred unit name variant, enter it bel
 <div class="container">
 <button class="back-btn" onclick="goBack(2)">← <span id="stage3Back">Back</span></button>
 <div class="header">
-<h1 id="stage3Title">YOUR 2026 WRAPPED</h1>
+<h1 id="stage3Title">YEONBIN 2026 WRAPPED</h1>
 <p id="stage3Description">WHAT A YEAR!</p>
 </div>
 <img id="stage3Preview" class="poster-preview" alt="Your 2026 Wrapped">
@@ -823,7 +914,7 @@ The default title is YEONBIN. For your preferred unit name variant, enter it bel
 <span class="choice-word" id="rightChoiceWord">THAT</span>
 </button>
 </div>
-<p class="sorting-message" id="sortingMessage">Which moment are you more drawn to?</p>
+<p class="sorting-message" id="sortingMessage">Tap the moment you like more!</p>
 </div>
 
 <div id="sortingComplete" class="hidden">
@@ -1033,7 +1124,6 @@ add:"ADD PICTURE",
 generate:"GENERATE MY WRAPPED",
 incomplete:"Pick your fave moments from this year to generate your Wrapped!",
 complete:"All your fave moments have been selected!",
-stage3Title:"YOUR 2026 WRAPPED",
 stage3Description:"WHAT A YEAR!",
 stage3Download:"DOWNLOAD MY WRAPPED",
 stage3Note:"Your 12 favorite moments in one picture.",
@@ -1045,7 +1135,7 @@ no:"No",
 stage4Title:"THIS OR THAT",
 stage4Subtitle:"Let's find your Top 5 moments of 2026!",
 sorted:"SORTED",
-tap:"Which moment are you more drawn to?",
+tap:"Tap the moment you like more!",
 sortingComplete:"SORTING COMPLETE!",
 ready:"Your Top 5 moments are ready!",
 viewTop5:"VIEW MY TOP 5",
@@ -1065,8 +1155,8 @@ ko:{
 welcome:"나만의 랩드를 만들어 보세요",
 language:"언어 / LANGUAGE",
 preference:"취향 / PREFERENCE",
-optional:"기본 제목은 YEONBIN이에요 선호하는 조합명이 따로 있다면 아래에 입력해 주세요",
-example:"예:형아즈, 닉주디즈, 숩준, 연숩",
+optional:"기본 제목은 YEONBIN이에요. 선호하는 조합명이 따로 있다면 아래에 입력해 주세요",
+example:"형아즈, 닉주디즈, 숩준, 연숩",
 placeholder:"YEONBIN",
 start:"시작하기!",
 back:"뒤로",
@@ -1078,10 +1168,9 @@ uploadNote:"기기에서 사진을 선택하세요",
 empty:"아직 등록된 사진이 없어요<br>아래에서 직접 사진을 업로드하세요!",
 change:"사진 변경하기",
 add:"사진 추가하기",
-generate:"나의 랩드 만들기",
+generate:"나의 2026 랩드 만들기",
 incomplete:"올해 최애 순간을 뽑고 나만의 랩드를 만들어 보세요!",
 complete:"최애 순간을 모두 뽑았어요!",
-stage3Title:"나의 2026 랩드",
 stage3Description:"올해 정말 대단했죠!",
 stage3Download:"랩드 다운로드하기",
 stage3Note:"내가 선택한 12개의 순간",
@@ -1137,6 +1226,7 @@ document.getElementById("foxBtn").classList.toggle("selected",ship==="fox");
 
 function updateWelcome() {
 const t=translations[selectedLanguage];
+
 document.getElementById("welcomeSubtitle").textContent=t.welcome;
 document.getElementById("languageHeading").textContent=t.language;
 document.getElementById("preferenceHeading").textContent=t.preference;
@@ -1144,6 +1234,9 @@ document.getElementById("optionalLabel").textContent=t.optional;
 document.getElementById("unitExample").textContent=t.example;
 document.getElementById("unitName").placeholder=t.placeholder;
 document.getElementById("startBtn").textContent=t.start;
+
+document.getElementById("unitSuffix").textContent=
+selectedLanguage==="ko"?"2026 랩드":"2026 WRAPPED";
 }
 
 function getUnitName() {
@@ -1152,7 +1245,8 @@ return document.getElementById("unitName").value.trim().toUpperCase()||"YEONBIN"
 
 function getWrappedTitle() {
 const emoji=selectedShip==="rabbit"?"🐰🦊":"🦊🐰";
-return getUnitName()+" 2026 WRAPPED "+emoji;
+const wrapped=selectedLanguage==="ko"?"랩드":"WRAPPED";
+return getUnitName()+" 2026 "+wrapped+" "+emoji;
 }
 
 function startWrapped() {
@@ -1168,10 +1262,12 @@ function showStage(id) {
 ["stage1","stage2","stage3","stage4","stage5"].forEach(stage=>{
 document.getElementById(stage).classList.toggle("hidden",stage!==id);
 });
+
 window.scrollTo(0,0);
 
 const active=document.getElementById(id);
 const video=active.querySelector(".stage-video");
+
 if(video) {
 video.currentTime=0;
 video.play().catch(()=>{});
@@ -1187,6 +1283,7 @@ if(stageNumber===4) showStage("stage4");
 
 function updateStage2() {
 const t=translations[selectedLanguage];
+
 document.getElementById("backText").textContent=t.back;
 document.getElementById("wrappedTitle").textContent=getWrappedTitle();
 document.getElementById("stageSubtitle").textContent=t.subtitle;
@@ -1195,6 +1292,7 @@ document.getElementById("galleryDescription").textContent=t.gallery;
 document.getElementById("uploadText").textContent=t.upload;
 document.getElementById("uploadNote").textContent=t.uploadNote;
 document.getElementById("generateBtn").textContent=t.generate;
+
 updateProgress();
 }
 
@@ -1203,16 +1301,19 @@ updateProgress();
 function renderMonths() {
 const grid=document.getElementById("monthGrid");
 const t=translations[selectedLanguage];
+
 grid.innerHTML="";
 
 months.forEach((month,index)=>{
 const item=document.createElement("div");
 item.className="month-item";
+
 const card=document.createElement("button");
 card.className="month-card";
 
 if(selectedImages[index]) {
 card.classList.add("filled");
+
 const image=document.createElement("img");
 image.src=selectedImages[index].src;
 image.alt=month.en;
@@ -1239,12 +1340,14 @@ item.appendChild(label);
 item.appendChild(change);
 grid.appendChild(item);
 });
+
 updateProgress();
 }
 
 function updateProgress() {
 const count=selectedImages.filter(Boolean).length;
 const t=translations[selectedLanguage];
+
 document.getElementById("progressCount").textContent=count+" / 12";
 document.getElementById("progressFill").style.width=(count/12*100)+"%";
 document.getElementById("generateBtn").disabled=count!==12;
@@ -1255,10 +1358,13 @@ document.getElementById("generateNote").textContent=count===12?t.complete:t.inco
 
 function openGallery(index) {
 activeMonth=index;
+
 const t=translations[selectedLanguage];
+
 document.getElementById("galleryTitle").textContent=months[index][selectedLanguage];
 document.getElementById("galleryDescription").textContent=t.gallery;
 document.getElementById("imageUpload").value="";
+
 renderGallery();
 document.getElementById("galleryModal").classList.remove("hidden");
 }
@@ -1272,6 +1378,7 @@ function renderGallery() {
 const grid=document.getElementById("galleryGrid");
 const folder=months[activeMonth].folder;
 const t=translations[selectedLanguage];
+
 grid.innerHTML="";
 
 const images=[...galleryImages[folder],...(uploadedImages[folder]||[])];
@@ -1286,9 +1393,11 @@ grid.appendChild(empty);
 images.forEach(image=>{
 const option=document.createElement("button");
 option.className="gallery-option";
+
 const img=document.createElement("img");
 img.src=image.src;
 img.alt=image.name||"Moment";
+
 option.appendChild(img);
 option.onclick=()=>selectImage(image);
 grid.appendChild(option);
@@ -1303,7 +1412,9 @@ renderMonths();
 
 function handleUpload(event) {
 const file=event.target.files[0];
+
 if(activeMonth===null||!file) return;
+
 if(!file.type.startsWith("image/")) {
 alert("Please select an image.");
 return;
@@ -1313,8 +1424,16 @@ const folder=months[activeMonth].folder;
 const reader=new FileReader();
 
 reader.onload=function(e) {
-const image={src:e.target.result,name:"",origin:"",uploaded:true,fileName:file.name};
+const image={
+src:e.target.result,
+name:"",
+origin:"",
+uploaded:true,
+fileName:file.name
+};
+
 if(!uploadedImages[folder]) uploadedImages[folder]=[];
+
 uploadedImages[folder].push(image);
 selectImage(image);
 };
@@ -1337,6 +1456,7 @@ image.src=src;
 function drawCrop(ctx,image,x,y,width,height) {
 const imageRatio=image.width/image.height;
 const boxRatio=width/height;
+
 let sx=0,sy=0,sw=image.width,sh=image.height;
 
 if(imageRatio>boxRatio) {
@@ -1346,6 +1466,7 @@ sx=(image.width-sw)/2;
 sh=image.width/boxRatio;
 sy=(image.height-sh)/2;
 }
+
 ctx.drawImage(image,sx,sy,sw,sh,x,y,width,height);
 }
 
@@ -1353,59 +1474,82 @@ ctx.drawImage(image,sx,sy,sw,sh,x,y,width,height);
 
 async function generateStage3() {
 if(selectedImages.some(image=>!image)) return;
+
 const button=document.getElementById("generateBtn");
 button.disabled=true;
 
 try {
 await document.fonts.ready;
+
 const canvas=document.createElement("canvas");
 const ctx=canvas.getContext("2d");
+
 canvas.width=1800;
 canvas.height=3000;
 
 ctx.fillStyle="#f5f2ed";
 ctx.fillRect(0,0,1800,3000);
+
 ctx.fillStyle="#222";
 ctx.textAlign="center";
 ctx.textBaseline="middle";
 
+const title=getWrappedTitle();
+
 let titleSize=90;
-if(getWrappedTitle().length>25) titleSize=72;
-if(getWrappedTitle().length>35) titleSize=58;
+if(title.length>25) titleSize=72;
+if(title.length>35) titleSize=58;
 
-ctx.font="900 "+titleSize+"px DM Sans";
-ctx.fillText(getWrappedTitle(),900,145,1650);
-ctx.font="900 90px DM Sans";
-ctx.fillText(selectedLanguage==="en"?"WHAT A YEAR!":"올해 정말 대단했죠!",900,270);
+ctx.font="900 "+titleSize+"px 'DM Sans','Noto Sans KR',sans-serif";
+ctx.fillText(title,900,145,1650);
 
-const cellWidth=500,cellHeight=500,gapX=38,marginX=105,startY=380,rowSpacing=610;
+ctx.font="900 90px 'DM Sans','Noto Sans KR',sans-serif";
+ctx.fillText(
+selectedLanguage==="en"?"WHAT A YEAR!":"올해 정말 대단했죠!",
+900,
+270
+);
+
+const cellWidth=500;
+const cellHeight=500;
+const gapX=38;
+const marginX=105;
+const startY=380;
+const rowSpacing=610;
 
 for(let i=0;i<12;i++) {
 const row=Math.floor(i/3);
 const column=i%3;
 const x=marginX+column*(cellWidth+gapX);
 const y=startY+row*rowSpacing;
+
 const image=await loadImage(selectedImages[i].src);
+
 drawCrop(ctx,image,x,y,cellWidth,cellHeight);
+
 ctx.fillStyle="#222";
 ctx.textAlign="center";
-ctx.font="900 30px DM Sans";
+ctx.font="900 30px 'DM Sans','Noto Sans KR',sans-serif";
 ctx.fillText(months[i][selectedLanguage],x+cellWidth/2,y+cellHeight+35);
 }
 
 ctx.fillStyle="#888";
-ctx.font="25px DM Sans";
+ctx.font="25px 'DM Sans','Noto Sans KR',sans-serif";
 ctx.fillText("made by @hourlyeonbin",900,2890);
 
 stage3ImageURL=canvas.toDataURL("image/png");
 document.getElementById("stage3Preview").src=stage3ImageURL;
 
 const t=translations[selectedLanguage];
-document.getElementById("stage3Title").textContent=selectedLanguage==="ko"?getUnitName()+" 2026 랩드":t.stage3Title;
+
+document.getElementById("stage3Title").textContent=
+getUnitName()+" 2026 "+(selectedLanguage==="ko"?"랩드":"WRAPPED");
+
 document.getElementById("stage3Description").textContent=t.stage3Description;
 document.getElementById("stage3Download").textContent=t.stage3Download;
 document.getElementById("stage3Note").textContent=t.stage3Note;
 document.getElementById("stage3Back").textContent=t.back;
+
 showStage("stage3");
 
 } catch(error) {
@@ -1420,24 +1564,29 @@ button.disabled=false;
 
 function downloadStage3() {
 if(!stage3ImageURL) return;
+
 const link=document.createElement("a");
 link.href=stage3ImageURL;
 link.download=getUnitName()+"_2026_WRAPPED.png";
+
 document.body.appendChild(link);
 link.click();
 link.remove();
 
 const t=translations[selectedLanguage];
+
 document.getElementById("questionHeading").textContent=t.questionHeading;
 document.getElementById("questionText").textContent=t.questionText;
 document.getElementById("questionNote").textContent=t.questionNote;
 document.getElementById("yesButton").textContent=t.yes;
 document.getElementById("noButton").textContent=t.no;
+
 document.getElementById("top5Question").classList.remove("hidden");
 }
 
 function answerTop5(answer) {
 document.getElementById("top5Question").classList.add("hidden");
+
 if(answer) {
 startSorting();
 showStage("stage4");
@@ -1474,14 +1623,23 @@ currentComparison=0;
 sortFinished=false;
 
 const t=translations[selectedLanguage];
+
 document.getElementById("stage4Title").textContent=t.stage4Title;
 document.getElementById("stage4Subtitle").textContent=t.stage4Subtitle;
 document.getElementById("stage4Back").textContent=t.back;
-document.getElementById("leftChoiceWord").textContent=selectedLanguage==="ko"?"이 순간":"THIS";
-document.getElementById("rightChoiceWord").textContent=selectedLanguage==="ko"?"저 순간":"THAT";
-document.getElementById("battleNumber").textContent=selectedLanguage==="ko"?"대결 #1":"BATTLE #1";
+
+document.getElementById("leftChoiceWord").textContent=
+selectedLanguage==="ko"?"이 순간":"THIS";
+
+document.getElementById("rightChoiceWord").textContent=
+selectedLanguage==="ko"?"저 순간":"THAT";
+
+document.getElementById("battleNumber").textContent=
+selectedLanguage==="ko"?"대결 #1":"BATTLE #1";
+
 document.getElementById("battleArea").classList.remove("hidden");
 document.getElementById("sortingComplete").classList.add("hidden");
+
 beginNextMerge();
 }
 
@@ -1492,6 +1650,7 @@ sortRuns=nextRuns;
 finishSorting();
 return;
 }
+
 sortRuns=nextRuns;
 nextRuns=[];
 runPosition=0;
@@ -1514,6 +1673,7 @@ currentRight=sortRuns[runPosition+1];
 mergedRun=[];
 leftPosition=0;
 rightPosition=0;
+
 showBattle();
 }
 
@@ -1523,10 +1683,12 @@ if(leftPosition<currentLeft.length) {
 mergedRun.push(...currentLeft.slice(leftPosition));
 leftPosition=currentLeft.length;
 }
+
 if(rightPosition<currentRight.length) {
 mergedRun.push(...currentRight.slice(rightPosition));
 rightPosition=currentRight.length;
 }
+
 nextRuns.push(mergedRun);
 runPosition+=2;
 beginNextMerge();
@@ -1535,25 +1697,36 @@ return;
 
 const leftIndex=currentLeft[leftPosition];
 const rightIndex=currentRight[rightPosition];
+
 const leftItem=selectedImages[leftIndex];
 const rightItem=selectedImages[rightIndex];
 
 document.getElementById("leftImage").src=leftItem.src;
 document.getElementById("rightImage").src=rightItem.src;
+
 document.getElementById("leftName").textContent=getMomentName(leftItem,leftIndex);
 document.getElementById("rightName").textContent=getMomentName(rightItem,rightIndex);
+
 document.getElementById("leftOrigin").textContent=getMomentOrigin(leftItem,leftIndex);
 document.getElementById("rightOrigin").textContent=getMomentOrigin(rightItem,rightIndex);
 
-document.getElementById("battleNumber").textContent=(selectedLanguage==="ko"?"대결 #":"BATTLE #")+(currentComparison+1);
+document.getElementById("battleNumber").textContent=
+(selectedLanguage==="ko"?"대결 #":"BATTLE #")+(currentComparison+1);
+
 const percent=Math.min(99,Math.round(currentComparison/totalComparisons*100));
-document.getElementById("battleProgressText").textContent=percent+"% "+translations[selectedLanguage].sorted;
+
+document.getElementById("battleProgressText").textContent=
+percent+"% "+translations[selectedLanguage].sorted;
+
 document.getElementById("battleProgressFill").style.width=percent+"%";
 document.getElementById("sortingMessage").textContent=translations[selectedLanguage].tap;
 }
 
 function getMomentName(image,index) {
-return image.name||(selectedLanguage==="en"?"Your "+months[index].en.toLowerCase()+" moment":months[index].ko+"의 순간");
+return image.name||
+(selectedLanguage==="en"
+?"Your "+months[index].en.toLowerCase()+" moment"
+:months[index].ko+"의 순간");
 }
 
 function getMomentOrigin(image,index) {
@@ -1562,6 +1735,7 @@ return image.origin||months[index][selectedLanguage];
 
 function chooseBattle(choice) {
 if(sortFinished) return;
+
 if(choice==="left") {
 mergedRun.push(currentLeft[leftPosition]);
 leftPosition++;
@@ -1569,6 +1743,7 @@ leftPosition++;
 mergedRun.push(currentRight[rightPosition]);
 rightPosition++;
 }
+
 currentComparison++;
 showBattle();
 }
@@ -1576,10 +1751,12 @@ showBattle();
 function finishSorting() {
 sortFinished=true;
 top5Indices=sortRuns[0].slice(0,5);
+
 document.getElementById("battleArea").classList.add("hidden");
 document.getElementById("sortingComplete").classList.remove("hidden");
 
 const t=translations[selectedLanguage];
+
 document.getElementById("sortingCompleteTitle").textContent=t.sortingComplete;
 document.getElementById("sortingCompleteText").textContent=t.ready;
 document.getElementById("viewTop5Button").textContent=t.viewTop5;
@@ -1591,22 +1768,27 @@ document.getElementById("battleProgressFill").style.width="100%";
 
 function openStage5() {
 showStage("stage5");
+
 const t=translations[selectedLanguage];
+
 document.getElementById("top5Heading").textContent=t.top5Heading;
 document.getElementById("stage5Description").textContent=t.stage5Description;
 document.getElementById("stage5Back").textContent=t.back;
 document.getElementById("generateTop5Button").textContent=t.generateTop5;
 document.getElementById("stage5Note").textContent=t.stage5Note;
+
 renderTop5Editor();
 }
 
 function renderTop5Editor() {
 const editor=document.getElementById("top5Editor");
 const t=translations[selectedLanguage];
+
 editor.innerHTML="";
 
 top5Indices.forEach((originalIndex,rank)=>{
 const image=selectedImages[originalIndex];
+
 const row=document.createElement("div");
 row.className="top5-edit-row";
 
@@ -1623,6 +1805,7 @@ fields.className="top5-fields";
 
 const nameLabel=document.createElement("label");
 nameLabel.textContent=t.momentName;
+
 const nameInput=document.createElement("input");
 nameInput.type="text";
 nameInput.placeholder=t.namePlaceholder;
@@ -1632,6 +1815,7 @@ nameInput.id="top5Name"+rank;
 
 const originLabel=document.createElement("label");
 originLabel.textContent=t.momentOrigin;
+
 const originInput=document.createElement("input");
 originInput.type="text";
 originInput.placeholder=t.originPlaceholder;
@@ -1643,9 +1827,11 @@ fields.appendChild(nameLabel);
 fields.appendChild(nameInput);
 fields.appendChild(originLabel);
 fields.appendChild(originInput);
+
 row.appendChild(number);
 row.appendChild(img);
 row.appendChild(fields);
+
 editor.appendChild(row);
 });
 }
@@ -1659,6 +1845,7 @@ let lines=[];
 
 for(let i=0;i<words.length;i++) {
 const test=line?line+" "+words[i]:words[i];
+
 if(ctx.measureText(test).width>maxWidth&&line) {
 lines.push(line);
 line=words[i];
@@ -1666,14 +1853,18 @@ line=words[i];
 line=test;
 }
 }
+
 if(line) lines.push(line);
 
 if(lines.length>maxLines) {
 lines=lines.slice(0,maxLines);
+
 let last=lines[maxLines-1];
+
 while(ctx.measureText(last+"...").width>maxWidth&&last.length>1) {
 last=last.slice(0,-1);
 }
+
 lines[maxLines-1]=last+"...";
 }
 
@@ -1688,8 +1879,10 @@ button.disabled=true;
 
 try {
 await document.fonts.ready;
+
 const canvas=document.createElement("canvas");
 const ctx=canvas.getContext("2d");
+
 canvas.width=1200;
 canvas.height=1800;
 
@@ -1700,13 +1893,20 @@ ctx.fillStyle="rgba(0,0,0,.42)";
 ctx.fillRect(0,0,1200,1800);
 
 const pink="#FA8D9B";
+
 ctx.fillStyle=pink;
 ctx.textAlign="center";
 ctx.textBaseline="middle";
-ctx.font="900 95px DM Sans";
+
+ctx.font="900 95px 'DM Sans','Noto Sans KR',sans-serif";
 ctx.fillText("WHAT A YEAR!",600,155);
-ctx.font="900 65px DM Sans";
-ctx.fillText("MY TOP 5 MOMENTS",600,255);
+
+ctx.font="900 65px 'DM Sans','Noto Sans KR',sans-serif";
+ctx.fillText(
+selectedLanguage==="ko"?"나의 TOP 5 순간":"MY TOP 5 MOMENTS",
+600,
+255
+);
 
 const imageX=155;
 const imageSize=190;
@@ -1722,6 +1922,7 @@ const y=startY+i*rowGap;
 
 const nameInput=document.getElementById("top5Name"+i);
 const originInput=document.getElementById("top5Origin"+i);
+
 const name=nameInput.value.trim()||getMomentName(image,originalIndex);
 const origin=originInput.value.trim()||getMomentOrigin(image,originalIndex);
 
@@ -1733,28 +1934,38 @@ drawCrop(ctx,loaded,imageX,y,imageSize,imageSize);
 
 ctx.fillStyle=pink;
 ctx.textAlign="center";
-ctx.font="900 65px DM Sans";
+ctx.font="900 65px 'DM Sans','Noto Sans KR',sans-serif";
 ctx.fillText(String(i+1),rankX,y+imageSize/2);
 
 ctx.textAlign="left";
+
 let fontSize=43;
 if(name.length>18) fontSize=34;
 if(name.length>28) fontSize=28;
-ctx.font="900 "+fontSize+"px DM Sans";
+
+ctx.font="900 "+fontSize+"px 'DM Sans','Noto Sans KR',sans-serif";
 drawWrappedText(ctx,name,textX,y+65,670,fontSize+10,2);
 
-ctx.font="28px DM Sans";
+ctx.font="28px 'DM Sans','Noto Sans KR',sans-serif";
 ctx.fillText(origin,textX,y+155,670);
 }
 
 ctx.fillStyle=pink;
 ctx.textAlign="center";
-ctx.font="900 35px DM Sans";
-ctx.fillText(getUnitName()+" 2026 WRAPPED",600,1740,1050);
-ctx.font="25px DM Sans";
+
+ctx.font="900 35px 'DM Sans','Noto Sans KR',sans-serif";
+ctx.fillText(
+getUnitName()+" 2026 "+(selectedLanguage==="ko"?"랩드":"WRAPPED"),
+600,
+1740,
+1050
+);
+
+ctx.font="25px 'DM Sans','Noto Sans KR',sans-serif";
 ctx.fillText("made by @hourlyeonbin",600,1780);
 
 stage5ImageURL=canvas.toDataURL("image/png");
+
 document.getElementById("stage5Preview").src=stage5ImageURL;
 document.getElementById("resultModalTitle").textContent=translations[selectedLanguage].resultTitle;
 document.getElementById("stage5DownloadButton").textContent=translations[selectedLanguage].downloadTop5;
@@ -1772,9 +1983,11 @@ button.disabled=false;
 
 function downloadStage5() {
 if(!stage5ImageURL) return;
+
 const link=document.createElement("a");
 link.href=stage5ImageURL;
 link.download=getUnitName()+"_2026_TOP_5_MOMENTS.png";
+
 document.body.appendChild(link);
 link.click();
 link.remove();
