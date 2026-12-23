@@ -72,7 +72,6 @@ background:#121212;
 }
 
 #stage1 .stage-overlay { background:rgba(0,0,0,.48); }
-
 #stage1 .container { position:relative; z-index:2; }
 
 .welcome {
@@ -258,6 +257,12 @@ margin-top:3px;
 }
 
 #stage2 .header p { color:rgba(255,255,255,.8); }
+#stage2 .stage-subtitle-note {
+font-size:11px;
+line-height:1.6;
+color:rgba(255,255,255,.72);
+margin-top:7px;
+}
 #stage2 .back-btn { color:rgba(255,255,255,.85); font-weight:700; }
 #stage2 .progress-text { color:rgba(255,255,255,.85); font-weight:700; }
 #stage2 .progress-track { background:rgba(255,255,255,.25); }
@@ -523,6 +528,12 @@ line-height:1.6;
 color:#777;
 }
 
+#questionText {
+font-weight:900;
+color:#000;
+font-size:17px;
+}
+
 .question-buttons {
 display:grid;
 grid-template-columns:1fr 1fr;
@@ -616,13 +627,6 @@ margin-top:20px;
 .stage5-heading {
 text-align:center;
 margin:15px 0 25px;
-}
-
-.stage5-heading h1 {
-font-family:"DM Sans","Noto Sans KR",sans-serif;
-font-weight:900;
-font-size:clamp(35px,8vw,55px);
-margin:0;
 }
 
 .stage5-heading h2 {
@@ -836,7 +840,8 @@ The default title is YEONBIN. For your preferred unit name variant, enter it bel
 <span class="title-first">YEONBIN 🐰🦊</span>
 <span class="title-second">2026 WRAPPED</span>
 </h1>
-<p id="stageSubtitle">Choose your favorite moment for each month.</p>
+<p id="stageSubtitle">Choose your favorite moment for each month!</p>
+<p class="stage-subtitle-note" id="stageSubtitleNote">Note: Do not refresh while picking or your progress will reset.</p>
 </div>
 
 <div class="progress-area">
@@ -860,13 +865,13 @@ The default title is YEONBIN. For your preferred unit name variant, enter it bel
 <h2 id="galleryTitle">JANUARY</h2>
 <button class="close-btn" onclick="closeGallery()">×</button>
 </div>
-<p class="modal-description" id="galleryDescription">Choose your favorite picture.</p>
+<p class="modal-description" id="galleryDescription">Choose your favorite moment or upload your own.</p>
 <div class="gallery-grid" id="galleryGrid"></div>
 <label class="upload-btn">
 <span id="uploadText">+ Upload your own picture</span>
 <input type="file" id="imageUpload" accept="image/*" onchange="handleUpload(event)">
 </label>
-<p class="small-note" id="uploadNote">Choose a picture from your device.</p>
+<p class="small-note" id="uploadNote">Note: Uploaded photos are not stored on our servers.</p>
 </div>
 </div>
 
@@ -952,10 +957,9 @@ The default title is YEONBIN. For your preferred unit name variant, enter it bel
 <div class="container stage5-container">
 <button class="back-btn" onclick="goBack(4)">← <span id="stage5Back">Back</span></button>
 <div class="stage5-heading">
-<h1>WHAT A YEAR!</h1>
 <h2 id="top5Heading">MY TOP 5 MOMENTS</h2>
 </div>
-<p id="stage5Description" style="text-align:center;font-size:13px;color:#ddd;">Customize your Top 5 moment names and origins.</p>
+<p id="stage5Description" style="text-align:center;font-size:13px;color:#ddd;">Feel free to customize your Top 5 moment names and origins!</p>
 <div class="top5-list" id="top5Editor"></div>
 <button class="primary-btn" id="generateTop5Button" onclick="generateStage5()">GENERATE MY TOP 5 POSTER</button>
 <p class="small-note" id="stage5Note">Your Top 5 moments will appear in your final poster.</p>
@@ -1130,11 +1134,12 @@ example:"E.g. HYUNGAZ, NICKJUDYZ, SOOBJUN, ETC.",
 placeholder:"YEONBIN",
 start:"LET'S GO!",
 back:"Back",
-subtitle:"Choose your favorite moment for each month.",
+subtitle:"Choose your favorite moment for each month!",
+subtitleNote:"Note: Do not refresh while picking or your progress will reset.",
 progress:"YOUR PROGRESS",
-gallery:"Choose your favorite picture.",
+gallery:"Choose your favorite moment or upload your own.",
 upload:"+ Upload your own picture",
-uploadNote:"Choose a picture from your device.",
+uploadNote:"Note: Uploaded photos are not stored on our servers.",
 empty:"No preloaded pictures yet.<br>Upload your own picture below!",
 change:"CHANGE PICTURE",
 add:"ADD PICTURE",
@@ -1157,7 +1162,7 @@ sortingComplete:"SORTING COMPLETE!",
 ready:"Your Top 5 moments are ready!",
 viewTop5:"VIEW MY TOP 5",
 top5Heading:"MY TOP 5 MOMENTS",
-stage5Description:"Customize your Top 5 moment names and origins.",
+stage5Description:"Feel free to customize your Top 5 moment names and origins!",
 momentName:"Moment name",
 momentOrigin:"Origin",
 namePlaceholder:"Enter moment name",
@@ -1173,15 +1178,16 @@ welcome:"나만의 랩드를 만들어 보세요",
 language:"언어 / LANGUAGE",
 preference:"취향 / PREFERENCE",
 optional:"기본 제목은 YEONBIN이에요. 선호하는 조합명이 따로 있다면 아래에 입력해 주세요",
-example:"형아즈, 닉주디즈, 숩준, 연숩",
+example:"예: 형아즈, 닉주디즈, 숩준, 연숩",
 placeholder:"YEONBIN",
 start:"시작하기!",
 back:"뒤로",
-subtitle:"내가 뽑은 최애 순간 12개",
+subtitle:"매달 최애 순간을 뽑아주세요!",
+subtitleNote:"참고: 뽑는 중에 새로고침하면 진행 상황이 초기화됩니다.",
 progress:"선택 진행 상황",
-gallery:"가장 좋아하는 사진을 선택하세요",
+gallery:"최애 순간을 뽑거나 직접 사진을 올려주세요.",
 upload:"+ 내 사진 업로드하기",
-uploadNote:"기기에서 사진을 선택하세요",
+uploadNote:"참고: 업로드한 사진은 서버에 저장되지 않습니다.",
 empty:"아직 등록된 사진이 없어요<br>아래에서 직접 사진을 업로드하세요!",
 change:"사진 변경하기",
 add:"사진 추가하기",
@@ -1204,7 +1210,7 @@ sortingComplete:"정렬 완료!",
 ready:"나의 TOP 5 순간이 준비됐어요!",
 viewTop5:"나의 TOP 5 보기",
 top5Heading:"MY TOP 5 MOMENTS",
-stage5Description:"TOP 5 순간의 이름과 출처를 수정하세요",
+stage5Description:"TOP 5 순간의 이름과 출처를 자유롭게 수정해 보세요!",
 momentName:"순간 이름",
 momentOrigin:"출처",
 namePlaceholder:"순간 이름 입력",
@@ -1233,6 +1239,11 @@ selectedLanguage=language;
 document.getElementById("englishBtn").classList.toggle("selected",language==="en");
 document.getElementById("koreanBtn").classList.toggle("selected",language==="ko");
 updateWelcome();
+
+if(!document.getElementById("stage2").classList.contains("hidden")) {
+updateStage2();
+renderMonths();
+}
 }
 
 function chooseShip(ship) {
@@ -1324,6 +1335,7 @@ const t=translations[selectedLanguage];
 document.getElementById("backText").textContent=t.back;
 updateStage2Title();
 document.getElementById("stageSubtitle").textContent=t.subtitle;
+document.getElementById("stageSubtitleNote").textContent=t.subtitleNote;
 document.getElementById("progressLabel").textContent=t.progress;
 document.getElementById("galleryDescription").textContent=t.gallery;
 document.getElementById("uploadText").textContent=t.upload;
@@ -1528,15 +1540,25 @@ canvas.height=3000;
 const background=await loadImage("images/background/bluered.jpg");
 drawCrop(ctx,background,0,0,canvas.width,canvas.height);
 
-/* DARKEN BACKGROUND SLIGHTLY SO THE MONTH LABELS ARE READABLE */
+/* DARKEN BACKGROUND SLIGHTLY SO THE TEXT IS READABLE */
 ctx.fillStyle="rgba(0,0,0,.28)";
 ctx.fillRect(0,0,canvas.width,canvas.height);
 
+/* POSTER TITLE */
+ctx.fillStyle="#FA8D9B";
+ctx.textAlign="center";
+ctx.textBaseline="middle";
+ctx.font="900 72px 'DM Sans','Noto Sans KR',sans-serif";
+
+const posterTitle="MY "+getUnitName()+" 2026 WRAPPED "+getShipEmoji();
+ctx.fillText(posterTitle,900,105,1660);
+
+/* MONTHLY PHOTO GRID */
 const cellWidth=500;
 const cellHeight=500;
 const gapX=38;
 const marginX=105;
-const startY=120;
+const startY=230;
 const rowSpacing=650;
 
 for(let i=0;i<12;i++) {
