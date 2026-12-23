@@ -239,7 +239,22 @@ font-family:"DM Sans","Noto Sans KR",sans-serif;
 font-family:"DM Sans","Noto Sans KR",sans-serif;
 font-weight:900;
 letter-spacing:-1px;
-color:white;
+color:#FA8D9B;
+line-height:1.12;
+}
+
+#stage2 .header h1 .title-first {
+display:block;
+font-style:normal;
+color:#FA8D9B;
+}
+
+#stage2 .header h1 .title-second {
+display:block;
+font-style:italic;
+font-weight:900;
+color:#FA8D9B;
+margin-top:3px;
 }
 
 #stage2 .header p { color:rgba(255,255,255,.8); }
@@ -525,7 +540,10 @@ background:#222;
 color:white;
 }
 
-.battle-info { text-align:center; margin:15px 0 25px; }
+.battle-info {
+text-align:center;
+margin:55px 0 25px;
+}
 
 .battle-info h2 {
 font-family:"DM Sans","Noto Sans KR",sans-serif;
@@ -773,7 +791,7 @@ gap:7px;
 <span class="heading-second">2026 Wrapped!</span>
 </h1>
 
-<p class="subtitle" id="welcomeSubtitle">Customize your template</p>
+<p class="subtitle" id="welcomeSubtitle">Customize your template!</p>
 
 <div class="choice-section">
 <h2 id="languageHeading">LANGUAGE / 언어</h2>
@@ -814,7 +832,10 @@ The default title is YEONBIN. For your preferred unit name variant, enter it bel
 <div class="container">
 <button class="back-btn" onclick="goBack(1)">← <span id="backText">Back</span></button>
 <div class="header">
-<h1 id="wrappedTitle">YEONBIN 2026 WRAPPED 🐰🦊</h1>
+<h1 id="wrappedTitle">
+<span class="title-first">YEONBIN 🐰🦊</span>
+<span class="title-second">2026 WRAPPED</span>
+</h1>
 <p id="stageSubtitle">Choose your favorite moment for each month.</p>
 </div>
 
@@ -857,10 +878,6 @@ The default title is YEONBIN. For your preferred unit name variant, enter it bel
 
 <div class="container">
 <button class="back-btn" onclick="goBack(2)">← <span id="stage3Back">Back</span></button>
-<div class="header">
-<h1 id="stage3Title">YEONBIN 2026 WRAPPED</h1>
-<p id="stage3Description">WHAT A YEAR!</p>
-</div>
 <img id="stage3Preview" class="poster-preview" alt="Your 2026 Wrapped">
 <button class="download-btn" id="stage3Download" onclick="downloadStage3()">DOWNLOAD MY WRAPPED</button>
 <p class="small-note" id="stage3Note">Your 12 favorite moments in one picture.</p>
@@ -1105,7 +1122,7 @@ december:[
 
 const translations = {
 en:{
-welcome:"Customize your template",
+welcome:"Customize your template!",
 language:"LANGUAGE / 언어",
 preference:"PREFERENCE / 취향",
 optional:"The default title is YEONBIN. For your preferred unit name variant, enter it below.",
@@ -1124,7 +1141,7 @@ add:"ADD PICTURE",
 generate:"GENERATE MY WRAPPED",
 incomplete:"Pick your fave moments from this year to generate your Wrapped!",
 complete:"All your fave moments have been selected!",
-stage3Description:"WHAT A YEAR!",
+stage3Description:"",
 stage3Download:"DOWNLOAD MY WRAPPED",
 stage3Note:"Your 12 favorite moments in one picture.",
 questionHeading:"",
@@ -1171,7 +1188,7 @@ add:"사진 추가하기",
 generate:"나의 2026 랩드 만들기",
 incomplete:"올해 최애 순간을 뽑고 나만의 랩드를 만들어 보세요!",
 complete:"최애 순간을 모두 뽑았어요!",
-stage3Description:"올해 정말 대단했죠!",
+stage3Description:"",
 stage3Download:"랩드 다운로드하기",
 stage3Note:"내가 선택한 12개의 순간",
 questionHeading:"",
@@ -1222,6 +1239,10 @@ function chooseShip(ship) {
 selectedShip=ship;
 document.getElementById("rabbitBtn").classList.toggle("selected",ship==="rabbit");
 document.getElementById("foxBtn").classList.toggle("selected",ship==="fox");
+
+if(!document.getElementById("stage2").classList.contains("hidden")) {
+updateStage2();
+}
 }
 
 function updateWelcome() {
@@ -1243,10 +1264,26 @@ function getUnitName() {
 return document.getElementById("unitName").value.trim().toUpperCase()||"YEONBIN";
 }
 
+function getShipEmoji() {
+return selectedShip==="rabbit"?"🐰🦊":"🦊🐰";
+}
+
 function getWrappedTitle() {
-const emoji=selectedShip==="rabbit"?"🐰🦊":"🦊🐰";
-const wrapped=selectedLanguage==="ko"?"랩드":"WRAPPED";
-return getUnitName()+" 2026 "+wrapped+" "+emoji;
+const wrapped=selectedLanguage==="ko"?"2026 랩드":"2026 WRAPPED";
+return getUnitName()+" "+getShipEmoji()+" "+wrapped;
+}
+
+function updateStage2Title() {
+const title=document.getElementById("wrappedTitle");
+const first=document.createElement("span");
+first.className="title-first";
+first.textContent=getUnitName()+" "+getShipEmoji();
+
+const second=document.createElement("span");
+second.className="title-second";
+second.textContent=selectedLanguage==="ko"?"2026 랩드":"2026 WRAPPED";
+
+title.replaceChildren(first,second);
 }
 
 function startWrapped() {
@@ -1285,7 +1322,7 @@ function updateStage2() {
 const t=translations[selectedLanguage];
 
 document.getElementById("backText").textContent=t.back;
-document.getElementById("wrappedTitle").textContent=getWrappedTitle();
+updateStage2Title();
 document.getElementById("stageSubtitle").textContent=t.subtitle;
 document.getElementById("progressLabel").textContent=t.progress;
 document.getElementById("galleryDescription").textContent=t.gallery;
@@ -1487,35 +1524,20 @@ const ctx=canvas.getContext("2d");
 canvas.width=1800;
 canvas.height=3000;
 
-ctx.fillStyle="#f5f2ed";
-ctx.fillRect(0,0,1800,3000);
+/* USE BLUERED.JPG AS THE POSTER BACKGROUND */
+const background=await loadImage("images/background/bluered.jpg");
+drawCrop(ctx,background,0,0,canvas.width,canvas.height);
 
-ctx.fillStyle="#222";
-ctx.textAlign="center";
-ctx.textBaseline="middle";
-
-const title=getWrappedTitle();
-
-let titleSize=90;
-if(title.length>25) titleSize=72;
-if(title.length>35) titleSize=58;
-
-ctx.font="900 "+titleSize+"px 'DM Sans','Noto Sans KR',sans-serif";
-ctx.fillText(title,900,145,1650);
-
-ctx.font="900 90px 'DM Sans','Noto Sans KR',sans-serif";
-ctx.fillText(
-selectedLanguage==="en"?"WHAT A YEAR!":"올해 정말 대단했죠!",
-900,
-270
-);
+/* DARKEN BACKGROUND SLIGHTLY SO THE MONTH LABELS ARE READABLE */
+ctx.fillStyle="rgba(0,0,0,.28)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
 
 const cellWidth=500;
 const cellHeight=500;
 const gapX=38;
 const marginX=105;
-const startY=380;
-const rowSpacing=610;
+const startY=120;
+const rowSpacing=650;
 
 for(let i=0;i<12;i++) {
 const row=Math.floor(i/3);
@@ -1527,14 +1549,16 @@ const image=await loadImage(selectedImages[i].src);
 
 drawCrop(ctx,image,x,y,cellWidth,cellHeight);
 
-ctx.fillStyle="#222";
+ctx.fillStyle="#FA8D9B";
 ctx.textAlign="center";
+ctx.textBaseline="middle";
 ctx.font="900 30px 'DM Sans','Noto Sans KR',sans-serif";
 ctx.fillText(months[i][selectedLanguage],x+cellWidth/2,y+cellHeight+35);
 }
 
-ctx.fillStyle="#888";
-ctx.font="25px 'DM Sans','Noto Sans KR',sans-serif";
+ctx.fillStyle="#FA8D9B";
+ctx.textAlign="center";
+ctx.font="900 25px 'DM Sans','Noto Sans KR',sans-serif";
 ctx.fillText("made by @hourlyeonbin",900,2890);
 
 stage3ImageURL=canvas.toDataURL("image/png");
@@ -1542,10 +1566,6 @@ document.getElementById("stage3Preview").src=stage3ImageURL;
 
 const t=translations[selectedLanguage];
 
-document.getElementById("stage3Title").textContent=
-getUnitName()+" 2026 "+(selectedLanguage==="ko"?"랩드":"WRAPPED");
-
-document.getElementById("stage3Description").textContent=t.stage3Description;
 document.getElementById("stage3Download").textContent=t.stage3Download;
 document.getElementById("stage3Note").textContent=t.stage3Note;
 document.getElementById("stage3Back").textContent=t.back;
@@ -1898,21 +1918,18 @@ ctx.fillStyle=pink;
 ctx.textAlign="center";
 ctx.textBaseline="middle";
 
-ctx.font="900 95px 'DM Sans','Noto Sans KR',sans-serif";
-ctx.fillText("WHAT A YEAR!",600,155);
-
 ctx.font="900 65px 'DM Sans','Noto Sans KR',sans-serif";
 ctx.fillText(
 selectedLanguage==="ko"?"나의 TOP 5 순간":"MY TOP 5 MOMENTS",
 600,
-255
+155
 );
 
 const imageX=155;
 const imageSize=190;
 const rankX=95;
 const textX=390;
-const startY=370;
+const startY=270;
 const rowGap=275;
 
 for(let i=0;i<5;i++) {
