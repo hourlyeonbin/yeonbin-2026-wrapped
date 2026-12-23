@@ -528,6 +528,14 @@ line-height:1.6;
 color:#777;
 }
 
+#questionWait {
+font-family:"DM Sans","Noto Sans KR",sans-serif;
+font-size:19px;
+font-weight:900;
+color:#E53945;
+margin:0 0 12px;
+}
+
 #questionText {
 font-weight:900;
 color:#000;
@@ -893,6 +901,7 @@ The default title is YEONBIN. For your preferred unit name variant, enter it bel
 <div class="modal hidden" id="top5Question">
 <div class="modal-content question-content">
 <h2 id="questionHeading" class="hidden"></h2>
+<p id="questionWait">WAIT! Before you go...</p>
 <p id="questionText">Wanna know your Top 5 moments?</p>
 <p id="questionNote">Note: We'll use the 12 moments you picked.</p>
 <div class="question-buttons">
@@ -1544,14 +1553,25 @@ drawCrop(ctx,background,0,0,canvas.width,canvas.height);
 ctx.fillStyle="rgba(0,0,0,.28)";
 ctx.fillRect(0,0,canvas.width,canvas.height);
 
-/* POSTER TITLE */
+/* POSTER TITLE — ENLARGED TO FILL ONE LINE */
 ctx.fillStyle="#FA8D9B";
 ctx.textAlign="center";
 ctx.textBaseline="middle";
-ctx.font="900 72px 'DM Sans','Noto Sans KR',sans-serif";
 
 const posterTitle="MY "+getUnitName()+" 2026 WRAPPED "+getShipEmoji();
-ctx.fillText(posterTitle,900,105,1660);
+const titleMaxWidth=1700;
+let titleFontSize=140;
+
+ctx.font="900 "+titleFontSize+"px 'DM Sans','Noto Sans KR',sans-serif";
+
+const measuredTitleWidth=ctx.measureText(posterTitle).width;
+
+if(measuredTitleWidth>titleMaxWidth) {
+titleFontSize=titleFontSize*(titleMaxWidth/measuredTitleWidth);
+}
+
+ctx.font="900 "+titleFontSize+"px 'DM Sans','Noto Sans KR',sans-serif";
+ctx.fillText(posterTitle,900,105);
 
 /* MONTHLY PHOTO GRID */
 const cellWidth=500;
