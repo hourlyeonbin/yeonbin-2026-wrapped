@@ -1993,18 +1993,18 @@ ctx.fillText(posterTitle,600,250);
 
 /* SPOTIFY-STYLE TOP 5 LIST
    Five separate upright images.
-   Images progressively decrease in size.
-   All images share the same left edge.
-   No white borders and no overlapping.
-   Tighter vertical spacing moves the list higher. */
+   Photos progressively decrease in size.
+   All photos share the same left edge.
+   Photos touch vertically with NO gaps.
+   Text moves left with each smaller photo,
+   creating the staircase layout.
+   No white borders and no overlapping. */
 
-const imageSizes=[230,205,180,155,130];
+const imageSizes=[230,220,210,200,190];
 const imageX=155;
 const rankX=85;
-const textX=420;
-const textWidth=700;
+const textGap=28;
 const startY=365;
-const verticalGap=13;
 
 const moments=[];
 
@@ -2038,6 +2038,11 @@ const item=moments[i];
 const imageSize=imageSizes[i];
 const y=currentY;
 const centerY=y+imageSize/2;
+
+/* STAIRCASE TEXT POSITION */
+
+const textX=imageX+imageSize+textGap;
+const textWidth=1200-textX-65;
 
 /* RANK NUMBER */
 
@@ -2096,9 +2101,9 @@ ctx.textBaseline="middle";
 
 ctx.fillText(item.origin,textX,centerY+imageSize*0.19,textWidth);
 
-/* NEXT IMAGE STARTS AFTER THE PREVIOUS IMAGE ENDS */
+/* NEXT PHOTO STARTS EXACTLY AT THE PREVIOUS PHOTO'S BOTTOM */
 
-currentY=y+imageSize+verticalGap;
+currentY=y+imageSize;
 }
 
 /* FOOTER — PRESERVED */
