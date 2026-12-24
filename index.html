@@ -1989,21 +1989,22 @@ titleSize=titleSize*(1080/titleWidth);
 }
 
 ctx.font="900 "+titleSize+"px 'DM Sans','Noto Sans KR',sans-serif";
-ctx.fillText(posterTitle,600,300);
+ctx.fillText(posterTitle,600,250);
 
 /* SPOTIFY-STYLE TOP 5 LIST
-   One upright image per row.
-   Rank number on the left.
-   Moment name and origin on the right.
-   All five images have the same size and do not overlap. */
+   Five separate upright images.
+   Images progressively decrease in size.
+   All images share the same left edge.
+   No white borders and no overlapping.
+   Tighter vertical spacing moves the list higher. */
 
-const rowStartY=470;
-const rowGap=235;
-const imageSize=205;
-const rankX=85;
+const imageSizes=[230,205,180,155,130];
 const imageX=155;
-const textX=405;
-const textWidth=730;
+const rankX=85;
+const textX=420;
+const textWidth=700;
+const startY=365;
+const verticalGap=13;
 
 const moments=[];
 
@@ -2030,9 +2031,12 @@ rank:i+1
 
 /* DRAW EACH ROW */
 
+let currentY=startY;
+
 for(let i=0;i<5;i++) {
 const item=moments[i];
-const y=rowStartY+i*rowGap;
+const imageSize=imageSizes[i];
+const y=currentY;
 const centerY=y+imageSize/2;
 
 /* RANK NUMBER */
@@ -2043,19 +2047,15 @@ ctx.textBaseline="middle";
 ctx.font="500 48px 'DM Sans','Noto Sans KR',sans-serif";
 ctx.fillText(String(item.rank),rankX,centerY);
 
-/* IMAGE — STRAIGHT, SAME SIZE, NO ROTATION */
+/* IMAGE — NO BORDER, NO OVERLAP */
 
 ctx.save();
 
-ctx.shadowColor="rgba(0,0,0,.45)";
-ctx.shadowBlur=12;
+ctx.shadowColor="rgba(0,0,0,.35)";
+ctx.shadowBlur=10;
 ctx.shadowOffsetX=2;
-ctx.shadowOffsetY=5;
+ctx.shadowOffsetY=4;
 
-ctx.fillStyle="#ffffff";
-ctx.fillRect(imageX-4,y-4,imageSize+8,imageSize+8);
-
-ctx.shadowColor="transparent";
 drawCrop(ctx,item.image,imageX,y,imageSize,imageSize);
 
 ctx.restore();
@@ -2066,34 +2066,42 @@ ctx.fillStyle=pink;
 ctx.textAlign="left";
 ctx.textBaseline="middle";
 
-let fontSize=46;
-if(item.name.length>25) fontSize=42;
-if(item.name.length>38) fontSize=37;
-if(item.name.length>52) fontSize=33;
+let fontSize=Math.min(46,imageSize*0.2);
+
+if(item.name.length>25) fontSize*=0.92;
+if(item.name.length>38) fontSize*=0.86;
+if(item.name.length>52) fontSize*=0.80;
 
 ctx.font="900 "+fontSize+"px 'DM Sans','Noto Sans KR',sans-serif";
+
+const nameLineHeight=fontSize+6;
+const nameY=centerY-16;
 
 drawWrappedText(
 ctx,
 item.name,
 textX,
-centerY-18,
+nameY,
 textWidth,
-fontSize+7,
+nameLineHeight,
 2
 );
 
 /* ORIGIN */
 
 ctx.fillStyle="rgba(255,255,255,.9)";
-ctx.font="500 31px 'DM Sans','Noto Sans KR',sans-serif";
+ctx.font="500 "+Math.max(20,Math.min(31,imageSize*0.135))+"px 'DM Sans','Noto Sans KR',sans-serif";
 ctx.textAlign="left";
 ctx.textBaseline="middle";
 
-ctx.fillText(item.origin,textX,centerY+48,textWidth);
+ctx.fillText(item.origin,textX,centerY+imageSize*0.19,textWidth);
+
+/* NEXT IMAGE STARTS AFTER THE PREVIOUS IMAGE ENDS */
+
+currentY=y+imageSize+verticalGap;
 }
 
-/* FOOTER */
+/* FOOTER — PRESERVED */
 
 ctx.fillStyle=pink;
 ctx.textBaseline="middle";
@@ -2106,7 +2114,7 @@ ctx.textAlign="right";
 ctx.font="900 31px 'DM Sans','Noto Sans KR',sans-serif";
 ctx.fillText("MY 2026 WRAPPED",1125,1685);
 
-/* CREATOR CREDIT */
+/* CREATOR CREDIT — PRESERVED */
 
 ctx.textAlign="center";
 ctx.font="700 20px 'DM Sans','Noto Sans KR',sans-serif";
