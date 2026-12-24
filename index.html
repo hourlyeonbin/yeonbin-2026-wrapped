@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -528,11 +529,13 @@ line-height:1.6;
 color:#777;
 }
 
+/* KEEP WAIT BOLD AND RED */
+
 #questionWait {
 font-family:"DM Sans","Noto Sans KR",sans-serif;
 font-size:19px;
 font-weight:900;
-color:#c06670;
+color:#7e272f;
 margin:0 0 12px;
 }
 
@@ -902,7 +905,7 @@ The default title is YEONBIN. For your preferred unit name variant, enter it bel
 <div class="modal hidden" id="top5Question">
 <div class="modal-content question-content">
 <h2 id="questionHeading" class="hidden"></h2>
-<p id="questionWait">WAIT! Before you go...</p>
+<p id="questionWait"><strong>WAIT! Before you go...</strong></p>
 <p id="questionText">Don't you want to know your Top 5 Moments?</p>
 <p id="questionNote">Note: We'll use the 12 moments you picked.</p>
 <div class="question-buttons">
@@ -1564,15 +1567,14 @@ ctx.font="900 48px 'DM Sans','Noto Sans KR',sans-serif";
 ctx.fillText("STAGE 3",900,55);
 
 /* POSTER TITLE WITH PREFERENCE EMOJIS */
+/* Reduced maximum width to create comfortable side margins. */
 
 const posterTitle=selectedLanguage==="ko"
 ?"나의 2026 "+getUnitName()+" 랩드 "+getShipEmoji()
 :"MY 2026 "+getUnitName()+" WRAPPED "+getShipEmoji();
 
-const titleMaxWidth=1700;
+const titleMaxWidth=1500;
 let titleFontSize=140;
-
-ctx.font="900 "+titleFontSize+"px 'DM Sans','Noto Sans KR',sans-serif";
 
 const measuredTitleWidth=ctx.measureText(posterTitle).width;
 
@@ -1989,16 +1991,16 @@ titleSize=titleSize*(1080/titleWidth);
 ctx.font="900 "+titleSize+"px 'DM Sans','Noto Sans KR',sans-serif";
 ctx.fillText(posterTitle,600,135);
 
-/* LARGER PHOTO LAYOUT
-   Photos remain staggered and decrease in size,
-   while the text uses more of the right-hand space. */
+/* STRAIGHT STACKED PHOTO LAYOUT
+   Photos decrease in size, with NO rotation or tilt.
+   The original positions and sizes are preserved. */
 
 const layouts=[
-{x:65,centerY:425,size:420,angle:-0.035},
-{x:100,centerY:675,size:355,angle:0.035},
-{x:130,centerY:925,size:300,angle:-0.03},
-{x:160,centerY:1170,size:250,angle:0.04},
-{x:185,centerY:1400,size:210,angle:-0.02}
+{x:65,centerY:425,size:420},
+{x:100,centerY:675,size:355},
+{x:130,centerY:925,size:300},
+{x:160,centerY:1170,size:250},
+{x:185,centerY:1400,size:210}
 ];
 
 const moments=[];
@@ -2036,7 +2038,6 @@ const centerY=layout.centerY;
 
 ctx.save();
 ctx.translate(centerX,centerY);
-ctx.rotate(layout.angle);
 
 ctx.shadowColor="rgba(0,0,0,.65)";
 ctx.shadowBlur=22;
@@ -2052,7 +2053,7 @@ drawCrop(ctx,item.image,-size/2,-size/2,size,size);
 ctx.restore();
 }
 
-/* DRAW RANKS AND TEXT AFTER PHOTOS */
+/* DRAW RANKS AND LARGER MOMENT TITLES AFTER PHOTOS */
 
 for(let i=0;i<5;i++) {
 const item=moments[i];
@@ -2071,12 +2072,12 @@ ctx.textBaseline="middle";
 ctx.font="900 30px 'DM Sans','Noto Sans KR',sans-serif";
 ctx.fillText(String(item.rank),textX,centerY-65);
 
-/* MOMENT NAME */
+/* BIGGER MOMENT NAME */
 
-let fontSize=47;
-if(item.name.length>18) fontSize=41;
-if(item.name.length>28) fontSize=35;
-if(item.name.length>42) fontSize=30;
+let fontSize=58;
+if(item.name.length>18) fontSize=52;
+if(item.name.length>28) fontSize=46;
+if(item.name.length>42) fontSize=40;
 
 ctx.font="900 "+fontSize+"px 'DM Sans','Noto Sans KR',sans-serif";
 
@@ -2086,7 +2087,7 @@ item.name,
 textX,
 centerY-5,
 textWidth,
-fontSize+10,
+fontSize+8,
 2
 );
 
