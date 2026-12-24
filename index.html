@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -529,14 +528,19 @@ line-height:1.6;
 color:#777;
 }
 
-/* KEEP WAIT BOLD AND RED */
+/* WAIT MESSAGE: BOLD RED */
 
 #questionWait {
 font-family:"DM Sans","Noto Sans KR",sans-serif;
 font-size:19px;
 font-weight:900;
-color:#7e272f;
+color:#7e272f !important;
 margin:0 0 12px;
+}
+
+#questionWait strong {
+font-weight:900;
+color:#7e272f !important;
 }
 
 #questionText {
@@ -1561,13 +1565,8 @@ ctx.fillStyle="#c06670";
 ctx.textAlign="center";
 ctx.textBaseline="middle";
 
-/* STAGE LABEL */
-
-ctx.font="900 48px 'DM Sans','Noto Sans KR',sans-serif";
-ctx.fillText("STAGE 3",900,55);
-
-/* POSTER TITLE WITH PREFERENCE EMOJIS */
-/* Reduced maximum width to create comfortable side margins. */
+/* POSTER TITLE — NO STAGE LABEL
+   Extra top space is reserved above the title. */
 
 const posterTitle=selectedLanguage==="ko"
 ?"나의 2026 "+getUnitName()+" 랩드 "+getShipEmoji()
@@ -1576,6 +1575,7 @@ const posterTitle=selectedLanguage==="ko"
 const titleMaxWidth=1500;
 let titleFontSize=140;
 
+ctx.font="900 "+titleFontSize+"px 'DM Sans','Noto Sans KR',sans-serif";
 const measuredTitleWidth=ctx.measureText(posterTitle).width;
 
 if(measuredTitleWidth>titleMaxWidth) {
@@ -1583,7 +1583,7 @@ titleFontSize=titleFontSize*(titleMaxWidth/measuredTitleWidth);
 }
 
 ctx.font="900 "+titleFontSize+"px 'DM Sans','Noto Sans KR',sans-serif";
-ctx.fillText(posterTitle,900,155);
+ctx.fillText(posterTitle,900,190);
 
 /* MONTHLY PHOTO GRID */
 
@@ -1591,7 +1591,7 @@ const cellWidth=500;
 const cellHeight=500;
 const gapX=38;
 const marginX=105;
-const startY=280;
+const startY=330;
 const rowSpacing=650;
 
 for(let i=0;i<12;i++) {
@@ -1989,19 +1989,21 @@ titleSize=titleSize*(1080/titleWidth);
 }
 
 ctx.font="900 "+titleSize+"px 'DM Sans','Noto Sans KR',sans-serif";
-ctx.fillText(posterTitle,600,135);
+ctx.fillText(posterTitle,600,300);
 
-/* STRAIGHT STACKED PHOTO LAYOUT
-   Photos decrease in size, with NO rotation or tilt.
-   The original positions and sizes are preserved. */
+/* SPOTIFY-STYLE TOP 5 LIST
+   One upright image per row.
+   Rank number on the left.
+   Moment name and origin on the right.
+   All five images have the same size and do not overlap. */
 
-const layouts=[
-{x:65,centerY:425,size:420},
-{x:100,centerY:675,size:355},
-{x:130,centerY:925,size:300},
-{x:160,centerY:1170,size:250},
-{x:185,centerY:1400,size:210}
-];
+const rowStartY=470;
+const rowGap=235;
+const imageSize=205;
+const rankX=85;
+const imageX=155;
+const textX=405;
+const textWidth=730;
 
 const moments=[];
 
@@ -2022,62 +2024,52 @@ moments.push({
 image:await loadImage(image.src),
 name:name,
 origin:origin,
-rank:i+1,
-layout:layouts[i]
+rank:i+1
 });
 }
 
-/* DRAW PHOTOS FROM SMALLEST TO LARGEST SO #1 SITS ON TOP */
-
-for(let i=4;i>=0;i--) {
-const item=moments[i];
-const layout=item.layout;
-const size=layout.size;
-const centerX=layout.x+size/2;
-const centerY=layout.centerY;
-
-ctx.save();
-ctx.translate(centerX,centerY);
-
-ctx.shadowColor="rgba(0,0,0,.65)";
-ctx.shadowBlur=22;
-ctx.shadowOffsetX=5;
-ctx.shadowOffsetY=9;
-
-ctx.fillStyle="#ffffff";
-ctx.fillRect(-size/2-5,-size/2-5,size+10,size+10);
-
-ctx.shadowColor="transparent";
-drawCrop(ctx,item.image,-size/2,-size/2,size,size);
-
-ctx.restore();
-}
-
-/* DRAW RANKS AND LARGER MOMENT TITLES AFTER PHOTOS */
+/* DRAW EACH ROW */
 
 for(let i=0;i<5;i++) {
 const item=moments[i];
-const layout=item.layout;
-const size=layout.size;
-const textX=layout.x+size+32;
-const textWidth=1200-textX-45;
-const centerY=layout.centerY;
+const y=rowStartY+i*rowGap;
+const centerY=y+imageSize/2;
+
+/* RANK NUMBER */
+
+ctx.fillStyle=pink;
+ctx.textAlign="center";
+ctx.textBaseline="middle";
+ctx.font="500 48px 'DM Sans','Noto Sans KR',sans-serif";
+ctx.fillText(String(item.rank),rankX,centerY);
+
+/* IMAGE — STRAIGHT, SAME SIZE, NO ROTATION */
+
+ctx.save();
+
+ctx.shadowColor="rgba(0,0,0,.45)";
+ctx.shadowBlur=12;
+ctx.shadowOffsetX=2;
+ctx.shadowOffsetY=5;
+
+ctx.fillStyle="#ffffff";
+ctx.fillRect(imageX-4,y-4,imageSize+8,imageSize+8);
+
+ctx.shadowColor="transparent";
+drawCrop(ctx,item.image,imageX,y,imageSize,imageSize);
+
+ctx.restore();
+
+/* MOMENT NAME */
 
 ctx.fillStyle=pink;
 ctx.textAlign="left";
 ctx.textBaseline="middle";
 
-/* RANK NUMBER WITHOUT A HASH */
-
-ctx.font="900 30px 'DM Sans','Noto Sans KR',sans-serif";
-ctx.fillText(String(item.rank),textX,centerY-65);
-
-/* BIGGER MOMENT NAME */
-
-let fontSize=58;
-if(item.name.length>18) fontSize=52;
-if(item.name.length>28) fontSize=46;
-if(item.name.length>42) fontSize=40;
+let fontSize=46;
+if(item.name.length>25) fontSize=42;
+if(item.name.length>38) fontSize=37;
+if(item.name.length>52) fontSize=33;
 
 ctx.font="900 "+fontSize+"px 'DM Sans','Noto Sans KR',sans-serif";
 
@@ -2085,19 +2077,20 @@ drawWrappedText(
 ctx,
 item.name,
 textX,
-centerY-5,
+centerY-18,
 textWidth,
-fontSize+8,
+fontSize+7,
 2
 );
 
-/* MOMENT ORIGIN */
+/* ORIGIN */
 
 ctx.fillStyle="rgba(255,255,255,.9)";
-ctx.font="500 25px 'DM Sans','Noto Sans KR',sans-serif";
+ctx.font="500 31px 'DM Sans','Noto Sans KR',sans-serif";
 ctx.textAlign="left";
+ctx.textBaseline="middle";
 
-ctx.fillText(item.origin,textX,centerY+85,textWidth);
+ctx.fillText(item.origin,textX,centerY+48,textWidth);
 }
 
 /* FOOTER */
