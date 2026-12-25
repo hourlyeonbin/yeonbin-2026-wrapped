@@ -40,8 +40,6 @@ position:relative;
 z-index:2;
 }
 
-h1,h2,h3,p { overflow-wrap:anywhere; }
-
 .stage-video {
 position:absolute;
 inset:0;
@@ -529,8 +527,6 @@ line-height:1.6;
 color:#777;
 }
 
-/* WAIT MESSAGE: BOLD RED */
-
 #questionWait {
 font-family:"DM Sans","Noto Sans KR",sans-serif;
 font-size:19px;
@@ -830,6 +826,83 @@ height:100%;
 object-fit:cover;
 }
 
+/* FINAL THANK-YOU POPUP */
+
+.thank-you-content {
+max-width:560px;
+padding:26px;
+text-align:left;
+}
+
+.thank-you-title {
+font-family:"DM Sans","Noto Sans KR",sans-serif;
+font-size:clamp(23px,5vw,31px);
+line-height:1.3;
+font-weight:900;
+text-align:center;
+color:#7e272f;
+margin:5px 0 22px;
+}
+
+.thank-you-message {
+font-size:14px;
+line-height:1.85;
+color:#333;
+white-space:pre-line;
+margin:0 0 20px;
+}
+
+.thank-you-quote {
+font-size:14px;
+line-height:1.7;
+font-weight:900;
+text-align:center;
+color:#7e272f;
+margin:22px 0;
+}
+
+.thank-you-closing {
+font-size:14px;
+line-height:1.8;
+color:#333;
+text-align:left;
+white-space:pre-line;
+margin:0 0 22px;
+}
+
+.thank-you-image {
+display:block;
+width:100%;
+max-width:330px;
+height:auto;
+object-fit:contain;
+margin:22px auto;
+border-radius:8px;
+}
+
+.thank-you-credits {
+font-family:"DM Sans",sans-serif;
+font-size:12px;
+line-height:1.8;
+color:#555;
+text-align:center;
+margin:20px 0 5px;
+}
+
+.thank-you-close {
+display:block;
+width:100%;
+padding:14px;
+margin-top:20px;
+border:0;
+border-radius:10px;
+background:#7e272f;
+color:white;
+font-family:"DM Sans","Noto Sans KR",sans-serif;
+font-weight:900;
+letter-spacing:1px;
+}
+
 @media(max-width:420px) {
 .month-grid { gap:10px; }
 .month-label { font-size:12px; }
@@ -839,6 +912,9 @@ grid-template-columns:25px 72px minmax(0,1fr);
 gap:7px;
 }
 .top5-edit-row img { width:72px; height:72px; }
+.thank-you-content { padding:20px; }
+.thank-you-message,
+.thank-you-closing { font-size:13px; }
 }
 </style>
 </head>
@@ -1054,6 +1130,41 @@ The default title is YEONBIN. For your preferred unit name variant, enter it bel
 </div>
 </div>
 
+<!-- FINAL THANK-YOU POPUP -->
+
+<div class="modal hidden" id="thankYouModal">
+<div class="modal-content thank-you-content">
+
+<div class="modal-top">
+<h2 class="thank-you-title" id="thankYouTitle">Thank you so much! 🐰🦊</h2>
+<button class="close-btn" onclick="closeThankYou()">×</button>
+</div>
+
+<p class="thank-you-message" id="thankYouMessage"></p>
+
+<p class="thank-you-quote" id="thankYouQuote"></p>
+
+<p class="thank-you-closing" id="thankYouClosing"></p>
+
+<img
+src="images/dec/holiday.jpg"
+class="thank-you-image"
+id="thankYouImage"
+alt="Holiday"
+>
+
+<div class="thank-you-credits" id="thankYouCredits">
+<strong>© Credits:</strong><br>
+Fansite Pictures: LOVENOLABELS, etc.<br>
+Background: Vecteezy, Pinterest<br>
+Content: TXT_bighit (Youtube, Twitter)
+</div>
+
+<button class="thank-you-close" id="thankYouCloseButton" onclick="closeThankYou()">CLOSE</button>
+
+</div>
+</div>
+
 <script>
 const months = [
 {en:"JANUARY",ko:"1월",folder:"january"},
@@ -1070,7 +1181,7 @@ const months = [
 {en:"DECEMBER",ko:"12월",folder:"december"}
 ];
 
-/* UPDATED IMAGE DATA — JANUARY TO DECEMBER */
+/* GALLERY DATA — PRESERVED */
 
 const galleryImages = {
 january:[
@@ -1307,7 +1418,12 @@ generateTop5:"GENERATE MY TOP 5 POSTER",
 stage5Note:"Your Top 5 moments will appear in your final poster.",
 resultTitle:"YOUR TOP 5!",
 downloadTop5:"DOWNLOAD MY TOP 5",
-error:"Unable to generate your poster. Please try again."
+error:"Unable to generate your poster. Please try again.",
+thankYouTitle:"Thank you so much!",
+thankYouMessage:"It was such a good year with a lot of moments for {unit}. As we reflect on the moments from 2026, we realized that our love for {unit} never fades, and we hope that you felt the same. Let's continue to support TXT and {unit} together!",
+thankYouQuote:"Feel free to quote tweet with your Wrapped and Top 5 Moments.",
+thankYouClosing:"Let's have a fun time at 2027 as well~ 🫶\n- from the @hourlyeonbin team",
+thankYouClose:"CLOSE"
 },
 ko:{
 welcome:"나만의 랩드를 만들어 보세요",
@@ -1336,7 +1452,7 @@ stage3Note:"내가 선택한 12개의 순간들",
 backgroundLabel:"배경을 선택하세요:",
 questionWait:"잠깐! 가기 전에...",
 questionHeading:"",
-questionText:"내 최애 순간들 TOP 5, 궁금해죠?",
+questionText:"내 최애 순간들 TOP 5, 궁금하지 않나요?",
 questionNote:"참고: 뽑은 12개의 순간들로 진행돼요",
 yes:"좋아요!",
 no:"아니요",
@@ -1357,7 +1473,12 @@ generateTop5:"TOP 5 포스터 만들기",
 stage5Note:"선택한 TOP 5 순간들이 포스터에 표시됩니다",
 resultTitle:"나의 TOP 5!",
 downloadTop5:"TOP 5 다운로드하기",
-error:"포스터를 만들 수 없습니다 다시 시도해 주세요"
+error:"포스터를 만들 수 없습니다. 다시 시도해 주세요.",
+thankYouTitle:"정말 고마워요!",
+thankYouMessage:"{unit}와 함께한 정말 행복한 한 해였어요. 2026년의 수많은 순간들을 돌아보니, {unit}를 향한 우리의 사랑은 여전히 변함없다는 걸 느낄 수 있었어요. 여러분도 같은 마음이었기를 바라요. 앞으로도 TXT와 {unit}를 함께 응원해요!",
+thankYouQuote:"여러분의 Wrapped와 Top 5 Moments를 인용 트윗으로 자유롭게 공유해 주세요.",
+thankYouClosing:"2027년에도 함께 즐거운 시간을 보내요~ 🫶\n- @hourlyeonbin 팀으로부터",
+thankYouClose:"닫기"
 }
 };
 
@@ -1371,14 +1492,14 @@ let stage5ImageURL=null;
 let top5Indices=[];
 
 let selectedStage3Background="bluered.jpg";
-let selectedStage5Background="bluered1.jpeg";
+let selectedStage5Background="bluered1.jpg";
 
 const backgroundOptions=[
 "bluered.jpg",
-"bluered1.jpeg",
+"bluered1.jpg",
 "bluered2.jpg",
-"bluered3.jpeg",
-"bluered4.jpeg"
+"bluered3.jpg",
+"bluered4.jpg"
 ];
 
 /* STAGE 1 */
@@ -1747,9 +1868,6 @@ ctx.fillStyle="#c06670";
 ctx.textAlign="center";
 ctx.textBaseline="middle";
 
-/* POSTER TITLE — NO STAGE LABEL
-   Extra top space is reserved above the title. */
-
 const posterTitle=selectedLanguage==="ko"
 ?"나의 2026 "+getUnitName()+" 랩드 "+getShipEmoji()
 :"MY 2026 "+getUnitName()+" WRAPPED "+getShipEmoji();
@@ -2092,7 +2210,6 @@ row.appendChild(img);
 row.appendChild(fields);
 
 editor.appendChild(row);
-});
 }
 
 /* STAGE 5: GENERATE POSTER */
@@ -2176,13 +2293,7 @@ titleSize=titleSize*(1080/titleWidth);
 ctx.font="900 "+titleSize+"px 'DM Sans','Noto Sans KR',sans-serif";
 ctx.fillText(posterTitle,600,250);
 
-/* SPOTIFY-STYLE TOP 5 LIST
-   Five separate upright images.
-   Photos progressively decrease in size.
-   All photos share the same left edge.
-   No gaps between photos.
-   Text stays aligned in one column.
-   No white borders and no overlapping. */
+/* FINALIZED TOP 5 IMAGE LAYOUT */
 
 const imageSizes=[290,260,230,200,170];
 const imageX=155;
@@ -2215,8 +2326,6 @@ rank:i+1
 });
 }
 
-/* DRAW EACH ROW */
-
 let currentY=startY;
 
 for(let i=0;i<5;i++) {
@@ -2225,28 +2334,19 @@ const imageSize=imageSizes[i];
 const y=currentY;
 const centerY=y+imageSize/2;
 
-/* RANK NUMBER */
-
 ctx.fillStyle=pink;
 ctx.textAlign="center";
 ctx.textBaseline="middle";
 ctx.font="500 40px 'DM Sans','Noto Sans KR',sans-serif";
 ctx.fillText(String(item.rank),rankX,centerY);
 
-/* IMAGE — NO BORDER, NO OVERLAP */
-
 ctx.save();
-
 ctx.shadowColor="rgba(0,0,0,.35)";
 ctx.shadowBlur=10;
 ctx.shadowOffsetX=2;
 ctx.shadowOffsetY=4;
-
 drawCrop(ctx,item.image,imageX,y,imageSize,imageSize);
-
 ctx.restore();
-
-/* MOMENT NAME */
 
 ctx.fillStyle=pink;
 ctx.textAlign="left";
@@ -2273,8 +2373,6 @@ nameLineHeight,
 2
 );
 
-/* ORIGIN */
-
 ctx.fillStyle="rgba(255,255,255,.9)";
 ctx.font="500 "+Math.max(18,Math.min(27,imageSize*0.135))+"px 'DM Sans','Noto Sans KR',sans-serif";
 ctx.textAlign="left";
@@ -2282,12 +2380,10 @@ ctx.textBaseline="middle";
 
 ctx.fillText(item.origin,textX,centerY+imageSize*0.19,textWidth);
 
-/* NEXT PHOTO STARTS IMMEDIATELY AFTER THE PREVIOUS PHOTO */
-
 currentY=y+imageSize+verticalGap;
 }
 
-/* FOOTER — PRESERVED */
+/* FOOTER */
 
 ctx.fillStyle=pink;
 ctx.textBaseline="middle";
@@ -2299,8 +2395,6 @@ ctx.fillText(getShipEmoji(),75,1685);
 ctx.textAlign="right";
 ctx.font="900 31px 'DM Sans','Noto Sans KR',sans-serif";
 ctx.fillText("MY 2026 WRAPPED",1125,1685);
-
-/* CREATOR CREDIT — PRESERVED */
 
 ctx.textAlign="center";
 ctx.font="700 20px 'DM Sans','Noto Sans KR',sans-serif";
@@ -2324,7 +2418,7 @@ button.disabled=false;
 }
 }
 
-/* DOWNLOAD STAGE 5 */
+/* DOWNLOAD STAGE 5 + THANK-YOU POPUP */
 
 function downloadStage5() {
 if(!stage5ImageURL) return;
@@ -2336,6 +2430,46 @@ link.download=getUnitName()+"_2026_TOP_5_MOMENTS.png";
 document.body.appendChild(link);
 link.click();
 link.remove();
+
+/* Close the poster preview and show the thank-you popup. */
+
+document.getElementById("stage5ResultModal").classList.add("hidden");
+showThankYou();
+}
+
+/* FINAL THANK-YOU POPUP */
+
+function showThankYou() {
+const t=translations[selectedLanguage];
+const unit=getUnitName();
+const emoji=getShipEmoji();
+
+document.getElementById("thankYouTitle").textContent=
+t.thankYouTitle+" "+emoji;
+
+document.getElementById("thankYouMessage").textContent=
+t.thankYouMessage.replaceAll("{unit}",unit);
+
+document.getElementById("thankYouQuote").textContent=
+t.thankYouQuote;
+
+document.getElementById("thankYouClosing").textContent=
+t.thankYouClosing;
+
+document.getElementById("thankYouCloseButton").textContent=
+t.thankYouClose;
+
+document.getElementById("thankYouCredits").innerHTML=
+"<strong>© Credits:</strong><br>"+
+"Fansite Pictures: LOVENOLABELS, etc.<br>"+
+"Background: Vecteezy, Pinterest<br>"+
+"Content: TXT_bighit (Youtube, Twitter)";
+
+document.getElementById("thankYouModal").classList.remove("hidden");
+}
+
+function closeThankYou() {
+document.getElementById("thankYouModal").classList.add("hidden");
 }
 
 function closeStage5Result() {
