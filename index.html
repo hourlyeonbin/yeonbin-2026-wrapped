@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -784,6 +785,51 @@ color:white;
 color:rgba(255,255,255,.85) !important;
 }
 
+/* BACKGROUND SELECTOR */
+
+.background-selector {
+text-align:center;
+margin:20px 0 12px;
+}
+
+.background-selector h3 {
+color:#c06670;
+font-family:"DM Sans","Noto Sans KR",sans-serif;
+font-size:14px;
+font-weight:900;
+margin:0 0 12px;
+}
+
+.background-options {
+display:flex;
+justify-content:center;
+align-items:center;
+gap:9px;
+flex-wrap:wrap;
+}
+
+.background-option {
+width:54px;
+height:54px;
+padding:0;
+border:3px solid rgba(255,255,255,.35);
+border-radius:9px;
+overflow:hidden;
+background:#222;
+}
+
+.background-option.selected {
+border-color:#c06670;
+box-shadow:0 0 0 2px #7e272f;
+}
+
+.background-option img {
+display:block;
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
 @media(max-width:420px) {
 .month-grid { gap:10px; }
 .month-label { font-size:12px; }
@@ -899,6 +945,12 @@ The default title is YEONBIN. For your preferred unit name variant, enter it bel
 
 <div class="container">
 <button class="back-btn" onclick="goBack(2)">← <span id="stage3Back">Back</span></button>
+
+<div class="background-selector">
+<h3 id="stage3BackgroundLabel">Select your background:</h3>
+<div class="background-options" id="stage3BackgroundOptions"></div>
+</div>
+
 <img id="stage3Preview" class="poster-preview" alt="Your 2026 Wrapped">
 <button class="download-btn" id="stage3Download" onclick="downloadStage3()">DOWNLOAD MY WRAPPED</button>
 <p class="small-note" id="stage3Note">Your 12 favorite moments in one picture.</p>
@@ -990,6 +1042,12 @@ The default title is YEONBIN. For your preferred unit name variant, enter it bel
 <h2 id="resultModalTitle">YOUR TOP 5!</h2>
 <button class="close-btn" onclick="closeStage5Result()">×</button>
 </div>
+
+<div class="background-selector">
+<h3 id="stage5BackgroundLabel">Select your background:</h3>
+<div class="background-options" id="stage5BackgroundOptions"></div>
+</div>
+
 <img id="stage5Preview" class="poster-preview" alt="Your Top 5 Moments">
 <button class="download-btn" onclick="downloadStage5()" id="stage5DownloadButton">DOWNLOAD MY TOP 5</button>
 <p class="small-note">made by the @hourlyeonbin team</p>
@@ -1225,6 +1283,7 @@ complete:"All your fave moments have been selected!",
 stage3Description:"",
 stage3Download:"DOWNLOAD MY WRAPPED",
 stage3Note:"Your 12 favorite moments in one picture.",
+backgroundLabel:"Select your background:",
 questionWait:"WAIT! Before you go...",
 questionHeading:"",
 questionText:"Don't you want to know your Top 5 Moments?",
@@ -1274,6 +1333,7 @@ complete:"최애 순간들을 모두 뽑았어요!",
 stage3Description:"",
 stage3Download:"랩드 다운로드하기",
 stage3Note:"내가 선택한 12개의 순간들",
+backgroundLabel:"배경을 선택하세요:",
 questionWait:"잠깐! 가기 전에...",
 questionHeading:"",
 questionText:"내 최애 순간들 TOP 5, 궁금해죠?",
@@ -1309,6 +1369,17 @@ const uploadedImages={};
 let stage3ImageURL=null;
 let stage5ImageURL=null;
 let top5Indices=[];
+
+let selectedStage3Background="bluered.jpg";
+let selectedStage5Background="bluered1.jpg";
+
+const backgroundOptions=[
+"bluered.jpg",
+"bluered1.jpg",
+"bluered2.jpg",
+"bluered3.jpg",
+"bluered4.jpg"
+];
 
 /* STAGE 1 */
 
@@ -1597,6 +1668,56 @@ sy=(image.height-sh)/2;
 ctx.drawImage(image,sx,sy,sw,sh,x,y,width,height);
 }
 
+/* BACKGROUND SELECTOR */
+
+function renderBackgroundOptions(stage) {
+const isStage3=stage===3;
+
+const container=document.getElementById(
+isStage3?"stage3BackgroundOptions":"stage5BackgroundOptions"
+);
+
+const selected=isStage3
+?selectedStage3Background
+:selectedStage5Background;
+
+const label=document.getElementById(
+isStage3?"stage3BackgroundLabel":"stage5BackgroundLabel"
+);
+
+container.innerHTML="";
+label.textContent=translations[selectedLanguage].backgroundLabel;
+
+backgroundOptions.forEach(filename=>{
+const button=document.createElement("button");
+button.type="button";
+button.className="background-option";
+button.classList.toggle("selected",filename===selected);
+button.setAttribute("aria-label",filename);
+button.setAttribute("aria-pressed",filename===selected?"true":"false");
+
+const image=document.createElement("img");
+image.src="images/background/"+filename;
+image.alt=filename;
+
+button.appendChild(image);
+
+button.onclick=async()=>{
+if(isStage3) {
+selectedStage3Background=filename;
+renderBackgroundOptions(3);
+await generateStage3();
+} else {
+selectedStage5Background=filename;
+renderBackgroundOptions(5);
+await generateStage5();
+}
+};
+
+container.appendChild(button);
+});
+}
+
 /* STAGE 3 */
 
 async function generateStage3() {
@@ -1614,7 +1735,9 @@ const ctx=canvas.getContext("2d");
 canvas.width=1800;
 canvas.height=3000;
 
-const background=await loadImage("images/background/bluered.jpg");
+const background=await loadImage(
+"images/background/"+selectedStage3Background
+);
 drawCrop(ctx,background,0,0,canvas.width,canvas.height);
 
 ctx.fillStyle="rgba(0,0,0,.28)";
@@ -1684,6 +1807,7 @@ document.getElementById("stage3Download").textContent=t.stage3Download;
 document.getElementById("stage3Note").textContent=t.stage3Note;
 document.getElementById("stage3Back").textContent=t.back;
 
+renderBackgroundOptions(3);
 showStage("stage3");
 
 } catch(error) {
@@ -2021,7 +2145,9 @@ const ctx=canvas.getContext("2d");
 canvas.width=1200;
 canvas.height=1800;
 
-const background=await loadImage("images/background/bluered.jpg");
+const background=await loadImage(
+"images/background/"+selectedStage5Background
+);
 drawCrop(ctx,background,0,0,canvas.width,canvas.height);
 
 ctx.fillStyle="rgba(0,0,0,.42)";
@@ -2054,17 +2180,17 @@ ctx.fillText(posterTitle,600,250);
    Five separate upright images.
    Photos progressively decrease in size.
    All photos share the same left edge.
-   A small gap separates each photo.
+   No gaps between photos.
    Text stays aligned in one column.
    No white borders and no overlapping. */
 
-const imageSizes=[230,205,180,155,130];
+const imageSizes=[290,260,230,200,170];
 const imageX=155;
 const rankX=85;
-const textX=420;
-const textWidth=730;
+const textX=470;
+const textWidth=680;
 const startY=365;
-const verticalGap=13;
+const verticalGap=0;
 
 const moments=[];
 
@@ -2156,7 +2282,7 @@ ctx.textBaseline="middle";
 
 ctx.fillText(item.origin,textX,centerY+imageSize*0.19,textWidth);
 
-/* NEXT PHOTO STARTS AFTER A SMALL GAP */
+/* NEXT PHOTO STARTS IMMEDIATELY AFTER THE PREVIOUS PHOTO */
 
 currentY=y+imageSize+verticalGap;
 }
@@ -2185,6 +2311,9 @@ stage5ImageURL=canvas.toDataURL("image/png");
 document.getElementById("stage5Preview").src=stage5ImageURL;
 document.getElementById("resultModalTitle").textContent=translations[selectedLanguage].resultTitle;
 document.getElementById("stage5DownloadButton").textContent=translations[selectedLanguage].downloadTop5;
+
+renderBackgroundOptions(5);
+
 document.getElementById("stage5ResultModal").classList.remove("hidden");
 
 } catch(error) {
