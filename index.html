@@ -2363,6 +2363,9 @@ ctx.shadowOffsetY=4;
 drawCrop(ctx,item.image,imageX,y,imageSize,imageSize);
 ctx.restore();
 
+const textX=imageX+imageSize+35;
+const textWidth=1200-textX-55;
+
 ctx.fillStyle=pink;
 ctx.textAlign="left";
 ctx.textBaseline="middle";
